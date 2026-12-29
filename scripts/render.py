@@ -43,6 +43,8 @@ def load_spools():
                 # Plastic reflects some light, so black is never fully black and white never glows.
                 rgb = tuple(min(238, max(26, int(cells[3][i:i + 2], 16))) for i in (1, 3, 5))
                 alpha = 1.0
+            if cells[0] in spools:
+                sys.exit(f"error: docs/printer.md has two spools named {cells[0]}")
             spools[cells[0]] = (rgb, SHINE[cells[1]], alpha)
     return spools
 
@@ -79,6 +81,8 @@ spools = load_spools()
 for name in args.spool:
     if name not in spools:
         sys.exit(f"error: no spool named {name}. docs/printer.md has: {', '.join(spools)}")
+if len(args.spool) not in (1, len(args.models)):
+    sys.exit("error: give one --spool for all the files, or one for each file")
 chosen = [spools[args.spool[min(i, len(args.spool) - 1)]] for i in range(len(args.models))]
 if len({alpha for _, _, alpha in chosen}) > 1:
     sys.exit("error: draw clear and solid spools in separate pictures")

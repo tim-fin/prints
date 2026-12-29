@@ -29,7 +29,7 @@ workflow does not need it.
 ## First prints
 
 1. Slice `models/fit-gauge/release/v1/fit-gauge.3mf` with PLA, look at the preview, and print it.
-2. Print it again in PETG.
+2. Print it again in PETG Basic.
 3. Send Claude the press fit and the sliding fit for each. They go in `fits.md`.
 4. Print the glass mount test corners, unless a corner already fits.
 
