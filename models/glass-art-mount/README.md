@@ -3,6 +3,10 @@
 Two-piece keyhole mount for a curved fused-glass piece.
 Status: **v2 on hold. Do not print the full size until the pocket depth is confirmed.**
 
+> [!WARNING]
+> Do not hang glass on this mount yet. It fits one specific piece, and its fit and strength are not
+> proven on a real print.
+
 ![Render of the two mount pieces](images/mount.png)
 
 Live design: https://claude.ai/artifact/2xbjdsmK3DSS2NkTC5Prap
@@ -45,10 +49,6 @@ on the flat back. Mark the mirrored pieces, because both sets use the same lette
 - `source/printer.txt` still names the P1S the design was first made for.
 
 ## Before it holds the glass
-
-> [!WARNING]
-> Do not hang glass on this mount yet. It fits one specific piece, and its fit and strength are not
-> proven on a real print.
 
 Dry-fit both pieces, then hang the empty bottom piece with 2 kg on its two claws overnight.
 Full steps are in the live design's Build it tab. Have someone qualified check the mount
