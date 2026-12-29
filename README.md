@@ -9,10 +9,10 @@ that it slices. The person prints it, tries it, and says what to change.
 
 | | Model |
 |---|---|
-| [<img src="models/fit-gauge/images/fit-gauge.png" width="340" alt="Orange block with eight holes and eight slots, a round peg and a flat tongue">](models/fit-gauge/) | **[Fit gauge](models/fit-gauge/)**<br>Finds the gap that makes two printed parts hold tight or slide. |
-| [<img src="models/glass-art-mount/images/mount.png" width="340" alt="Two pale pieces with four curved claws, and a tongue that joins them">](models/glass-art-mount/) | **[Glass art wall mount](models/glass-art-mount/)**<br>Holds a curved piece of fused glass on one screw.<br>⚠️ Not proven yet. Do not hang glass on it. |
+| [<img src="models/fit-gauge/images/fit-gauge.png" width="340" alt="White block with eight holes and eight slots, a round peg and a flat tongue">](models/fit-gauge/) | **[Fit gauge](models/fit-gauge/)**<br>Finds the gap that makes two printed parts hold tight or slide. |
+| [<img src="models/glass-art-mount/images/mount.png" width="340" alt="Two frosted clear pieces with four curved claws, and a tongue that joins them">](models/glass-art-mount/) | **[Glass art wall mount](models/glass-art-mount/)**<br>Holds a curved piece of fused glass on one screw.<br>⚠️ Not proven yet. Do not hang glass on it. |
 
-The pictures are renders of the real print files. Each folder has the measurements, the print
+The pictures are renders of the real print files, in the color of the filament. Each folder has the measurements, the print
 settings, the files and the current status. [How to print one](models/README.md).
 
 ## More

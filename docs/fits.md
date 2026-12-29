@@ -5,7 +5,7 @@ Gaps are **per side** in mm, as engraved on the gauge. For a hole's diameter, ad
 
 | Date | Filament | Shape | Press fit | Sliding fit | Notes |
 |---|---|---|---|---|---|
-| | PLA | round | | | |
-| | PLA | flat | | | |
-| | PETG | round | | | |
-| | PETG | flat | | | |
+| | PLA Basic | round | | | |
+| | PLA Basic | flat | | | |
+| | PETG Basic | round | | | |
+| | PETG Basic | flat | | | |

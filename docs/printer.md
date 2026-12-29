@@ -27,6 +27,21 @@ settings folder of Bambu Studio directly.
 
 Developer Mode is the owner's decision, and this workflow does not need it. The owner starts each print, after a look at the preview and the plate.
 
+## Spools
+
+Design, slice and draw only with these. `scripts/render.py` reads this table. The colors are the
+values in Bambu Studio's own filament data.
+
+| Spool | Filament | Bambu code | Color | `slice.py --filament` |
+|---|---|---|---|---|
+| Jade White | PLA Basic | 10100 | #FFFFFF | `pla` |
+| Blue | PLA Basic | 10601 | #0A2989 | `pla` |
+| Charcoal | PLA Matte | 11101 | #000000 | `pla-matte` |
+| Black | PETG Basic | 30105 | #000000 | `petg` |
+| Clear | PETG Translucent | 32101 | clear | `petg-translucent` |
+
+Clear PETG prints frosted, not see-through, because light scatters between the layers.
+
 ## Filament notes
 
 Fill in once each spool has been printed.
