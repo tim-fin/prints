@@ -19,5 +19,6 @@ settings, the files and the current status. [How to print one](models/README.md)
 
 - [Printer](docs/printer.md): the printer, its settings and the slicing setup
 - [Measured fits](docs/fits.md): the gaps that hold or slide on this printer, once they are measured
+- [Print list](docs/print-list.md): models by other people to print next, and why
 - [Arrival day](docs/arrival-day.md): what to do when the printer arrives
 - [Contributing](CONTRIBUTING.md): setup, scripts and privacy rules
