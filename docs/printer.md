@@ -1,5 +1,7 @@
 # Printer
 
+Status: **ordered, not here yet.** The settings below come from test slices.
+
 - Bambu Lab P2S Combo (AMS 2 Pro), on its custom stand
 - Nozzle: 0.4 mm hardened steel
 - Build volume: 256 x 256 x 256 mm

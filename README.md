@@ -7,7 +7,7 @@ that it slices. The person prints it, tries it, and says what to change.
 
 ## Models
 
-| | |
+| | Model |
 |---|---|
 | [<img src="models/fit-gauge/images/fit-gauge.png" width="340" alt="Orange block with eight holes and eight slots, a round peg and a flat tongue">](models/fit-gauge/) | **[Fit gauge](models/fit-gauge/)**<br>Finds the gap that makes two printed parts hold tight or slide. |
 | [<img src="models/glass-art-mount/images/mount.png" width="340" alt="Two pale pieces with four curved claws, and a tongue that joins them">](models/glass-art-mount/) | **[Glass art wall mount](models/glass-art-mount/)**<br>Holds a curved piece of fused glass on one screw.<br>⚠️ Not proven yet. Do not hang glass on it. |
@@ -17,9 +17,7 @@ settings, the files and the current status. [How to print one](models/README.md)
 
 ## More
 
-| | |
-|---|---|
-| [Printer](docs/printer.md) | The printer, its settings and the slicing setup |
-| [Measured fits](docs/fits.md) | Gaps that worked on this printer |
-| [Arrival day](docs/arrival-day.md) | What to do when the printer arrives |
-| [Contributing](CONTRIBUTING.md) | Setup, scripts and privacy rules |
+- [Printer](docs/printer.md): the printer, its settings and the slicing setup
+- [Measured fits](docs/fits.md): the gaps that hold or slide on this printer, once they are measured
+- [Arrival day](docs/arrival-day.md): what to do when the printer arrives
+- [Contributing](CONTRIBUTING.md): setup, scripts and privacy rules

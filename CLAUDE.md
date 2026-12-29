@@ -45,7 +45,8 @@ opens the pull request. A thread on the Mac then does step 5.
 - This repo is for the public. Keep out keys, names, email and street addresses, phone numbers,
   home folder paths, photos of people or a home, the printer's access code and serial number,
   Wi-Fi details and Bambu account details. This covers files, commits, branches, pull requests,
-  issues and comments. Write "the owner" or a GitHub login in place of a name.
+  issues and comments. Write "the owner" or a GitHub login in place of a name. The
+  owner's public profile name is allowed as a commit author.
 - Do not skip the privacy hooks. If a hook stops you, remove the detail. If a detail is already
   on GitHub, tell the owner at once, because a later commit does not remove it.
 - Do not turn on Developer Mode or LAN Only mode, and do not install a tool that controls the

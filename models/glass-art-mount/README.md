@@ -32,7 +32,7 @@ Test corner result: _not recorded yet_
 
 ![Render of the four test corners](images/test-corners.png)
 
-The two files are in `release/v2-test-corners/`. Left and right corners mirror each other,
+The two files are in `release/v2-test-corners/`. Each takes about 50 minutes and 19 g of PETG. Left and right corners mirror each other,
 so each file fits two diagonally opposite corners of the glass. Each piece has its letter
 on the flat back. Mark the mirrored pieces, because both sets use the same letters.
 

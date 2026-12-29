@@ -7,7 +7,7 @@ Status: **v1 ready to slice, not printed yet.**
 
 Live design: https://claude.ai/artifact/BPUDAwRqkzzwzgkkEQqPKv
 
-## Parts (one plate, no supports, about 20 g and 50 minutes in PLA)
+## Parts (one plate, no supports, about 20 g and 50 minutes in a PLA test slice)
 
 - Gauge block, 106 x 38 x 7 mm: eight round holes and eight flat slots
 - Round peg, 8 mm diameter

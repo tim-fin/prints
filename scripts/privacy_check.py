@@ -31,9 +31,9 @@ TEXT = {".md", ".txt", ".json", ".py", ".sh", ".yml", ".yaml", ".toml", ".csv", 
 GEOMETRY = {".step", ".stp", ".stl", ".model", ".config", ".xml"}
 NO_SUFFIX = {".rels", ".gitignore", ".gitattributes", "LICENSE", "pre-commit", "commit-msg", "pre-push"}
 
-# These logins are public on GitHub, so they do not count as private words.
 # The owner allows this profile name, which GitHub puts on the commits that it merges.
 PUBLIC_PROFILES = {"tim-fin": "Tim F"}
+# These logins are public on GitHub, so they do not count as private words.
 PUBLIC_LOGINS = re.compile(r"(?i)(?<![\w-])(?:tim-fin|the-normal-chris)(?![\w-])")
 
 SAFE_EMAIL = r"(?:git@github\.com|noreply@(?:github|anthropic)\.com|[\w.+-]+@users\.noreply\.github\.com|[\w.+-]+@example\.(?:com|org))"
@@ -98,6 +98,9 @@ def scan_text(place, text, prose=True):
         for name, rule in rules.items():
             if rule.search(line):
                 report(f"{place}:{number}", name)
+        person = re.match(r"(?i)\s*[a-z-]+-by: (.+?) ?<(.+?)>", line)
+        if person:
+            scan_person(f"{place}:{number}", *person.groups())
         if has_term(line):
             report(f"{place}:{number}", "word on the private list")
         elif number < len(lines) and not has_term(lines[number]) and has_term(line + "\n" + lines[number]):

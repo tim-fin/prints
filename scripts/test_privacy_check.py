@@ -193,8 +193,18 @@ class Repo(unittest.TestCase):
         address = " <1+tim-fin" + "@users.noreply.github.com>"
         self.commit("note.md", b"hi", "--author", "Tim F" + address)
         self.assertEqual(self.git("push", "origin", "main").returncode, 0)
-        self.commit("note.md", b"ho", "--author", "Tim Other" + address)
-        self.assertNotEqual(self.git("push", "origin", "main").returncode, 0)
+        for other in ("Tim Other" + address, "Tim F <1+login" + "@users.noreply.github.com>"):
+            with self.subTest(other):
+                self.commit("note.md", other.encode()[::-1], "--author", other)
+                self.assertNotEqual(self.git("push", "origin", "main").returncode, 0)
+                self.git("reset", "-q", "--hard", "origin/main")
+
+    def test_name_in_a_trailer(self):
+        address = " <1+login" + "@users.noreply.github.com>"
+        for name, code in (("login", 0), ("Real Name", 1)):
+            with self.subTest(name):
+                result = self.git("commit", "--allow-empty", "-qm", f"Hi\n\nCo-authored-by: {name}{address}")
+                self.assertEqual(result.returncode, code)
 
     def test_push_hook_reads_a_tag(self):
         self.git("tag", "-am", BAD_TEXT["phone number"], "v1")
