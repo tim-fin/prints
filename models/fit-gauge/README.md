@@ -22,7 +22,8 @@ The .20 hole is therefore 8.4 mm across for the 8 mm peg.
 2. Choose the filament. The file says PLA, so change it for the PETG print.
 3. Keep supports off. The file sets 0.2 mm layers, with 3 walls / 15% infill for the
    block and 4 walls / 100% for the keys.
-4. Print once in PLA and once in PETG.
+4. Print once in PLA Basic Jade White, because the engraved numbers show best in white. Then
+   print once in PETG Basic Black.
 
 ## Use
 

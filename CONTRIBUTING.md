@@ -18,7 +18,7 @@ idea to a print, for people and for Claude.
 | `scripts/setup.sh` | Turns on the privacy hooks; run it once in each clone |
 | `scripts/check.sh` | Checks that this computer is ready |
 | `scripts/slice.py FILE.3mf --filament pla` | Test-slices a file on a Mac; it never contacts a printer |
-| `scripts/render.py OUT.png FILE.3mf` | Draws a picture of a model |
+| `scripts/render.py OUT.png FILE.3mf --spool "Jade White"` | Draws a picture of a model |
 | `scripts/privacy_check.py --all` | Looks for private details in the files |
 
 ## Privacy

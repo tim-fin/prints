@@ -9,7 +9,8 @@ exit 2 means that this computer can design but not slice.
 ## From an idea to a print
 
 1. **Ask only for what the design needs:** what it must do or fit, the measurements, a photo.
-   Read `docs/fits.md` for measured gaps and `docs/printer.md` for the printer.
+   Read `docs/fits.md` for measured gaps and `docs/printer.md` for the printer and the spools.
+   Choose a spool from that table, and write it in the print's README.
 2. **Design it as a 3D Builds artifact.** Follow the instructions of that artifact type, and
    read them again each time, because each release changes the tool and its checksum.
    Save the printer in the design as `{"name":"Bambu Lab P2S","bed":["256 mm","256 mm","256 mm"]}`.
@@ -18,7 +19,7 @@ exit 2 means that this computer can design but not slice.
    folder go in `source/`, and the 3MF goes in `release/vN/`. Leave out the generated
    `.mesh`, `.stress` and `.result` files. Copy an existing print's README for the layout,
    and add a picture and one line to the root README. Draw the picture with
-   `scripts/render.py models/<name>/images/<name>.png <file>.3mf`. Never use a photo.
+   `scripts/render.py models/<name>/images/<name>.png <file>.3mf --spool "<spool>"`. Never use a photo.
 5. **Slice it:** `scripts/slice.py <file>.3mf --filament <name>`. Report the time and weight.
    The script checks the layout only. Look at thin tips and overhangs in the preview too.
 6. **Open a pull request.** Then tell the owner which file to open and which filament to load.

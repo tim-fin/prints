@@ -12,7 +12,7 @@ differs.
 3. Remove the foam below the bed after the calibration, as the guide shows.
 4. Choose how the printer connects. See the next section.
 5. Update the firmware before the first print.
-6. Load PLA for the fit gauge.
+6. Load the PLA for the fit gauge. Its [README](../models/fit-gauge/README.md#print) names the spool.
 
 ## Choose the connection
 
@@ -31,7 +31,7 @@ workflow does not need it.
 1. Slice `models/fit-gauge/release/v1/fit-gauge.3mf` with PLA, look at the preview, and print it.
 2. Print it again in PETG.
 3. Send Claude the press fit and the sliding fit for each. They go in `fits.md`.
-4. Print the glass mount test corners in PETG, unless a corner already fits.
+4. Print the glass mount test corners, unless a corner already fits.
 
 ## Claude, on the Mac
 
