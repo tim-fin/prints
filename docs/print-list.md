@@ -7,7 +7,7 @@ shown on MakerWorld, not our own slices.
 ## Order
 
 1. [Fit gauge](../models/fit-gauge/), our own first print.
-2. Desiccant pods for the AMS 2 Pro: one large pod as a test, then the rest of the set.
+2. Desiccant pods for the AMS 2 Pro: the large pod with the hygrometer slot, then the rest of the set.
 
 ## Desiccant pods for the AMS 2 Pro
 
@@ -30,20 +30,31 @@ print record.
   [65 °C](https://us.store.bambulab.com/en/products/ams-2-pro), and Robert West warns that PLA
   softens there. PETG Basic is listed with a heat deflection temperature of
   [69 °C](https://www.matterhackers.com/store/l/bambu-lab-petg-basic-filament-175mm-1kg/sk/MS62P4MX),
-  so the margin is small. Check the pods after the first hot drying cycle.
+  so the margin is small, but owners report no damage to PETG pods from drying.
 - **Pick the PETG profile,** which the link above opens. The profile the page opens by itself,
   number 1609412, is PLA.
 - **Extra parts:** loose desiccant beads, ordered, and the hygrometer that the creator links to.
-  It goes in the large pod with the slot, so print one of those. The model page does not give its
-  size, battery or heat limit.
-- **Hygrometer and heat:** take it out before drying above 60 °C, unless its listing allows more.
-  Small gauges often use an LR44 cell, and one maker rates that cell to
-  [60 °C](https://www.murata.com/products/productdata/8809693839390/LR44R-DATASHEET.pdf).
-  Measure the gauge and compare it with the slot before printing that pod.
 - **Our own version:** not worth it. Proven designs exist.
 - **Status:** not sliced yet.
+
+What owners say in the comments on the model page, read on 2026-12-28:
+
+- **Hygrometer:** the linked one fits the slot, and so does Bambu's round one. It sits against the
+  beads, so it reads lower than the AMS does. One owner says it cannot show less than 10%.
+- **Beads:** 3 mm silica works. One owner advises 2 to 5 mm, because the slots are about 1 mm wide.
+  A large pod holds about 75 g and a small one about 30 g.
+- **P2S:** many owners printed the set on one without problems, in PETG too.
+- **Stringing:** the usual complaint with PETG. Drying the filament first fixed it for some.
+- **Adhesion:** one owner's slotted pod came loose, and a brim fixed it.
+- **Fitting:** take the spools out first. If the small pods sit crooked, swap left and right.
+
+Our own inference, not from owners: small gauges often use an LR44 cell, which one maker rates to
+[60 °C](https://www.murata.com/products/productdata/8809693839390/LR44R-DATASHEET.pdf). No comment
+we read reports a gauge that failed from drying, but few mention it. Leave it in, and take it out
+for 65 °C cycles only to be careful.
 
 ## Add a model
 
 Copy the section above. Record the creator, license, filament, time, weight, extra parts, any
-better option, and the choice.
+better option, and the choice. Read the comments on the model page before
+you ask the owner to measure or test anything.
