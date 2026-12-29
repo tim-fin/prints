@@ -3,6 +3,10 @@
 Two-piece keyhole mount for a curved fused-glass piece.
 Status: **v2 on hold. Do not print the full size until the pocket depth is confirmed.**
 
+> [!WARNING]
+> Do not hang glass on this mount yet. It fits one specific piece, and its fit and strength are not
+> proven on a real print.
+
 ![Render of the two mount pieces](images/mount.png)
 
 Live design: https://claude.ai/artifact/2xbjdsmK3DSS2NkTC5Prap
@@ -28,7 +32,7 @@ Test corner result: _not recorded yet_
 
 ![Render of the four test corners](images/test-corners.png)
 
-The two files are in `release/v2-test-corners/`. Left and right corners mirror each other,
+The two files are in `release/v2-test-corners/`. Each takes about 50 minutes and 19 g of PETG. Left and right corners mirror each other,
 so each file fits two diagonally opposite corners of the glass. Each piece has its letter
 on the flat back. Mark the mirrored pieces, because both sets use the same letters.
 
@@ -37,6 +41,7 @@ on the flat back. Mark the mirrored pieces, because both sets use the same lette
 - PETG, dry, supports off, flat wall side down, textured plate
 - 5 walls, 100% infill, 0.2 mm layers (set in the files as a height range)
 - Base 241.2 x 100.2 x 24.3 mm, about 32 g. Cap 105.5 x 100.2 x 24.3 mm, about 21 g.
+- Test slices: about 72 minutes for the base and 52 minutes for the cap in PETG
 - The base leaves about 7 mm at each end of the 256 mm bed. It slices on the P2S
   without a warning.
 - The claws taper to a feather edge, so check them in the slicer preview.

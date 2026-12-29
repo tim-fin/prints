@@ -4,7 +4,7 @@
 This script never contacts a printer. It uses a temporary settings folder, so
 an open Bambu Studio window keeps its own settings.
 
-    scripts/slice.py fit-gauge/release/v1/fit-gauge.3mf --filament pla
+    scripts/slice.py models/fit-gauge/release/v1/fit-gauge.3mf --filament pla
 """
 import argparse
 import json

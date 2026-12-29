@@ -1,5 +1,7 @@
 # Printer
 
+Status: **ordered, not here yet.** The settings below come from test slices.
+
 - Bambu Lab P2S Combo (AMS 2 Pro), on its custom stand
 - Nozzle: 0.4 mm hardened steel
 - Build volume: 256 x 256 x 256 mm
@@ -16,11 +18,11 @@ Checked on an M4 MacBook Air on 2026-12-28.
 
 Test-slice a file before a release:
 
-    scripts/slice.py fit-gauge/release/v1/fit-gauge.3mf --filament pla
+    scripts/slice.py models/fit-gauge/release/v1/fit-gauge.3mf --filament pla
 
 A print keeps its own walls and infill inside its `.3mf`. This repo has no custom presets
 yet, because no print has been measured. When a measurement calls for one, add it to
-`_shared/presets/` and import it with **File > Import > Import Configs**. Do not edit the
+`docs/presets/` and import it with **File > Import > Import Configs**. Do not edit the
 settings folder of Bambu Studio directly.
 
 Developer Mode is the owner's decision, and this workflow does not need it. The owner starts each print, after a look at the preview and the plate.

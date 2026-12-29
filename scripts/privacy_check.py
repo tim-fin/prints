@@ -31,6 +31,8 @@ TEXT = {".md", ".txt", ".json", ".py", ".sh", ".yml", ".yaml", ".toml", ".csv", 
 GEOMETRY = {".step", ".stp", ".stl", ".model", ".config", ".xml"}
 NO_SUFFIX = {".rels", ".gitignore", ".gitattributes", "LICENSE", "pre-commit", "commit-msg", "pre-push"}
 
+# The owner allows this profile name, which GitHub puts on the commits that it merges.
+PUBLIC_PROFILES = {"tim-fin": "Tim F"}
 # These logins are public on GitHub, so they do not count as private words.
 PUBLIC_LOGINS = re.compile(r"(?i)(?<![\w-])(?:tim-fin|the-normal-chris)(?![\w-])")
 
@@ -96,6 +98,9 @@ def scan_text(place, text, prose=True):
         for name, rule in rules.items():
             if rule.search(line):
                 report(f"{place}:{number}", name)
+        person = re.match(r"(?i)\s*[a-z-]+-by: (.+?) ?<(.+?)>", line)
+        if person:
+            scan_person(f"{place}:{number}", *person.groups())
         if has_term(line):
             report(f"{place}:{number}", "word on the private list")
         elif number < len(lines) and not has_term(lines[number]) and has_term(line + "\n" + lines[number]):
@@ -192,14 +197,14 @@ def git(*args):
 
 
 def scan_person(place, name, email):
-    """A commit may show a GitHub login and its no-reply address, and nothing else."""
+    """A commit may show a login or an allowed profile name, with a no-reply address."""
     if (name, email) in (("GitHub", "noreply@github.com"), ("Claude", "noreply@anthropic.com")):
         return
     match = NOREPLY.fullmatch(email)
     if not match:
         report(place, "email that is not a GitHub no-reply address")
-    if not match or name.lower() != match[1].lower():
-        report(place, "name that is not the GitHub login")
+    if not match or name not in (match[1], PUBLIC_PROFILES.get(match[1])):
+        report(place, "name that is not public on GitHub")
 
 
 def scan_tag(name):
@@ -257,13 +262,10 @@ mode.add_argument("--range")
 mode.add_argument("--tags", action="store_true")
 mode.add_argument("--text")
 mode.add_argument("--event")
-parser.add_argument("--need-list", action="store_true", help="stop if there is no private word list")
 args = parser.parse_args()
 TERMS = load_terms()
 if not TERMS:
     print("warn  no private word list, so this run cannot find names", file=sys.stderr)
-    if args.need_list:
-        sys.exit(2)
 try:
     if args.all:
         scan_tree(git("ls-tree", "-r", "--name-only", "-z", "HEAD"), "HEAD")

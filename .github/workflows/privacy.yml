@@ -29,8 +29,7 @@ jobs:
       - name: Check an issue or a comment
         if: github.event_name == 'issues' || github.event_name == 'issue_comment'
         run: python3 scripts/privacy_check.py --event "$GITHUB_EVENT_PATH"
-      # A pull request from a fork gets no private words from GitHub, so it fails here. The owner
-      # must read it and move it to a branch in this repo.
+      # A pull request from a fork gets no private words from GitHub, so the owner must read it.
       - name: Check the text, the files, the commits and the tags
         if: github.event_name == 'push' || github.event_name == 'pull_request'
         env:
@@ -38,7 +37,7 @@ jobs:
         run: |
           status=0
           for what in "--event $GITHUB_EVENT_PATH" "--all" "--range HEAD" "--tags"; do
-            python3 scripts/privacy_check.py --need-list $what || status=1
+            python3 scripts/privacy_check.py $what || status=1
           done
           exit $status
       - name: Check the full history for keys

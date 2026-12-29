@@ -92,12 +92,6 @@ class Text(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(self.check(text).returncode, 1)
 
-    def test_missing_list(self):
-        env = {**ENV, "PRIVATE_TERMS": "", "HOME": "/nonexistent"}
-        result = subprocess.run([sys.executable, CHECK, "--need-list", "--text", "-"], input="hi",
-                                text=True, capture_output=True, env=env)
-        self.assertEqual(result.returncode, 2)
-
     def test_event(self):
         with tempfile.NamedTemporaryFile("w", suffix=".json") as event:
             json.dump({"pull_request": {"title": "hi", "body": BAD_TEXT["phone number"],
@@ -194,6 +188,23 @@ class Repo(unittest.TestCase):
     def test_push_hook_reads_the_author(self):
         self.commit("note.md", b"hi", "--author", "Real Name <1+login@users.noreply.github.com>")
         self.assertNotEqual(self.git("push", "origin", "main").returncode, 0)
+
+    def test_allowed_profile_name(self):
+        address = " <1+tim-fin" + "@users.noreply.github.com>"
+        self.commit("note.md", b"hi", "--author", "Tim F" + address)
+        self.assertEqual(self.git("push", "origin", "main").returncode, 0)
+        for other in ("Tim Other" + address, "Tim F <1+login" + "@users.noreply.github.com>"):
+            with self.subTest(other):
+                self.commit("note.md", other.encode()[::-1], "--author", other)
+                self.assertNotEqual(self.git("push", "origin", "main").returncode, 0)
+                self.git("reset", "-q", "--hard", "origin/main")
+
+    def test_name_in_a_trailer(self):
+        address = " <1+login" + "@users.noreply.github.com>"
+        for name, code in (("login", 0), ("Real Name", 1)):
+            with self.subTest(name):
+                result = self.git("commit", "--allow-empty", "-qm", f"Hi\n\nCo-authored-by: {name}{address}")
+                self.assertEqual(result.returncode, code)
 
     def test_push_hook_reads_a_tag(self):
         self.git("tag", "-am", BAD_TEXT["phone number"], "v1")
