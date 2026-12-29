@@ -37,6 +37,7 @@ on the flat back. Mark the mirrored pieces, because both sets use the same lette
 - PETG, dry, supports off, flat wall side down, textured plate
 - 5 walls, 100% infill, 0.2 mm layers (set in the files as a height range)
 - Base 241.2 x 100.2 x 24.3 mm, about 32 g. Cap 105.5 x 100.2 x 24.3 mm, about 21 g.
+- Test slices: about 72 minutes for the base and 52 minutes for the cap in PETG
 - The base leaves about 7 mm at each end of the 256 mm bed. It slices on the P2S
   without a warning.
 - The claws taper to a feather edge, so check them in the slicer preview.
@@ -44,6 +45,10 @@ on the flat back. Mark the mirrored pieces, because both sets use the same lette
 - `source/printer.txt` still names the P1S the design was first made for.
 
 ## Before it holds the glass
+
+> [!WARNING]
+> Do not hang glass on this mount yet. It fits one specific piece, and its fit and strength are not
+> proven on a real print.
 
 Dry-fit both pieces, then hang the empty bottom piece with 2 kg on its two claws overnight.
 Full steps are in the live design's Build it tab. Have someone qualified check the mount

@@ -7,7 +7,7 @@ Status: **v1 ready to slice, not printed yet.**
 
 Live design: https://claude.ai/artifact/BPUDAwRqkzzwzgkkEQqPKv
 
-## Parts (one plate, no supports, about 20 g of PLA)
+## Parts (one plate, no supports, about 20 g and 50 minutes in PLA)
 
 - Gauge block, 106 x 38 x 7 mm: eight round holes and eight flat slots
 - Round peg, 8 mm diameter
@@ -32,4 +32,4 @@ Let the parts cool. Start each key at .40 and work down.
 - Gap that needs a firm push: press fit
 
 Stop before forcing it. A stuck key can be pushed out from below.
-Record the round and flat results in `../_shared/fits.md`.
+Record the round and flat results in [`docs/fits.md`](../../docs/fits.md).

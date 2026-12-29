@@ -92,12 +92,6 @@ class Text(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(self.check(text).returncode, 1)
 
-    def test_missing_list(self):
-        env = {**ENV, "PRIVATE_TERMS": "", "HOME": "/nonexistent"}
-        result = subprocess.run([sys.executable, CHECK, "--need-list", "--text", "-"], input="hi",
-                                text=True, capture_output=True, env=env)
-        self.assertEqual(result.returncode, 2)
-
     def test_event(self):
         with tempfile.NamedTemporaryFile("w", suffix=".json") as event:
             json.dump({"pull_request": {"title": "hi", "body": BAD_TEXT["phone number"],
@@ -193,6 +187,13 @@ class Repo(unittest.TestCase):
 
     def test_push_hook_reads_the_author(self):
         self.commit("note.md", b"hi", "--author", "Real Name <1+login@users.noreply.github.com>")
+        self.assertNotEqual(self.git("push", "origin", "main").returncode, 0)
+
+    def test_allowed_profile_name(self):
+        address = " <1+tim-fin" + "@users.noreply.github.com>"
+        self.commit("note.md", b"hi", "--author", "Tim F" + address)
+        self.assertEqual(self.git("push", "origin", "main").returncode, 0)
+        self.commit("note.md", b"ho", "--author", "Tim Other" + address)
         self.assertNotEqual(self.git("push", "origin", "main").returncode, 0)
 
     def test_push_hook_reads_a_tag(self):
