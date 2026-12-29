@@ -1,0 +1,179 @@
+{
+ "title": "Build it",
+ "about": "Print the mount, bond the glass in and hang it",
+ "show": "build",
+ "format": "4.159",
+ "inputs": [
+  "85 mm <= glass.width <= 100 mm",
+  "300 mm <= glass.length <= 330 mm",
+  "7 mm <= glass.thick <= 9 mm",
+  "8.2 mm <= room.depth <= 8.6 mm",
+  "base.hub_t = 5 mm",
+  "base.key_z = 45 mm",
+  "base.leg_t = 4 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material} filament, clear if you have it",
+   "parts": [
+    "base.part",
+    "cap.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}. Clear shows least through the glass.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "No. 6 pan head screw with a drywall anchor",
+   "note": "Rated for 10 kg or more. The head must be at most 7.5 mm wide and 2.5 mm tall.",
+   "count": 1
+  },
+  {
+   "name": "Clear neutral-cure silicone, small tube",
+   "note": "The kind for glass and mirrors, marked neutral cure. It fills the last 0.4 mm and cushions the glass.",
+   "count": 1
+  },
+  {
+   "name": "5-minute epoxy, or low-bloom gel superglue",
+   "note": "Holds the two pieces together for good. Ordinary superglue can leave a white haze on glass.",
+   "count": 1
+  },
+  {
+   "name": "Rubbing alcohol",
+   "note": "To clean the claws and glass before sticking."
+  }
+ ],
+ "tools": [
+  "Sandpaper",
+  "Pencil and tape measure",
+  "Stud finder",
+  "Screwdriver",
+  "Masking tape"
+ ],
+ "making": [
+  {
+   "parts": [
+    "base.part",
+    "cap.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print both pieces flat",
+     "note": "Print the small test corners first, and use the depth that fits your glass best.\nLay the flat wall side on the bed. Leave supports off.\nThe bottom piece needs {base.zsize as length} of bed length.\nPrint dry filament, solid inside.",
+     "do": "printer_3d"
+    },
+    {
+     "title": "Smooth the claws",
+     "note": "Sand away anything sharp or rough inside the four claws, so nothing hard can press on the glass.\nClear any strings from the tongue and its grooves.\nScuff the sides of the tongue and grooves lightly, so that glue grips.",
+     "do": {
+      "tool": "sandpaper",
+      "on": "all"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Try it all without glue",
+   "note": "Slide the cap's tongue into the grooves. It should move only up and down, and stop 1.5 mm past its place.\nIf it won't slide, sand its edges lightly.\nThen try both pieces on the glass, over a towel. The glass should go in without force. If it doesn't, stop, and sand or reprint.\nTake it apart again.",
+   "do": {
+    "tool": "dry_fit",
+    "on": "base + cap"
+   }
+  },
+  {
+   "title": "Put the anchor in the wall",
+   "note": "Check for pipes and wires first.\nMark the screw {glass.zmax - base.key_z as length} below where the top of the glass will be.\nFit the anchor. If you hit a stud, skip it and drive the screw into the wood.\nLeave the screw head about 2 mm off the wall.",
+   "do": {
+    "tool": "drill",
+    "does": "nothing",
+    "on": "wall",
+    "at": [
+     [
+      "0 mm",
+      "0 mm",
+      "{base.key_z}"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Test the bottom piece alone",
+   "note": "Hang the empty bottom piece: head in the round hole, then down 11 mm.\nTurn the screw until it slides on snugly.\nHang 2 kg from the two bottom claws overnight.\nStop if the anchor or the plastic has moved, cracked or bent.",
+   "moves": [
+    {
+     "on": "base",
+     "wall": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Put silicone in the bottom claws",
+   "note": "Take it down. Wipe the claws and the glass corners with alcohol.\nPut a pea-sized dot of silicone in the end of each bottom claw, and a small one behind its front lip.\nYou have about 10 minutes before it skins over.",
+   "do": {
+    "tool": "caulk_gun",
+    "does": "nothing",
+    "on": "base"
+   },
+   "show": [
+    "base",
+    "cap"
+   ]
+  },
+  {
+   "title": "Slide the glass into the bottom",
+   "note": "Lay the glass face down on a folded towel, with both ends hanging free.\nSlide the bottom claws on until both corners meet the silicone. Don't force it.\nWipe off what squeezes out.",
+   "moves": [
+    {
+     "add": [
+      "tiles_deep",
+      "tiles_sky",
+      "tiles_turq"
+     ],
+     "on": "glass",
+     "from": "-y"
+    },
+    {
+     "add": "base",
+     "on": "glass",
+     "from": "-z",
+     "up": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Slide the cap on",
+   "note": "Put the same dots of silicone in the two top claws.\nSlide the cap's tongue straight down into the grooves, over the top corners.\nPush with a finger or two until the glass no longer rattles, then stop. It isn't meant to squeeze the glass.",
+   "moves": [
+    {
+     "add": "cap",
+     "on": "base",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Glue the pieces for good",
+   "note": "Keep it face down. Cover the glass beside the joint with masking tape.\nFill the four small oval wells at the back with glue, level with the plastic. Scrape off any lump, so the back sits flat.\nThis can't be undone. Leave it flat for 24 hours, so the silicone cures too.\nThen tilt it each way over the towel. The glass shouldn't shift.",
+   "do": {
+    "tool": "glue",
+    "on": "base + cap"
+   }
+  },
+  {
+   "title": "Hang it",
+   "note": "Hold it by the glass, with both hands.\nPut the round hole over the screw head, then lower it 11 mm until it stops.\nPull gently forward to feel that the head has caught. It should settle upright by itself.\nCheck the screw, glue and claws once or twice a year.",
+   "moves": [
+    {
+     "on": "base",
+     "wall": "+y"
+    }
+   ]
+  }
+ ]
+}

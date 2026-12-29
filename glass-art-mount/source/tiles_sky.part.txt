@@ -1,0 +1,22 @@
+partdown 3
+part "Sky blue tiles" {
+  use g = part("glass.part")
+  material "Soda-lime glass" (density: 2500 kg/m3)
+  color "#52b4e0"
+  bought
+  designation ""
+  // Already counted in the panel's 613 g
+  mass 0.01 g
+  // rough: placed by eye from the photo, for looks only
+  sketch tile_plan on xz { outline = rect(29 mm, 47 mm, center: [-24 mm, 81 mm], corner: 3 mm) + rect(24 mm, 45 mm, center: [21 mm, 19 mm], corner: 3 mm) + rect(31 mm, 31 mm, center: [-21 mm, -32 mm], corner: 3 mm) + rect(32 mm, 21 mm, center: [23 mm, -79 mm], corner: 3 mm) + rect(30 mm, 43 mm, center: [-21 mm, -123 mm], corner: 3 mm) }
+  tiles = extrude(tile_plan, 40 mm)
+  let r = g.bend_r - g.thick
+  let sx = 0.7 mm * sin(g.curl)
+  let sy = 0.7 mm * cos(g.curl)
+  let y0 = -g.stand - g.thick
+  sketch skin on xy {
+    outline = path([-g.flat / 2, y0], line([g.flat / 2, y0]), arc([g.fx, g.fy], radius: r, way: cw), line([g.fx - sx, g.fy - sy]), arc([g.flat / 2, y0 - 0.7 mm], radius: r - 0.7 mm, way: ccw), line([-g.flat / 2, y0 - 0.7 mm]), arc([-g.fx + sx, g.fy - sy], radius: r - 0.7 mm, way: ccw), line([-g.fx, g.fy]), arc([-g.flat / 2, y0], radius: r, way: cw))
+  }
+  follow_glass = cut(skin, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

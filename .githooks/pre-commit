@@ -1,0 +1,6 @@
+#!/bin/sh
+# Stops a commit that holds a key or an identifiable detail.
+set -e
+scripts/privacy_check.py --staged
+if command -v gitleaks >/dev/null; then gitleaks git --staged --redact --no-banner --log-level error .
+else echo "warn  gitleaks is missing, so only the basic key rules ran" >&2; fi

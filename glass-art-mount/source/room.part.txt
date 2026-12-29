@@ -1,0 +1,19 @@
+partdown 3
+part "Room for the glass" {
+  use g = part("glass.part")
+  // why: the test print's pocket was 10 mm deep and much too loose, though right in length and width. This leaves 0.4 mm round the measured glass, for silicone
+  param depth = 8.4 mm in 7..10 mm "Pocket depth, front to back"
+  // why: this keeps the glass off the hub, and its gap to the wall as it was
+  param behind = 0.2 mm in 0.1..1 mm "Gap behind the glass"
+  // why: these two fitted well in the test print
+  param gap = 1 mm in 0.5..2 mm "Gap round the corner"
+  param skim = 0.6 mm in 0.4..1 mm "Gap past the corner"
+
+  // A shape round the glass that is `side` larger, `back` behind it and `deep` through, curled about the same center
+  let rim = formula(edge, is: edge * (cos(g.curl) + sin(g.curl) - 1))
+  let sweep_to = formula(side, back, edge, is: asin((g.width / 2 + side + rim(edge) - g.flat / 2) / (g.bend_r + back)))
+  let height = formula(side, back, deep, edge, is: (g.bend_r + back) * (1 - cos(sweep_to(side, back, edge))) + deep * cos(sweep_to(side, back, edge)) - rim(edge))
+  use near_shape = part("glass.part", width: g.width + 2 * skim, length: g.length + 2 * skim, thick: depth, flat: g.flat, rise: height(skim, behind, depth, 2 mm), stand: g.stand - behind, corner_r: g.corner_r + skim, edge_r: 2 mm)
+  material "PETG"
+  room = import(near_shape)
+}

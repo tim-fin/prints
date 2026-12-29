@@ -1,0 +1,21 @@
+#!/bin/sh
+# Checks every commit that GitHub does not have yet, before it leaves this computer.
+set -e
+none=$(git hash-object --stdin </dev/null | tr '0-9a-f' '0')
+while read -r _ new remote_ref _; do
+  [ "$new" = "$none" ] && continue
+  printf '%s\n' "$remote_ref" | scripts/privacy_check.py --text -
+  scripts/privacy_check.py --range "$new --not --remotes=$1"
+  if command -v gitleaks >/dev/null; then
+    gitleaks git --log-opts="$new --not --remotes=$1" --redact --no-banner --log-level error .
+  fi
+done
+
+# Test the check itself, then note the commit that passed. The note stays in .git.
+[ -f scripts/test_privacy_check.py ] || exit 0
+tests=$(env -u GIT_DIR -u GIT_WORK_TREE python3 scripts/test_privacy_check.py 2>&1) || { printf '%s\n' "$tests" >&2; exit 1; }
+[ -z "$(git status --porcelain)" ] || exit 0
+branch=$(git rev-parse --abbrev-ref HEAD | sed 's|/|__|g')
+marks=$(git rev-parse --git-common-dir)/ci-markers
+mkdir -p "$marks"
+printf '%s %s\n' "$(git rev-parse HEAD)" "$(date +%s)" >"$marks/$branch"

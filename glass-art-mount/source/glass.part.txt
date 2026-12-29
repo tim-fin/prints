@@ -1,0 +1,47 @@
+partdown 3
+part "Glass panel" {
+  material "Soda-lime glass" (density: 2500 kg/m3)
+  color "#bfe0e6"
+  bought
+  designation ""
+  mass 613 g
+  param width = 93.62 mm in 80..120 mm "Width"
+  param length = 315.5 mm in 280..360 mm "Length"
+  param thick = 8.01 mm in 5..20 mm "Thickness"
+  param flat = 31 mm in 10..60 mm "Flat strip at the back"
+  param rise = 16 mm in 10..34 mm "Table to top of the raised edge"
+  // why: about that of an AAA battery, as the user measured
+  param corner_r = 5.25 mm in 3..14 mm "Corner radius"
+  // rough: the rounding of the rim, judged by eye from the photos
+  param edge_r = 2.5 mm in 0.5..8 mm "Edge rounding"
+  param stand = 6 mm in 2..15 mm "Gap from wall to flat back"
+
+  // The curl angle that gives this rise and width, found by a few repeats
+  let kc = formula(u, is: (1 - u * u) / (1 + u * u))
+  let ks = formula(u, is: 2 * u / (1 + u * u))
+  let lost = formula(u, is: edge_r * (kc(u) + ks(u) - 1))
+  let next = formula(u, is: (rise + lost(u) - thick * kc(u)) / ((width - flat) / 2 + lost(u)))
+  let u1 = 0.29
+  let u2 = next(u1)
+  let u3 = next(u2)
+  let u4 = next(u3)
+  let u5 = next(u4)
+  let u6 = next(u5)
+  let u7 = next(u6)
+  let u8 = next(u7)
+  let curl = 2 * atan(u8)
+  let bx = width / 2 + lost(u8)
+  let run = bx - flat / 2
+  let bend_r = run / sin(curl)
+  let by = -(stand + bend_r * (1 - cos(curl)))
+  let fx = bx - thick * sin(curl)
+  let fy = by - thick * cos(curl)
+
+  sketch section on xy(-length / 2) { outline = path([-flat / 2, -stand], line([flat / 2, -stand]), arc([bx, by], radius: bend_r, way: cw), line([fx, fy]), arc([flat / 2, -stand - thick], radius: bend_r - thick, way: ccw), line([-flat / 2, -stand - thick]), arc([-fx, fy], radius: bend_r - thick, way: ccw), line([-bx, by]), arc([-flat / 2, -stand], radius: bend_r, way: cw)) }
+  panel = extrude(section, length)
+  // Rounded corners, as in the photos
+  round_corners = fillet(edges(panel.start + panel.end, panel.side(outline.seg[2]) + panel.side(outline.seg[6])), corner_r)
+  // The kiln leaves the rim rounded
+  soft_rim = fillet(edges(panel.start + panel.end, panel.side(outline.seg[4]) + panel.side(outline.seg[0])), edge_r)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

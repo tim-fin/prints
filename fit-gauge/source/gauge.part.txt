@@ -1,0 +1,76 @@
+partdown 3
+part "Gauge block" {
+  material "PLA"
+  color "#d9653b"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  use peg = part("peg.part")
+  use tongue = part("tongue.part")
+
+  param pitch = 13 mm in 12..18 mm "Spacing of the gaps"
+  param thick = 7 mm in 5..12 mm "Thickness"
+  let gap = [0 mm, 0.05 mm, 0.1 mm, 0.15 mm, 0.2 mm, 0.25 mm, 0.3 mm, 0.4 mm]
+  let hole_y = 11 mm
+  let slot_y = -10 mm
+
+  // The plate that holds one round and one flat fit in each column
+  sketch plate_plan on xy { outline = rect(8 * pitch + 2 mm, 38 mm, corner: 5 mm) }
+  plate = extrude(plate_plan, thick)
+  // Broken edges, so that the first layer's spread leaves no lip
+  soft_rim = chamfer(edges(plate.top + plate.bottom, plate.sides), 0.8 mm)
+
+  // Round holes, each larger than the peg by its gap on every side
+  sketch bore_plan on plate.top {
+    b0 = circle(d: peg.pin_d + 2 * gap[0], center: [-3.5 * pitch, hole_y])
+    b1 = circle(d: peg.pin_d + 2 * gap[1], center: [-2.5 * pitch, hole_y])
+    b2 = circle(d: peg.pin_d + 2 * gap[2], center: [-1.5 * pitch, hole_y])
+    b3 = circle(d: peg.pin_d + 2 * gap[3], center: [-0.5 * pitch, hole_y])
+    b4 = circle(d: peg.pin_d + 2 * gap[4], center: [0.5 * pitch, hole_y])
+    b5 = circle(d: peg.pin_d + 2 * gap[5], center: [1.5 * pitch, hole_y])
+    b6 = circle(d: peg.pin_d + 2 * gap[6], center: [2.5 * pitch, hole_y])
+    b7 = circle(d: peg.pin_d + 2 * gap[7], center: [3.5 * pitch, hole_y])
+  }
+  bores = cut(bore_plan)
+  // Clears the fillet under the peg's knob, and the first layer's spread
+  bore_lead = chamfer(edges(bores.walls, plate.top + plate.bottom), 0.8 mm)
+
+  // Flat slots, each larger than the tongue by its gap on every side
+  let tw = tongue.blade_t
+  let tl = tongue.blade_w
+  sketch slot_plan on plate.top {
+    s0 = rect(tw + 2 * gap[0], tl + 2 * gap[0], center: [-3.5 * pitch, slot_y], corner: 0.6 mm)
+    s1 = rect(tw + 2 * gap[1], tl + 2 * gap[1], center: [-2.5 * pitch, slot_y], corner: 0.6 mm)
+    s2 = rect(tw + 2 * gap[2], tl + 2 * gap[2], center: [-1.5 * pitch, slot_y], corner: 0.6 mm)
+    s3 = rect(tw + 2 * gap[3], tl + 2 * gap[3], center: [-0.5 * pitch, slot_y], corner: 0.6 mm)
+    s4 = rect(tw + 2 * gap[4], tl + 2 * gap[4], center: [0.5 * pitch, slot_y], corner: 0.6 mm)
+    s5 = rect(tw + 2 * gap[5], tl + 2 * gap[5], center: [1.5 * pitch, slot_y], corner: 0.6 mm)
+    s6 = rect(tw + 2 * gap[6], tl + 2 * gap[6], center: [2.5 * pitch, slot_y], corner: 0.6 mm)
+    s7 = rect(tw + 2 * gap[7], tl + 2 * gap[7], center: [3.5 * pitch, slot_y], corner: 0.6 mm)
+  }
+  slots = cut(slot_plan)
+  // Clears the fillet under the tongue's grip, and the first layer's spread
+  slot_lead = chamfer(edges(slots.walls, plate.top + plate.bottom), 0.8 mm)
+
+  // The gap on each side, in mm
+  sketch label_plan on plate.top {
+    t0 = text(".00", height: 3.8 mm, font: bold, at: [-3.5 * pitch, 0], align: center)
+    t1 = text(".05", height: 3.8 mm, font: bold, at: [-2.5 * pitch, 0], align: center)
+    t2 = text(".10", height: 3.8 mm, font: bold, at: [-1.5 * pitch, 0], align: center)
+    t3 = text(".15", height: 3.8 mm, font: bold, at: [-0.5 * pitch, 0], align: center)
+    t4 = text(".20", height: 3.8 mm, font: bold, at: [0.5 * pitch, 0], align: center)
+    t5 = text(".25", height: 3.8 mm, font: bold, at: [1.5 * pitch, 0], align: center)
+    t6 = text(".30", height: 3.8 mm, font: bold, at: [2.5 * pitch, 0], align: center)
+    t7 = text(".40", height: 3.8 mm, font: bold, at: [3.5 * pitch, 0], align: center)
+  }
+  labels = cut(label_plan, depth: 0.6 mm)
+  // Says what the numbers mean, on the front edge
+  sketch note_plan on plate.front {
+    note = text("GAP PER SIDE, MM", height: 3.6 mm, font: bold, at: [0, 1.7 mm], align: center)
+  }
+  note = cut(note_plan, depth: 0.5 mm)
+
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame peg_seat = place(plate.top, at: [2.5 * pitch, hole_y])
+  frame tongue_seat = place(plate.top, at: [2.5 * pitch, slot_y])
+}

@@ -1,0 +1,6 @@
+.DS_Store
+*.gcode
+*.tmp
+result.json
+*.sliced.3mf
+__pycache__/

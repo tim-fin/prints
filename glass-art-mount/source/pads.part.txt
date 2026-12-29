@@ -1,0 +1,19 @@
+partdown 3
+part "Corner recesses" {
+  use g = part("glass.part")
+  use room = part("room.part")
+  // The same curl as the glass, about the same center, for a shape that is larger
+  let rim = formula(edge, is: edge * (cos(g.curl) + sin(g.curl) - 1))
+  let sweep_to = formula(side, back, edge, is: asin((g.width / 2 + side + rim(edge) - g.flat / 2) / (g.bend_r + back)))
+  let height = formula(side, back, deep, edge, is: (g.bend_r + back) * (1 - cos(sweep_to(side, back, edge))) + deep * cos(sweep_to(side, back, edge)) - rim(edge))
+  let size = 11.5 mm
+  use wide_shape = part("glass.part", width: g.width + 2 * room.gap, length: g.length + 2 * room.gap, thick: room.depth, flat: g.flat, rise: height(room.gap, room.behind, room.depth, 2 mm), stand: g.stand - room.behind, corner_r: g.corner_r + room.gap, edge_r: 2 mm)
+  material "PETG"
+  pads = import(wide_shape)
+  sketch corner_plan on xz {
+    one = rect(size + 5 mm, size + 5 mm, center: [g.width / 2 - size / 2 + 2.5 mm, g.length / 2 - size / 2 + 2.5 mm], corner: 3 mm)
+    right = one + mirror(one, across: x)
+    outline = right + mirror(right, across: y)
+  }
+  corners = cut(corner_plan, outside: true)
+}

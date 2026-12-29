@@ -1,0 +1,53 @@
+# Runs after a push, so the content is already on GitHub. It stops a merge into main, and it
+# reports a leak that got past the hooks. It cannot take back what was pushed.
+name: privacy
+on:
+  push:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created, edited]
+permissions:
+  contents: read
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          # Read the real commits, not the temporary merge that GitHub makes for a pull request.
+          ref: ${{ github.event.pull_request.head.sha || github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test the check with fake data
+        run: python3 scripts/test_privacy_check.py
+      # An issue or a comment can come from anybody, so those runs never get the private words.
+      # A reply from this check would confirm a guess.
+      - name: Check an issue or a comment
+        if: github.event_name == 'issues' || github.event_name == 'issue_comment'
+        run: python3 scripts/privacy_check.py --event "$GITHUB_EVENT_PATH"
+      # A pull request from a fork gets no private words from GitHub, so it fails here. The owner
+      # must read it and move it to a branch in this repo.
+      - name: Check the text, the files, the commits and the tags
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        env:
+          PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
+        run: |
+          status=0
+          for what in "--event $GITHUB_EVENT_PATH" "--all" "--range HEAD" "--tags"; do
+            python3 scripts/privacy_check.py --need-list $what || status=1
+          done
+          exit $status
+      - name: Check the full history for keys
+        if: always()
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -fsSL -o /tmp/gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v$VERSION/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "$SHA256  /tmp/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          /tmp/gitleaks git --redact --no-banner .

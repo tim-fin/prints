@@ -1,0 +1,26 @@
+partdown 3
+part "Flat tongue" {
+  material "PLA"
+  color "#2f6f73"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param blade_t = 4 mm in 2..5 mm "Tongue thickness"
+  param blade_w = 10 mm in 6..12 mm "Tongue width"
+  param blade_l = 9 mm in 6..16 mm "Tongue length"
+
+  // Long the same way as the tongue, so that it clears its neighbors
+  sketch grip_plan on xy { outline = rect(10 mm, 17 mm, corner: 3 mm) }
+  grip = extrude(grip_plan, 7 mm)
+  grip_foot = chamfer(edges(grip.bottom, grip.sides), 0.8 mm)
+
+  // The size that every slot is measured against
+  sketch blade_plan on grip.top { outline = rect(blade_t, blade_w, corner: 0.6 mm) }
+  blade = extrude(blade_plan, blade_l)
+  lead = chamfer(edges(blade.end, blade.sides), 0.5 mm)
+  // Strengthens the root, where a stuck tongue would snap
+  root = fillet(edges(blade.sides, grip.top, concave), 0.6 mm)
+
+  frame print_bed = place(grip.bottom, at: [0, 0])
+  frame seat = place(grip.top, at: [0, 0])
+}

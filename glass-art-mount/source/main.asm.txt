@@ -1,0 +1,17 @@
+partdown 3
+assembly "Glass art wall mount" {
+  use glass = part("glass.part")
+  use tiles_deep = part("tiles_deep.part")
+  use tiles_sky = part("tiles_sky.part")
+  use tiles_turq = part("tiles_turq.part")
+  use base = part("base.part")
+  use cap = part("cap.part")
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  joint glass_place = fixed(home, glass.seat, same_way: true)
+  joint tiles_deep_place = fixed(home, tiles_deep.seat, same_way: true)
+  joint tiles_sky_place = fixed(home, tiles_sky.seat, same_way: true)
+  joint tiles_turq_place = fixed(home, tiles_turq.seat, same_way: true)
+  joint base_place = fixed(home, base.seat, same_way: true)
+  joint cap_place = fixed(home, cap.seat, same_way: true)
+  check no_collisions(sweep: [])
+}

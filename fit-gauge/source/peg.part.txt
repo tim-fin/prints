@@ -1,0 +1,26 @@
+partdown 3
+part "Round peg" {
+  material "PLA"
+  color "#2f6f73"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param pin_d = 8 mm in 5..9 mm "Peg diameter"
+  param pin_l = 9 mm in 6..16 mm "Peg length"
+
+  // Six flats, so that a tight peg can be twisted out. Narrow enough to leave the label in view
+  sketch knob_plan on xy { outline = ngon(6, across: 13 mm) }
+  knob = extrude(knob_plan, 7 mm)
+  knob_corners = fillet(edges(knob, vertical), 2 mm)
+  knob_foot = chamfer(edges(knob.bottom, knob.sides), 0.8 mm)
+
+  // The size that every hole is measured against
+  sketch pin_plan on knob.top { outline = circle(d: pin_d) }
+  pin = extrude(pin_plan, pin_l)
+  lead = chamfer(edges(pin.end, pin.sides), 0.8 mm)
+  // Strengthens the root, where a stuck peg would snap
+  root = fillet(edges(pin.sides, knob.top, concave), 0.6 mm)
+
+  frame print_bed = place(knob.bottom, at: [0, 0])
+  frame seat = place(knob.top, at: [0, 0])
+}

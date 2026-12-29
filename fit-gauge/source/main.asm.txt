@@ -1,0 +1,9 @@
+partdown 3
+assembly "Fit gauge" {
+  use gauge = part("gauge.part")
+  use peg = part("peg.part")
+  use tongue = part("tongue.part")
+  // Both keys park in the .30 column
+  joint peg_slide = prismatic(gauge.peg_seat, peg.seat, limit: 0..25 mm, at: 0 mm)
+  joint tongue_slide = prismatic(gauge.tongue_seat, tongue.seat, limit: 0..25 mm, at: 0 mm)
+}

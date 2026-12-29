@@ -1,0 +1,46 @@
+partdown 3
+part "Top cap" {
+  use g = part("glass.part")
+  use room = part("room.part")
+  use pads = part("pads.part")
+  use claws = part("claws.part", lower: 0)
+  material "PETG"
+  color "#dfe7e8"
+  made by print(walls: 5, infill: 100, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+  use base = part("base.part")
+  let hub_t = base.hub_t
+  sketch frame_plan on xz {
+    outline = path([-16 mm, 81.5 mm], line([16 mm, 81.5 mm]), line([16 mm, 87 mm]), spline([[18.6 mm, 99 mm], [23.2 mm, 113 mm], [29.6 mm, 128 mm], [38 mm, 143 mm]], smooth: start), line([31 mm, 147 mm]), spline([[23.6 mm, 131 mm], [14.5 mm, 115 mm], [0 mm, 106 mm], [-14.5 mm, 115 mm], [-23.6 mm, 131 mm], [-31 mm, 147 mm]]), line([-38 mm, 143 mm]), spline([[-29.6 mm, 128 mm], [-23.2 mm, 113 mm], [-18.6 mm, 99 mm], [-16 mm, 87 mm]], smooth: end))
+  }
+  frame_body = extrude(frame_plan, hub_t)
+  sketch taper on yz { outline = polygon([[-hub_t, 95 mm], [-base.leg_t, 112 mm], [-base.leg_t, 170 mm], [-hub_t - 5 mm, 170 mm], [-hub_t - 5 mm, 95 mm]]) }
+  thin_legs = cut(taper)
+  // Soft, melted-looking edges
+  soft_front = fillet(edges(thin_legs, frame_body.sides), 1.2 mm)
+  soft_back = chamfer(edges(frame_body.start, frame_body.sides), 0.8 mm)
+
+
+  // why: one solid tongue in place of the springy pawls, which did not hold. It is glued for good
+  sketch tongue_plan on xz { tongue = rect(23.2 mm, 30.3 mm, center: [0, 70.85 mm], corner: 1 mm) }
+  tongue = extrude(tongue_plan, hub_t)
+  // The first layer spreads, so this edge must not jam
+  easy_start = chamfer(edges(tongue.start, tongue.side(left) + tongue.side(right) + tongue.side(bottom)), 0.4 mm)
+  // Ridges that run in the V grooves, so the cap moves only up and down
+  sketch ridge_plan on xy(57 mm) { v = polygon([[11.5 mm, -hub_t / 2 + 1.5 mm], [13 mm, -hub_t / 2], [11.5 mm, -hub_t / 2 - 1.5 mm]])
+    outline = v + mirror(v, across: y) }
+  ridges = extrude(ridge_plan, 25 mm)
+  // Glue sets in these wells across both parts, and keys them together
+  sketch well_plan on xz(2 mm) { one = slot(from: [11.8 mm, 61 mm], to: [11.8 mm, 64.5 mm], width: 2.4 mm)
+    two = slot(from: [11.8 mm, 71.5 mm], to: [11.8 mm, 75 mm], width: 2.4 mm)
+    outline = one + two + mirror(one + two, across: y) }
+  glue_wells = cut(well_plan, depth: 3 mm)
+
+  // The claws are a rounded skin around the glass
+  claw_skin = import(claws)
+  // Room for the glass
+  nest = cut(import: room)
+  corner_recess = cut(import: pads)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 1, 0])
+}

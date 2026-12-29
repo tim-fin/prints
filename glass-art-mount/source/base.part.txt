@@ -1,0 +1,60 @@
+partdown 3
+part "Bottom piece" {
+  use g = part("glass.part")
+  use room = part("room.part")
+  use pads = part("pads.part")
+  use claws = part("claws.part", lower: 1)
+  material "PETG"
+  color "#dfe7e8"
+  made by print(walls: 5, infill: 100, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+  param hub_t = 5 mm in 4.6..8 mm "Thickness at the keyhole"
+  param leg_t = 4 mm in 3..5 mm "Thickness of the legs"
+  // why: one screw, so nothing has to be lined up on the wall
+  param key_z = 45 mm in 42..45 mm "Height of the wall screw"
+  // why: the user wants one solid piece from the bottom claws to the wall screw
+  sketch frame_plan on xz {
+    outline = path([-16 mm, 80 mm], line([16 mm, 80 mm]), line([16 mm, 56 mm]), spline([[15.2 mm, 34 mm], [15.4 mm, 8 mm], [18 mm, -28 mm], [22.6 mm, -66 mm], [29 mm, -104 mm], [38 mm, -142 mm]], smooth: start), line([31 mm, -147 mm]), spline([[23 mm, -112 mm], [15 mm, -72 mm], [9.2 mm, -34 mm], [5.6 mm, -4 mm], [0 mm, 10 mm], [-5.6 mm, -4 mm], [-9.2 mm, -34 mm], [-15 mm, -72 mm], [-23 mm, -112 mm], [-31 mm, -147 mm]]), line([-38 mm, -142 mm]), spline([[-29 mm, -104 mm], [-22.6 mm, -66 mm], [-18 mm, -28 mm], [-15.4 mm, 8 mm], [-15.2 mm, 34 mm], [-16 mm, 56 mm]], smooth: end))
+  }
+  frame_body = extrude(frame_plan, hub_t)
+  // why: the user wants a thin strap low down that ties the long legs together, behind the glass
+  param strap_w = 6 mm in 4..10 mm "Width of the strap"
+  sketch strap_plan on xz { outline = path([-31 mm, -132 mm], spline([[-22 mm, -122 mm], [-11 mm, -115.5 mm], [0, -113.5 mm], [11 mm, -115.5 mm], [22 mm, -122 mm], [31 mm, -132 mm]]), line([27.5 mm, -111 mm]), spline([[21 mm, -113.5 mm], [10.5 mm, -109.5 mm], [0, -113.5 mm + strap_w], [-10.5 mm, -109.5 mm], [-21 mm, -113.5 mm], [-27.5 mm, -111 mm]])) }
+  strap = extrude(strap_plan, leg_t)
+  // The legs thin out below the hub, to save plastic
+  sketch taper on yz { outline = polygon([[-hub_t, 20 mm], [-leg_t, -30 mm], [-leg_t, -170 mm], [-hub_t - 5 mm, -170 mm], [-hub_t - 5 mm, 20 mm]]) }
+  thin_legs = cut(taper)
+  // Soft, melted-looking edges
+  soft_front = fillet(edges(thin_legs, frame_body.sides), 1.2 mm)
+  soft_back = chamfer(edges(frame_body.start, frame_body.sides), 0.8 mm)
+
+
+  // The cap's tongue slides down here
+  sketch dock_plan on xz(hub_t) { outline = rect(23.6 mm, 28 mm, center: [0, 68 mm]) }
+  dock = cut(dock_plan, depth: 20 mm)
+  // why: V grooves both sides let the cap slide only up and down
+  sketch groove_plan on xy(81 mm) { v = polygon([[11.7 mm, -hub_t / 2 + 1.5 mm], [13.2 mm, -hub_t / 2], [11.7 mm, -hub_t / 2 - 1.5 mm]])
+    outline = v + mirror(v, across: y) }
+  grooves = cut(groove_plan, depth: 27 mm)
+  // Glue sets in these wells across both parts, and keys them together
+  sketch well_plan on xz(2 mm) { one = slot(from: [11.8 mm, 61 mm], to: [11.8 mm, 64.5 mm], width: 2.4 mm)
+    two = slot(from: [11.8 mm, 71.5 mm], to: [11.8 mm, 75 mm], width: 2.4 mm)
+    outline = one + two + mirror(one + two, across: y) }
+  glue_wells = cut(well_plan, depth: 3 mm)
+
+  // The screw head goes in at the bottom, then the mount drops 11 mm
+  sketch head_plan on xz(4.5 mm) { outline = slot(from: [0, key_z - 11 mm], to: [0, key_z], width: 8.6 mm) + circle(d: 10 mm, center: [0, key_z - 11 mm]) }
+  head_room = cut(head_plan, depth: 2.7 mm)
+  // why: a square corner here is where the layers would start to peel
+  strong_lip = fillet(edges(head_room.floor, head_room.walls), 0.6 mm)
+  sketch key_plan on xz(3 mm) { outline = circle(d: 10 mm, center: [0, key_z - 11 mm]) + slot(from: [0, key_z - 11 mm], to: [0, key_z], width: 4 mm) }
+  key_slot = cut(key_plan, depth: 5 mm)
+
+  // The claws are a rounded skin around the glass
+  claw_skin = import(claws)
+  // Room for the glass
+  nest = cut(import: room)
+  corner_recess = cut(import: pads)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 1, 0])
+}

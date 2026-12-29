@@ -1,0 +1,47 @@
+partdown 3
+part "Claw skin" {
+  use g = part("glass.part")
+  use room = part("room.part")
+  param shell = 2.4 mm in 1.6..4 mm "Claw thickness at the corner"
+  param tip = 0.8 mm in 0.8..2 mm "Claw thickness at its tips"
+  param reach = 21 mm in 16..34 mm "Curve of the claw"
+  param lower: count = 0 in 0..1
+  let out = room.gap + shell
+  let deep = room.depth + 2 * shell
+  let back = room.behind + shell
+  // The same curl as the glass, about the same center, for a shape that is larger
+  let rim = formula(edge, is: edge * (cos(g.curl) + sin(g.curl) - 1))
+  let sweep_to = formula(side, back, edge, is: asin((g.width / 2 + side + rim(edge) - g.flat / 2) / (g.bend_r + back)))
+  let height = formula(side, back, deep, edge, is: (g.bend_r + back) * (1 - cos(sweep_to(side, back, edge))) + deep * cos(sweep_to(side, back, edge)) - rim(edge))
+  use skin_shape = part("glass.part", width: g.width + 2 * out, length: g.length + 2 * out, thick: deep, flat: g.flat, rise: height(out, back, deep, 4.6 mm), stand: g.stand - back, corner_r: g.corner_r + out, edge_r: 4.6 mm)
+  material "PETG"
+  // A skin that follows the rim of the glass, like one more layer of it
+  skin = import(skin_shape)
+  let xo = g.width / 2 + out
+  let way = 1 - 2 * lower
+  let zo = way * (g.length / 2 + out)
+  sketch block_plan on xz { one = rect(36 mm, 36 mm, center: [xo - 16 mm, zo - way * 16 mm])
+    outline = one + mirror(one, across: y) }
+  blocks = cut(block_plan, outside: true)
+  // Full thickness only at the corner: from there it feathers out along the rim and over the face
+  let middle = 2.6 mm + reach
+  let from_edge = formula(a, b, is: max(0, sqrt((a - middle) * (a - middle) + (b - middle) * (b - middle)) - reach))
+  let thin = formula(a, b, is: (shell - tip + (room.gap - room.skim) * min(1, max(0, (4 mm - min(a, b)) / 1 mm))) * max(0, 1 - from_edge(a, b) / 4.5 mm))
+  let fade = formula(a, y0, is: max(14 mm - a, -y - y0 - 1.05 * (a - 14 mm)))
+  feather = cut(where: [min(inside - thin(xo - abs(x), abs(zo) - way * z), min(fade(xo - abs(x), 6.5 mm), fade(abs(zo) - way * z, 13 mm))) < 0 mm], detail: 0.35 mm)
+  // Each claw sweeps back to the rim in a crescent
+  sketch crescent on xz {
+    block = rect(27 mm, 27 mm, center: [xo - 12.5 mm, zo - way * 12.5 mm])
+    bite = circle(r: reach, center: [xo - middle, zo - way * middle])
+    one = block - bite
+    outline = one + mirror(one, across: y)
+  }
+  trim = cut(crescent, outside: true)
+  // The leg swells and melts into the claw, with no step at the back
+  roots = sculpt([
+    limb([[[24.6 mm, 30 mm][lower], -1 mm, way * 126 mm], [[31 mm, 33.6 mm][lower], -2 mm, way * 139 mm], [38.5 mm, -4 mm, way * 150.5 mm]], d: [[5 mm, 5 mm, 5 mm], [9.5 mm, 9 mm, 9.5 mm], [18 mm, 25 mm, 18 mm]], pair: true)
+  ], blend: 4 mm, detail: 0.4 mm)
+  // The wall side stays flat, for the wall and for the printer's bed
+  sketch wall_side on xz { outline = rect(200 mm, 400 mm) }
+  flat_back = cut(wall_side, depth: 30 mm)
+}

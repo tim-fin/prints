@@ -1,0 +1,33 @@
+# Printer
+
+- Bambu Lab P2S Combo (AMS 2 Pro), on its custom stand
+- Nozzle: 0.4 mm hardened steel
+- Build volume: 256 x 256 x 256 mm
+
+## Slicing setup
+
+Checked on an M4 MacBook Air on 2026-12-28.
+
+- Bambu Studio 02.09.02.65, from the Homebrew cask `bambu-studio`
+- Printer preset: Bambu Lab P2S 0.4 nozzle
+- Process preset: 0.20mm Standard @BBL P2S
+- Plate: Textured PEI
+- Filament presets: the bundled Bambu preset for each spool
+
+Test-slice a file before a release:
+
+    scripts/slice.py fit-gauge/release/v1/fit-gauge.3mf --filament pla
+
+A print keeps its own walls and infill inside its `.3mf`. This repo has no custom presets
+yet, because no print has been measured. When a measurement calls for one, add it to
+`_shared/presets/` and import it with **File > Import > Import Configs**. Do not edit the
+settings folder of Bambu Studio directly.
+
+Developer Mode is the owner's decision, and this workflow does not need it. The owner starts each print, after a look at the preview and the plate.
+
+## Filament notes
+
+Fill in once each spool has been printed.
+
+| Filament | Preset used | Dried? | Notes |
+|---|---|---|---|
