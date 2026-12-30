@@ -1,7 +1,8 @@
 # Print list
 
 Models by other people that the owner wants to print, checked against this printer. Files and
-pictures stay on the creator's page. Checked on 2026-12-28. Times and weights are the ones
+pictures stay on the creator's page. Each section gives the date it was
+checked. Times and weights are the ones
 shown on MakerWorld, not our own slices.
 
 ## Order
@@ -9,7 +10,12 @@ shown on MakerWorld, not our own slices.
 1. [Fit gauge](../models/fit-gauge/), our own first print.
 2. Desiccant pods for the AMS 2 Pro: the large pod with the hygrometer slot, then the rest of the set.
 
+Saved ideas, not in the queue yet: [lid rack](#lid-rack-for-under-a-shelf),
+[coffee bag clip](#coffee-bag-clip-with-a-spout), [washer drain tray](#drain-tray-for-an-lg-washer).
+
 ## Desiccant pods for the AMS 2 Pro
+
+Checked on 2026-12-28.
 
 | | Chosen | Also considered |
 |---|---|---|
@@ -52,6 +58,61 @@ Our own inference, not from owners: small gauges often use an LR44 cell, which o
 [60 °C](https://www.murata.com/products/productdata/8809693839390/LR44R-DATASHEET.pdf). No comment
 we read reports a gauge that failed from drying, but few mention it. Leave it in, and take it out
 for 65 °C cycles only to be careful.
+
+## Lid rack for under a shelf
+
+Checked on 2026-12-30. It hangs under a cabinet shelf and holds food container lids on edge.
+
+- **Model:** [SnapWare Snap-In Lid Rack](https://makerworld.com/en/models/2537708-snapware-snap-in-lid-rack-clean-cabinet-storage)
+  by SunShine.C!D. MakerWorld Exclusive License: link only.
+- **Profile:** 10 lids, 1 h, 30 g, rated 4.9 from 207 ratings, lists the P2S. Versions for 5 and 19 lids exist.
+- **Filament:** PLA Basic Jade White.
+- **Fits:** Pyrex Snapware, Sistema and Member's Mark, says the creator. Not for IKEA containers.
+- **Owners say:** two racks side by side stop the lids from tipping back. Mounting tape works in
+  place of screws. One owner found some lids too tall for it.
+- **Extra parts:** mounting tape, or 3 x 14 mm self-tapping screws.
+- **Before printing:** the owner's container brand.
+- **Status:** saved idea, not sliced yet.
+
+## Coffee bag clip with a spout
+
+Checked on 2026-12-30. It clamps an open bag and pours through a screw cap.
+
+- **Model:** [Coffee Clip, 2026 Design](https://makerworld.com/en/models/2277192) by H2Jack Concepts.
+  Standard Digital File License: link only.
+- **Better than** the same creator's [first version](https://makerworld.com/en/models/1826490-coffee-clip-with-screw-cap),
+  where several owners said that one side does not grip the bag.
+- **Profile:** "PETG - One Color Design", made for the P2S. The small clip is 2 h and 35 g, for bags
+  10 to 14 cm wide. The big clip is 4.2 h and 88 g, for bags 14 to 20 cm wide.
+- **Filament:** PETG Basic Black. One owner printed it in Bambu PETG without problems.
+- **Extra parts:** none. The soft seals need TPU, which is not on hand, and the creator calls them optional.
+- **Before printing:** the bag width, to pick the size.
+- **Status:** saved idea, not sliced yet.
+
+## Drain tray for an LG washer
+
+Checked on 2026-12-30. It catches the water when the pump filter behind the small front door is opened.
+
+| | Chosen | Also considered |
+|---|---|---|
+| Model | [LG Washer Pump Drain Bucket](https://makerworld.com/en/models/2632309-lg-washer-pump-drain-bucket-lg-washtower-drain) | [LG Washing Machine Filter Drain Tray](https://makerworld.com/en/models/1765116-lg-washing-machine-filter-drain-tray-a1-poop-bucke) |
+| Creator | Acuity3D | 3DPrintz |
+| License | Standard Digital File License: link only | Standard Digital File License: link only |
+| Made for | LG WashTower and the WM5700HVA front loader | LG filter openings of 75 mm, with spouts in several lengths |
+| Profile | 3.3 h, 184 g, lists the P2S | 3.5 h |
+| Rating of that profile | 4.7 from 31 ratings | 4.9 from 322 ratings |
+
+**Choice:** the Acuity3D bucket. It has fewer ratings, but it is the only one of the two that its
+creator tested on a WashTower and on a separate LG front loader, so it covers both kinds of stack.
+
+- **Filament:** PETG Basic Black, our choice. The creator recommends PLA or PETG.
+- **Walls:** use 4 in place of the profile's 2, to help it hold water. This is our own inference. Fill it
+  over a sink before the first use.
+- **Owners say:** it fits several other LG models. One still had a leak at the lip, because a metal
+  edge kept it from going all the way in. One with a pan under the washer had to lengthen the spout.
+- **In use:** take the small door off, push the bucket in firmly, and open the filter slowly. The
+  creator says not to drain with the small hose first.
+- **Status:** saved idea, not sliced yet.
 
 ## Add a model
 
