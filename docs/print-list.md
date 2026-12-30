@@ -71,7 +71,7 @@ Checked on 2026-12-30. It hangs under a cabinet shelf and holds food container l
 - **Owners say:** two racks side by side stop the lids from tipping back. Mounting tape works in
   place of screws. One owner found some lids too tall for it.
 - **Extra parts:** mounting tape, or 3 x 14 mm self-tapping screws.
-- **Before printing:** the owner's container brand.
+- **Choice:** two of the 10-lid racks. The owner's containers are Snapware, which this rack is made for.
 - **Status:** saved idea, not sliced yet.
 
 ## Coffee bag clip with a spout
@@ -82,11 +82,16 @@ Checked on 2026-12-30. It clamps an open bag and pours through a screw cap.
   Standard Digital File License: link only.
 - **Better than** the same creator's [first version](https://makerworld.com/en/models/1826490-coffee-clip-with-screw-cap),
   where several owners said that one side does not grip the bag.
-- **Profile:** "PETG - One Color Design", made for the P2S. The small clip is 2 h and 35 g, for bags
-  10 to 14 cm wide. The big clip is 4.2 h and 88 g, for bags 14 to 20 cm wide.
+- **Choice:** the small clip, for the usual 10 to 12 oz bags. It takes bags 10 to 14 cm wide. Bag
+  makers list 12 oz bags at about [9 to 11 cm](https://coffeetec.com/blogs/guide/coffee-bag-sizes) to
+  [13 cm](https://imipak.com/what-are-the-dimensions-of-a-12-oz-coffee-bag%EF%BC%9F/), and the creator
+  names the small clip of the first version "for 12 oz bags". Fold in the edges of a wider pouch.
+- **Profile:** "PETG - One Color Design", made for the P2S. Print only the plate with the small clip,
+  2 h and 35 g. The big clip is 4.2 h and 88 g, for bags 14 to 20 cm wide.
+- **Watch for:** the hinge. One owner's small clip broke there on an
+  [earlier version](https://makerworld.com/en/models/1879523). The creator says the 2026 one is stronger.
 - **Filament:** PETG Basic Black. One owner printed it in Bambu PETG without problems.
 - **Extra parts:** none. The soft seals need TPU, which is not on hand, and the creator calls them optional.
-- **Before printing:** the bag width, to pick the size.
 - **Status:** saved idea, not sliced yet.
 
 ## Drain tray for an LG washer
