@@ -61,17 +61,26 @@ for 65 °C cycles only to be careful.
 
 ## Lid rack for under a shelf
 
-Checked on 2026-12-30. It hangs under a cabinet shelf and holds food container lids on edge.
+Checked on 2026-12-30. It hangs under a cabinet shelf and holds food container lids on edge. The
+owner's containers are Bentgo. No rack we found has an owner report with Bentgo lids, so print
+one piece and try it before the rest.
 
-- **Model:** [SnapWare Snap-In Lid Rack](https://makerworld.com/en/models/2537708-snapware-snap-in-lid-rack-clean-cabinet-storage)
-  by SunShine.C!D. MakerWorld Exclusive License: link only.
-- **Profile:** 10 lids, 1 h, 30 g, rated 4.9 from 207 ratings, lists the P2S. Versions for 5 and 19 lids exist.
+| | For lids with side clips | For flat lids without clips |
+|---|---|---|
+| Bentgo lines | [Glass](https://bentgo.com/products/bentgo-glass-leak-proof-food-storage-set-14-piece-soft-aqua) | [Prep](https://bentgo.com/products/bentgo-prep-one-compartment-meal-prep-containers), and [Signature Glass](https://bentgo.com/products/bentgo-signature-glass-food-storage-set-12-piece), whose lids are glass |
+| Model | [Modular Lid Holder](https://makerworld.com/en/models/2544161) | [Modular Tupperware Lid Holder](https://makerworld.com/en/models/148781-modular-tupperware-lid-holder-extension-inserts-cu) |
+| Creator | Wolf | im.jackharvest |
+| License | Standard Digital File License: link only | Not recorded yet |
+| Mounting | Under the shelf, with tape or screws | Stands on the shelf |
+| Why | Made for clip-on lids of mixed brands, and its length is adjustable | The creator tags it for Bentgo, and it extends piece by piece |
+| Profile | 6.5 h, 264 g for the full set | 1.5 h a piece |
+| Rating of that profile | 4.9 from 71 ratings | 4.7 from 90 ratings |
+| Watch for | Long print | Some owners broke the pegs that join the pieces |
+
+- **Not chosen:** the [SnapWare Snap-In Lid Rack](https://makerworld.com/en/models/2537708-snapware-snap-in-lid-rack-clean-cabinet-storage).
+  Its creator lists Snapware, Sistema and Pyrex lids, and nobody we read mentions Bentgo.
 - **Filament:** PLA Basic Jade White.
-- **Fits:** Pyrex Snapware, Sistema and Member's Mark, says the creator. Not for IKEA containers.
-- **Owners say:** two racks side by side stop the lids from tipping back. Mounting tape works in
-  place of screws. One owner found some lids too tall for it.
-- **Extra parts:** mounting tape, or 3 x 14 mm self-tapping screws.
-- **Before printing:** the owner's container brand.
+- **Before printing:** which Bentgo line the owner has.
 - **Status:** saved idea, not sliced yet.
 
 ## Coffee bag clip with a spout
@@ -82,11 +91,16 @@ Checked on 2026-12-30. It clamps an open bag and pours through a screw cap.
   Standard Digital File License: link only.
 - **Better than** the same creator's [first version](https://makerworld.com/en/models/1826490-coffee-clip-with-screw-cap),
   where several owners said that one side does not grip the bag.
-- **Profile:** "PETG - One Color Design", made for the P2S. The small clip is 2 h and 35 g, for bags
-  10 to 14 cm wide. The big clip is 4.2 h and 88 g, for bags 14 to 20 cm wide.
+- **Choice:** the small clip, for the usual 10 to 12 oz bags. It takes bags 10 to 14 cm wide. Bag
+  makers list 12 oz bags at about [9 to 11 cm](https://coffeetec.com/blogs/guide/coffee-bag-sizes) to
+  [13 cm](https://imipak.com/what-are-the-dimensions-of-a-12-oz-coffee-bag%EF%BC%9F/), and the creator
+  names the small clip of the first version "for 12 oz bags". Fold in the edges of a wider pouch.
+- **Profile:** "PETG - One Color Design", made for the P2S. Print only the plate with the small clip,
+  2 h and 35 g. The big clip is 4.2 h and 88 g, for bags 14 to 20 cm wide.
+- **Watch for:** the hinge. One owner's small clip broke there on an
+  [earlier version](https://makerworld.com/en/models/1879523). The creator says the 2026 one is stronger.
 - **Filament:** PETG Basic Black. One owner printed it in Bambu PETG without problems.
 - **Extra parts:** none. The soft seals need TPU, which is not on hand, and the creator calls them optional.
-- **Before printing:** the bag width, to pick the size.
 - **Status:** saved idea, not sliced yet.
 
 ## Drain tray for an LG washer
