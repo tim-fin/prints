@@ -1,0 +1,60 @@
+partdown 3
+part "Spout" {
+  material "PETG"
+  color "#1c1c1e"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // rough: read off published photos of a WashTower tray. Measure the washer before printing the tray
+  param reach = 80 mm in 45..110 mm "Reach into the washer"
+  param bore_r = 39.5 mm in 34..44 mm "Inside radius"
+  // why: a rough water simulation ran back under the filter housing at 3 deg, and not at 6 deg
+  param slope = 6 deg in 0..10 deg "Slope toward the tray"
+  param deep = 28 mm in 20..34 mm "Depth of the trough"
+  param wall = 2.4 mm in 1.6..3 mm "Thickness at the tray"
+  param tip_wall = 1.2 mm in 0.8..2 mm "Thickness at the tip"
+  let nose = 8 mm
+  // why: the tray's back wall is 2 thick, and this slot drops over it by hand
+  let groove = 2.8 mm
+  let seat_z = nose + groove
+  let total = seat_z + reach
+  let rise = formula(z, is: (z - seat_z) * tan(slope))
+
+  // Half pipe that carries the water, thin at the tip so that it tucks under the filter housing
+  sketch nose_plan on xy {
+    ring0 = circle(r: bore_r + wall, center: [0, rise(0 mm)]) - circle(r: bore_r, center: [0, rise(0 mm)])
+    outline = ring0 & rect(120 mm, 60 mm, center: [0, deep - bore_r - 30 mm + rise(0 mm)])
+  }
+  sketch tip_plan on xy(total) {
+    ring1 = circle(r: bore_r + tip_wall, center: [0, rise(total)]) - circle(r: bore_r, center: [0, rise(total)])
+    outline = ring1 & rect(120 mm, 60 mm, center: [0, deep - bore_r - 30 mm + rise(total)])
+  }
+  trough = loft([nose_plan, tip_plan])
+
+  // Drip lip inside the tray. It drops the water clear of the seam, and is the foot on the print bed
+  sketch lip_plan on xy {
+    band = circle(r: bore_r + wall + 5 mm) - circle(r: bore_r + wall - 0.8 mm)
+    outline = band & rect(120 mm, 60 mm, center: [0, deep - bore_r - 31.4 mm])
+  }
+  drip_lip = extrude(lip_plan, nose)
+
+  // Collar outside the wall. Pushing the tray in presses it against the wall, and its slope prints without support
+  sketch collar_low on xy(seat_z - 0.2 mm) {
+    band = circle(r: bore_r + wall) - circle(r: bore_r + wall - 1 mm)
+    outline = band & rect(120 mm, 60 mm, center: [0, deep - bore_r - 31.4 mm])
+  }
+  sketch collar_high on xy(seat_z + 2.8 mm) {
+    band = circle(r: bore_r + wall + 3 mm) - circle(r: bore_r + wall - 1 mm)
+    outline = band & rect(120 mm, 60 mm, center: [0, deep - bore_r - 31.4 mm])
+  }
+  collar = loft([collar_low, collar_high])
+  sketch collar_top on xy(seat_z + 2.8 mm) {
+    band = circle(r: bore_r + wall + 3 mm) - circle(r: bore_r + wall - 1 mm)
+    outline = band & rect(120 mm, 60 mm, center: [0, deep - bore_r - 31.4 mm])
+  }
+  collar_edge = extrude(collar_top, 1.4 mm)
+
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+  // The middle of the wall slot, on the axis of the pipe
+  frame wall_seat = place(origin: [0, 0, nose + groove / 2], z: [0, 0, 1], x: [1, 0, 0])
+}

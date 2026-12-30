@@ -1,0 +1,71 @@
+partdown 3
+part "Tray" {
+  material "PETG"
+  color "#1c1c1e"
+  made by print(walls: 5, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  use spout = part("spout.part")
+
+  // rough: read off published photos of a WashTower tray. Measure from the floor before printing
+  param filter_h = 48 mm in 40..80 mm "Floor to the filter's lower edge"
+  param width = 200 mm in 150..224 mm "Width"
+  param length = 220 mm in 160..234 mm "Length"
+  param wall = 2 mm in 1.6..3 mm "Wall above the fill line"
+  param floor_t = 2 mm in 1.6..3 mm "Floor"
+  param fill_h = 28 mm in 20..60 mm "Height of the fill line"
+  let trough_h = filter_h - spout.reach * tan(spout.slope)
+  let axis_h = trough_h + spout.bore_r
+  let rim_h = trough_h + spout.deep
+  let round_r = 22 mm
+  let mid_y = -length / 2
+
+  sketch plan on xy { outline = rect(width, length, center: [0, mid_y], corner: round_r) }
+  body = extrude(plan, rim_h)
+
+  // Stiff rim on the front and the sides. The back stays flat, against the washer
+  sketch rim_low on xy(rim_h - 5 mm) { outline = rect(width - 0.4 mm, length - 0.4 mm, center: [0, mid_y], corner: round_r) }
+  sketch rim_high on xy(rim_h) { outline = rect(width + 8 mm, length + 4 mm, center: [0, mid_y - 2 mm], corner: round_r + 2 mm) }
+  rim = loft([rim_low, rim_high])
+
+  // Wings to lift the full tray with both hands, under 45 degrees so that they need no supports
+  sketch wing_section on xz(-mid_y) {
+    right_wing = polygon([[width / 2 - 1 mm, rim_h - 18 mm], [width / 2 - 1 mm, rim_h], [width / 2 + 14 mm, rim_h], [width / 2 + 14 mm, rim_h - 3 mm]])
+    outline = right_wing + mirror(right_wing, across: y)
+  }
+  wings = extrude(wing_section, 90 mm, both: true)
+
+  // Beak that gathers the water when the tray is tipped forward
+  sketch beak_low on xy(rim_h - 28 mm) { outline = polygon([[-30 mm, 1.2 mm - length], [-8 mm, 0.4 mm - length], [8 mm, 0.4 mm - length], [30 mm, 1.2 mm - length]]) }
+  sketch beak_high on xy(rim_h) { outline = polygon([[-34 mm, 1 mm - length], [-8 mm, -18 mm - length], [8 mm, -18 mm - length], [34 mm, 1 mm - length]]) }
+  beak = loft([beak_low, beak_high])
+
+  // Room for the water, with a ledge all round that marks where to stop and empty it
+  sketch upper_plan on xy(rim_h) { outline = rect(width - 2 * wall, length - 2 * wall, center: [0, mid_y], corner: round_r - wall) }
+  upper = cut(upper_plan, depth: rim_h - fill_h)
+  sketch lower_plan on xy(rim_h) { outline = rect(width - 2 * wall - 1.6 mm, length - 2 * wall - 1.6 mm, center: [0, mid_y], corner: round_r - wall - 0.8 mm) }
+  lower = cut(lower_plan, depth: rim_h - floor_t)
+
+  // The channel in the beak
+  sketch channel_low on xy(rim_h - 24 mm) { outline = polygon([[-28 mm, 3 mm - length], [-7 mm, 2.2 mm - length], [7 mm, 2.2 mm - length], [28 mm, 3 mm - length]]) }
+  sketch channel_high on xy(rim_h) { outline = polygon([[-30 mm, 3 mm - length], [-6.6 mm, -15.6 mm - length], [6.6 mm, -15.6 mm - length], [30 mm, 3 mm - length]]) }
+  channel = cut(loft: [channel_low, channel_high])
+
+  // Opening that the spout drops into
+
+  sketch notch_plan on xz { outline = circle(r: spout.bore_r + spout.wall + 0.6 mm, center: [0, axis_h]) }
+  notch = cut(notch_plan, depth: 6 mm, both: true)
+
+  // Rest for the small drain hose, on the side where the washer has it
+  sketch hose_plan on xz { outline = slot(from: [-64 mm, rim_h - 3 mm], to: [-64 mm, rim_h + 12 mm], width: 14 mm) }
+  hose_rest = cut(hose_plan, depth: 6 mm, both: true)
+
+  // Room for the wedges to start under the edge, and for the first layer's spread
+  foot = chamfer(edges(body.bottom, body.sides), 1.2 mm)
+  // Rounded so that lint rinses out
+  cove = fillet(edges(lower.floor, lower.walls), 4 mm)
+
+  frame print_bed = place(body.bottom, at: [0, 0])
+  frame spout_seat = place(origin: [0, -wall / 2, axis_h], z: [0, 1, 0], x: [-1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

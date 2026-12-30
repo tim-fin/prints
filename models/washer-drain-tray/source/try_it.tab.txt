@@ -1,0 +1,348 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.163",
+ "physics": 8,
+ "result": "simulated",
+ "about": "Drain the filter to the ledge, then carry and pour. A rough water simulation, not proof of a tight seal.",
+ "place": {
+  "like": "hallway",
+  "wall": "900 mm"
+ },
+ "design": {
+  "hollow": [
+   "tray",
+   "spout"
+  ],
+  "loose": [
+   "wedge[0]",
+   "wedge[1]"
+  ]
+ },
+ "props": {
+  "washer": {
+   "fixed": true,
+   "material": "steel",
+   "color": "#d9dcde",
+   "at": [
+    0,
+    "14 mm",
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      "270 mm",
+      "12 mm",
+      "800 mm"
+     ],
+     "at": [
+      "-210 mm",
+      0,
+      "415 mm"
+     ]
+    },
+    {
+     "box": [
+      "270 mm",
+      "12 mm",
+      "800 mm"
+     ],
+     "at": [
+      "210 mm",
+      0,
+      "415 mm"
+     ]
+    },
+    {
+     "box": [
+      "150 mm",
+      "12 mm",
+      "675 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "477.5 mm"
+     ]
+    },
+    {
+     "box": [
+      "150 mm",
+      "12 mm",
+      "15 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "22.5 mm"
+     ]
+    },
+    {
+     "cylinder": [
+      "440 mm",
+      "20 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      0,
+      "-8 mm",
+      "500 mm"
+     ],
+     "color": "#30353a",
+     "finish": "gloss"
+    },
+    {
+     "box": [
+      "690 mm",
+      "10 mm",
+      "800 mm"
+     ],
+     "at": [
+      0,
+      "200 mm",
+      "415 mm"
+     ],
+     "color": "#f2f2ef"
+    }
+   ]
+  },
+  "housing": {
+   "fixed": true,
+   "material": "ABS",
+   "color": "#eceae4",
+   "at": [
+    0,
+    "190 mm",
+    "tray.filter_h + 37.5 mm"
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       "37.5 mm",
+       0
+      ],
+      [
+       "37.5 mm",
+       "120 mm"
+      ]
+     ],
+     "wall": "3 mm"
+    }
+   ]
+  },
+  "tub": {
+   "fixed": true,
+   "material": "ceramic",
+   "color": "#f7f7f4",
+   "at": [
+    "0 mm",
+    "-760 mm",
+    0
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       "190 mm",
+       0
+      ],
+      [
+       "240 mm",
+       "130 mm"
+      ]
+     ],
+     "wall": "8 mm"
+    }
+   ]
+  }
+ },
+ "vessels": {
+  "tray": {},
+  "spout": {},
+  "tub": {}
+ },
+ "taps": {
+  "filter": {
+   "at": [
+    0,
+    "68 mm",
+    "tray.filter_h + 8 mm"
+   ],
+   "toward": [
+    0,
+    -1,
+    -0.2
+   ],
+   "d": "22 mm",
+   "rate": "260 ml/s * open"
+  }
+ },
+ "grips": {
+  "tray": [
+   {
+    "kind": "edge",
+    "at": [
+     "tray.width / 2 + 7 mm",
+     "-tray.length / 2",
+     "tray.rim_h - 4 mm"
+    ],
+    "from": [
+     1,
+     0,
+     0
+    ],
+    "thumb": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "edge",
+    "at": [
+     "-tray.width / 2 - 7 mm",
+     "-tray.length / 2",
+     "tray.rim_h - 4 mm"
+    ],
+    "from": [
+     -1,
+     0,
+     0
+    ],
+    "thumb": [
+     0,
+     0,
+     1
+    ]
+   }
+  ]
+ },
+ "camera": {
+  "from": [
+   "48 deg",
+   "30 deg"
+  ],
+  "at": [
+   "0 mm",
+   "-250 mm",
+   "110 mm"
+  ],
+  "span": "1250 mm"
+ },
+ "scenes": [
+  {
+   "title": "Drain and stop",
+   "duration": "8 s",
+   "expect": [
+    "volume of tray over 900 ml",
+    "design stays upright"
+   ],
+   "inputs": [
+    "150 mm <= tray.width <= 224 mm"
+   ],
+   "readouts": [
+    {
+     "name": "In the tray",
+     "volume": "tray",
+     "shownAs": "volume (L)"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "0.3 s",
+     "set": "open",
+     "to": 1,
+     "button": "Open the filter"
+    },
+    {
+     "t": "5 s",
+     "for": "0.3 s",
+     "set": "open",
+     "to": 0,
+     "button": "Close it again"
+    }
+   ],
+   "camera": {
+    "from": [
+     "38 deg",
+     "26 deg"
+    ],
+    "at": [
+     "20 mm",
+     "-60 mm",
+     "70 mm"
+    ],
+    "span": "620 mm"
+   }
+  },
+  {
+   "title": "Carry and pour",
+   "duration": "14 s",
+   "expect": [
+    "volume of tub over 700 ml"
+   ],
+   "inputs": [
+    "150 mm <= tray.width <= 224 mm"
+   ],
+   "vessels": {
+    "tray": {
+     "volume": "1 L"
+    }
+   },
+   "readouts": [
+    {
+     "name": "In the tray",
+     "volume": "tray",
+     "shownAs": "volume (L)"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "1.4 s",
+     "carry": "design",
+     "to": [
+      0,
+      "-140 mm",
+      "1 mm"
+     ],
+     "lift": 0,
+     "hold": "0.3 s",
+     "button": "Carry and pour"
+    },
+    {
+     "t": "2.6 s",
+     "for": "10 s",
+     "carry": "design",
+     "to": [
+      "tub",
+      0,
+      "40 mm",
+      "170 mm"
+     ],
+     "pour": "900 ml"
+    }
+   ]
+  }
+ ]
+}
