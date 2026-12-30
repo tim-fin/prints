@@ -61,17 +61,26 @@ for 65 °C cycles only to be careful.
 
 ## Lid rack for under a shelf
 
-Checked on 2026-12-30. It hangs under a cabinet shelf and holds food container lids on edge.
+Checked on 2026-12-30. It hangs under a cabinet shelf and holds food container lids on edge. The
+owner's containers are Bentgo. No rack we found has an owner report with Bentgo lids, so print
+one piece and try it before the rest.
 
-- **Model:** [SnapWare Snap-In Lid Rack](https://makerworld.com/en/models/2537708-snapware-snap-in-lid-rack-clean-cabinet-storage)
-  by SunShine.C!D. MakerWorld Exclusive License: link only.
-- **Profile:** 10 lids, 1 h, 30 g, rated 4.9 from 207 ratings, lists the P2S. Versions for 5 and 19 lids exist.
+| | For lids with side clips | For flat lids without clips |
+|---|---|---|
+| Bentgo lines | [Glass](https://bentgo.com/products/bentgo-glass-leak-proof-food-storage-set-14-piece-soft-aqua) | [Prep](https://bentgo.com/products/bentgo-prep-one-compartment-meal-prep-containers), and [Signature Glass](https://bentgo.com/products/bentgo-signature-glass-food-storage-set-12-piece), whose lids are glass |
+| Model | [Modular Lid Holder](https://makerworld.com/en/models/2544161) | [Modular Tupperware Lid Holder](https://makerworld.com/en/models/148781-modular-tupperware-lid-holder-extension-inserts-cu) |
+| Creator | Wolf | im.jackharvest |
+| License | Standard Digital File License: link only | Not recorded yet |
+| Mounting | Under the shelf, with tape or screws | Stands on the shelf |
+| Why | Made for clip-on lids of mixed brands, and its length is adjustable | The creator tags it for Bentgo, and it extends piece by piece |
+| Profile | 6.5 h, 264 g for the full set | 1.5 h a piece |
+| Rating of that profile | 4.9 from 71 ratings | 4.7 from 90 ratings |
+| Watch for | Long print | Some owners broke the pegs that join the pieces |
+
+- **Not chosen:** the [SnapWare Snap-In Lid Rack](https://makerworld.com/en/models/2537708-snapware-snap-in-lid-rack-clean-cabinet-storage).
+  Its creator lists Snapware, Sistema and Pyrex lids, and nobody we read mentions Bentgo.
 - **Filament:** PLA Basic Jade White.
-- **Fits:** Pyrex Snapware, Sistema and Member's Mark, says the creator. Not for IKEA containers.
-- **Owners say:** two racks side by side stop the lids from tipping back. Mounting tape works in
-  place of screws. One owner found some lids too tall for it.
-- **Extra parts:** mounting tape, or 3 x 14 mm self-tapping screws.
-- **Choice:** two of the 10-lid racks. The owner's containers are Snapware, which this rack is made for.
+- **Before printing:** which Bentgo line the owner has.
 - **Status:** saved idea, not sliced yet.
 
 ## Coffee bag clip with a spout
