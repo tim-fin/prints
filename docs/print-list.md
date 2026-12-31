@@ -11,7 +11,7 @@ shown on MakerWorld, not our own slices.
 2. Desiccant pods for the AMS 2 Pro: the large pod with the hygrometer slot, then the rest of the set.
 
 Saved ideas, not in the queue yet: [lid rack](#lid-rack-for-under-a-shelf),
-[coffee bag clip](#coffee-bag-clip-with-a-spout), [washer drain tray](#drain-tray-for-an-lg-washer).
+[coffee bag clip](#coffee-bag-clip-with-a-spout), [our washer drain tray](../models/washer-drain-tray/).
 
 ## Desiccant pods for the AMS 2 Pro
 
@@ -107,7 +107,7 @@ Checked on 2026-12-30. It clamps an open bag and pours through a screw cap.
 
 Checked on 2026-12-30. It catches the water when the pump filter behind the small front door is opened.
 
-| | Chosen | Also considered |
+| | Fallback | Also considered |
 |---|---|---|
 | Model | [LG Washer Pump Drain Bucket](https://makerworld.com/en/models/2632309-lg-washer-pump-drain-bucket-lg-washtower-drain) | [LG Washing Machine Filter Drain Tray](https://makerworld.com/en/models/1765116-lg-washing-machine-filter-drain-tray-a1-poop-bucke) |
 | Creator | Acuity3D | 3DPrintz |
@@ -116,17 +116,18 @@ Checked on 2026-12-30. It catches the water when the pump filter behind the smal
 | Profile | 3.3 h, 184 g, lists the P2S | 3.5 h |
 | Rating of that profile | 4.7 from 31 ratings | 4.9 from 322 ratings |
 
-**Choice:** the Acuity3D bucket. It has fewer ratings, but it is the only one of the two that its
-creator tested on a WashTower and on a separate LG front loader, so it covers both kinds of stack.
+**Choice:** our own [washer drain tray](../models/washer-drain-tray/), designed on 2026-12-30.
+Neither license allows a remix, so it is a new design. The Acuity3D bucket stays the fallback,
+because its creator tested it on a WashTower.
 
-- **Filament:** PETG Basic Black, our choice. The creator recommends PLA or PETG.
-- **Walls:** use 4 in place of the profile's 2, to help it hold water. This is our own inference. Fill it
-  over a sink before the first use.
-- **Owners say:** it fits several other LG models. One still had a leak at the lip, because a metal
-  edge kept it from going all the way in. One with a pan under the washer had to lengthen the spout.
-- **In use:** take the small door off, push the bucket in firmly, and open the filter slowly. The
-  creator says not to drain with the small hose first.
-- **Status:** saved idea, not sliced yet.
+- **Why these have a separate spout:** 3DPrintz says that two parts avoid supports. We infer the same
+  reason for the Acuity3D bucket, whose creator does not give one.
+- **Owners say:** the Acuity3D bucket fits several other LG models. One still had a leak at the lip, because
+  a metal edge kept it from going all the way in. One with a pan under the washer had to lengthen the
+  spout. Our tray is one piece, and will be sized from measurements of the washer, to avoid the first problem.
+- **If you print the Acuity3D bucket:** use PETG Basic Black and 4 walls in place of the profile's 2, and
+  fill it over a sink first. The wall count is our own inference.
+- **Status:** see our tray's page.
 
 ## Add a model
 

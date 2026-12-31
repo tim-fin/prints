@@ -1,0 +1,41 @@
+{
+ "title": "Push on the spout",
+ "format": "5.163",
+ "target": 2,
+ "inputs": [
+  "3 kg * gravity"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1j8pp6x2166136261;axis=z;parts=;3 kg * gravity @  @ ((3000*9806.65)/1000000)=29.41995;#=1dtbxdq",
+  "strength": "formed=",
+  "answer": "source=d1j8pp6x2166136261;axis=z;solid=69580371;strength=1030257123;up=[0,0,1];asked=3327608884;seconds=21",
+  "edges": "zfukuh=x 0~0 -37.94~37.94 middle min:-37.94 max:37.94,y 71.98~71.98 -5~80 near max:80 min0:0,z 47.16~47.16 39.07~76 near min:39.07 max:76|body flat [0,1,0] from [-90,0,1.2] to [90,0,67.59] 0t7z-lpm3-84-@cdsk"
+ },
+ "partBox": [
+  [-123,-168,0],
+  [123,80,76]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "600 s",
+ "temperature": "40 °C",
+ "clamps": [
+  {
+   "name": "Tray floor",
+   "faces": [
+    "body flat [0,0,-1] from [-110.8,-154.8,0] to [110.8,-1.2,0] 0t7z-lpm3-99-@rkz7"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Push down on the tip",
+   "faces": [
+    "bore curved [0,-0.08,0.75] from [-37.94,-5,39.07] to [37.94,80,76] 0t7z-lpm3-133-@vs4e"
+   ],
+   "spot": [0,"71.98 mm","47.16 mm"],
+   "force": [0,0,"-29.41995 N"]
+  }
+ ]
+}

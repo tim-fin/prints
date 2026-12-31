@@ -1,0 +1,5 @@
+partdown 3
+assembly "Washer drain tray" {
+  use tray = part("tray.part")
+  joint tray_place = fixed(world, tray.base, same_way: true)
+}
