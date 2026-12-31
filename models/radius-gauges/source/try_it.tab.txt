@@ -1,0 +1,281 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.163",
+ "physics": 8,
+ "result": "simulated",
+ "about": "The block has a 10 mm rounded corner. R10 meets it all the way round. R8 leaves a gap in the middle.",
+ "place": "workbench",
+ "design": {
+  "hollow": ["r8", "r10"],
+  "loose": [
+   "r8",
+   "r10"
+  ]
+ },
+ "props": {
+  "block": {
+   "shapes": [
+    {
+     "prism": [
+      [
+       "7.071 mm",
+       "-7.071 mm"
+      ],
+      [
+       "6.593 mm",
+       "-7.518 mm"
+      ],
+      [
+       "6.088 mm",
+       "-7.934 mm"
+      ],
+      [
+       "5.556 mm",
+       "-8.315 mm"
+      ],
+      [
+       "5.000 mm",
+       "-8.660 mm"
+      ],
+      [
+       "4.423 mm",
+       "-8.969 mm"
+      ],
+      [
+       "3.827 mm",
+       "-9.239 mm"
+      ],
+      [
+       "3.214 mm",
+       "-9.469 mm"
+      ],
+      [
+       "2.588 mm",
+       "-9.659 mm"
+      ],
+      [
+       "1.951 mm",
+       "-9.808 mm"
+      ],
+      [
+       "1.305 mm",
+       "-9.914 mm"
+      ],
+      [
+       "0.654 mm",
+       "-9.979 mm"
+      ],
+      [
+       "0.000 mm",
+       "-10.000 mm"
+      ],
+      [
+       "-0.654 mm",
+       "-9.979 mm"
+      ],
+      [
+       "-1.305 mm",
+       "-9.914 mm"
+      ],
+      [
+       "-1.951 mm",
+       "-9.808 mm"
+      ],
+      [
+       "-2.588 mm",
+       "-9.659 mm"
+      ],
+      [
+       "-3.214 mm",
+       "-9.469 mm"
+      ],
+      [
+       "-3.827 mm",
+       "-9.239 mm"
+      ],
+      [
+       "-4.423 mm",
+       "-8.969 mm"
+      ],
+      [
+       "-5.000 mm",
+       "-8.660 mm"
+      ],
+      [
+       "-5.556 mm",
+       "-8.315 mm"
+      ],
+      [
+       "-6.088 mm",
+       "-7.934 mm"
+      ],
+      [
+       "-6.593 mm",
+       "-7.518 mm"
+      ],
+      [
+       "-7.071 mm",
+       "-7.071 mm"
+      ],
+      [
+       "-41.071 mm",
+       "26.929 mm"
+      ],
+      [
+       "0.000 mm",
+       "68.000 mm"
+      ],
+      [
+       "41.071 mm",
+       "26.929 mm"
+      ]
+     ],
+     "width": "4 mm",
+     "at": [
+      0,
+      0,
+      "2 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "material": "walnut",
+     "color": "#7a4a2b"
+    }
+   ],
+   "at": [
+    "135 mm",
+    0,
+    0
+   ],
+   "fixed": true
+  }
+ },
+ "camera": {
+  "from": [
+   "15 deg",
+   "48 deg"
+  ],
+  "at": [
+   "70 mm",
+   "10 mm",
+   0
+  ],
+  "span": "300 mm"
+ },
+ "scenes": [
+  {
+   "title": "Right size",
+   "duration": "7 s",
+   "expect": [
+    "travel of r10 over 40 mm",
+    "design stays upright"
+   ],
+   "inputs": [],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "1.6 s",
+     "carry": "r10",
+     "to": [
+      "block",
+      0,
+      "35 mm",
+      "1 mm"
+     ],
+     "lift": "25 mm",
+     "hold": "0.2 s",
+     "hand": false,
+     "button": "Try R10"
+    },
+    {
+     "t": "2.4 s",
+     "for": "1 s",
+     "carry": "r10",
+     "to": [
+      "block",
+      0,
+      "5.35 mm",
+      "1 mm"
+     ],
+     "lift": 0,
+     "hand": false
+    },
+    {
+     "t": "2.6 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "8 deg",
+       "68 deg"
+      ],
+      "at": [
+       "135 mm",
+       "12 mm",
+       "2 mm"
+      ],
+      "span": "75 mm"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Too small",
+   "duration": "7 s",
+   "expect": [
+    "travel of r8 over 40 mm",
+    "design stays upright"
+   ],
+   "inputs": [],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "1.6 s",
+     "carry": "r8",
+     "to": [
+      "block",
+      0,
+      "35 mm",
+      "1 mm"
+     ],
+     "lift": "25 mm",
+     "hold": "0.2 s",
+     "hand": false,
+     "button": "Try R8"
+    },
+    {
+     "t": "2.4 s",
+     "for": "1 s",
+     "carry": "r8",
+     "to": [
+      "block",
+      0,
+      "6.75 mm",
+      "1 mm"
+     ],
+     "lift": 0,
+     "hand": false
+    },
+    {
+     "t": "2.6 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "8 deg",
+       "68 deg"
+      ],
+      "at": [
+       "135 mm",
+       "12 mm",
+       "2 mm"
+      ],
+      "span": "75 mm"
+     }
+    }
+   ]
+  }
+ ]
+}
