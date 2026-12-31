@@ -2,7 +2,8 @@
 
 Holds the wired controller of a heated mattress pad, and keeps a SwitchBot Bot's finger centered
 on its ON/OFF button.
-Status: **v1 not sliced yet, not printed yet.** Print the front-end test first.
+Status: **on hold, do not print v1.** Some sizes are still estimates. The owner is measuring them, and
+the files will be updated before the first test print.
 
 ![Render of the tray, the cradle and the strap](images/holder.png)
 
