@@ -1,0 +1,10 @@
+partdown 3
+part "Rubber foot" {
+  bought
+  designation "10 mm stick-on bumper"
+  material "Rubber" (density: 1200 kg/m3)
+  color "#5a5d61"
+  sketch plan on xy { outline = circle(d: 10 mm) }
+  pad = extrude(plan, 3 mm)
+  frame top = place(pad.top, at: [0, 0])
+}

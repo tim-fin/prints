@@ -1,0 +1,17 @@
+partdown 3
+part "SwitchBot Bot" {
+  // rough: a stand-in from the maker's 43 x 37 x 24 mm. Corners and slot are guessed from photos
+  bought
+  mass 40 g
+  color "#f3f3f1"
+  param pivot_h = 7.8 mm in 6..10 mm "Height of the finger's pivot"
+  param pivot_in = 2 mm in 1..5 mm "Pivot behind the face"
+  sketch plan on xy { outline = rect(43 mm, 37 mm, center: [0, -18.5 mm], corner: 5 mm) }
+  body = extrude(plan, 24 mm)
+  soft = fillet(edges(body.top, body.sides), 1.5 mm)
+  // The slot that the finger swings in
+  sketch slot_plan on xz { opening = rect(6 mm, 20.5 mm, center: [0, 12.6 mm]) }
+  slot_cut = cut(slot_plan, depth: 10 mm, both: true)
+  frame base_foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame pivot = place(origin: [0, -pivot_in, pivot_h], z: [1, 0, 0], x: [0, 1, 0])
+}

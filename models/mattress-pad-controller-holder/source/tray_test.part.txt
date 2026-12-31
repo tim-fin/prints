@@ -1,0 +1,12 @@
+partdown 3
+part "Tray front, test" {
+  material "PETG"
+  color "#26282b"
+  made by print(walls: 3, infill: 12)
+  param keep = 62 mm in 30..68 mm "Length kept behind the rim"
+  // The real tray, so the test proves the final shape
+  whole = import("tray.part")
+  sketch rear_plan on xy(-1 mm) { rear = rect(200 mm, 100 mm, center: [0, keep + 50 mm]) }
+  front_only = cut(rear_plan)
+  frame print_bed = place(whole.bottom, at: [0, 0])
+}

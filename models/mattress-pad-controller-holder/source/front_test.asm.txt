@@ -1,0 +1,9 @@
+partdown 3
+assembly "Front-end test print" {
+  use tray = part("tray_test.part")
+  use cradle = part("cradle.part")
+  use strap = part("strap.part")
+  frame cradle_at = place(origin: [0, -3 mm, 17 mm], z: [0, 0, 1])
+  joint a = fixed(cradle_at, cradle.bot_seat, same_way: true)
+  joint b = fixed(cradle.bot_seat, strap.seat, same_way: true)
+}

@@ -1,0 +1,52 @@
+{
+ "title": "SwitchBot press lifts strap",
+ "format": "5.163",
+ "target": 3,
+ "body": "strap",
+ "inputs": [
+  "strap.leg_t",
+  "strap.beam_t",
+  "strap.wide",
+  "strap.bot_h",
+  "cradle.bot_w"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1kg0w252166136261;axis=z;parts=cie9w,4,0 czyni,2,0 jui1l,1,1 lb1tb,1,1 okkfl,1,1 rvfg0,1,0 w3ryk,1,0 wi3sj,2,0;jui1l:contact=-29.4,29.4,-29.4,29.4 -10.3,-1.3,-10.3,-1.3 1.5,27.5,1.5,13;lb1tb:contact=-29.4,29.4,-2.2,2.2 -10.3,-1.3,-3.6,-1.3 1.5,27.5,6.2,20.9;okkfl:contact=-29.4,29.4,-21.5,21.5 -10.3,-1.3,-10.3,-1.3 1.5,27.5,1.5,24;jui1l:material=PETG;strap.leg_t @ strap.leg_t:mm1:2 @ strap.leg_t=2;strap.beam_t @ strap.beam_t:mm1:3.4 @ strap.beam_t=3.4;strap.wide @ strap.wide:mm1:9 @ strap.wide=9;strap.bot_h @ strap.bot_h:mm1:24 @ strap.bot_h=24;cradle.bot_w @ cradle.bot_w:mm1:43 @ cradle.bot_w=43;jui1l:layout=3090,0,0,-18.5,5,58.7,9,26;okkfl:layout=1590,0,0,-18.5,12,58.7,9,26;#=rbtq1m",
+  "touches": "0=1;0:jui1l=1;1=1;1:jui1l=1;2=0.96;2:okkfl=0.96",
+  "strength": "formed=",
+  "answer": "source=d1kg0w252166136261;axis=z;solid=3481761387;strength=4196898682;up=[0,0,1];asked=2725943239;seconds=4"
+ },
+ "partBox": [
+  [-29.35,-10.3,1.5],
+  [29.35,-1.3,27.5]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "36000 s",
+ "clamps": [
+  {
+   "name": "Left hook",
+   "faces": [
+    "strap flat [0,0,1] from [-24.35,-10.3,6.4] to [-22.95,-1.3,6.4] 0t7z-kx01-100-ow7g-7atv-@z5cg"
+   ]
+  },
+  {
+   "name": "Right hook",
+   "faces": [
+    "strap flat [0,0,1] from [22.95,-10.3,6.4] to [24.35,-1.3,6.4] 0t7z-e7qj-100-ow7g-tmbk-@9qol"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "SwitchBot lift",
+   "faces": [
+    "strap flat [0,0,-1] from [-23.35,-10.3,24.1] to [23.35,-1.3,24.1] 0t7z-xup4-100-m8zo-a2s9-@qt57"
+   ],
+   "force": [0,0,"20 N"],
+   "supports": false
+  }
+ ]
+}

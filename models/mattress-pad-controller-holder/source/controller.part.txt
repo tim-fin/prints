@@ -1,0 +1,37 @@
+partdown 3
+part "Pad controller" {
+  // rough: a stand-in. Measured: width, length, button, dial edge and heights. The rest is guessed from a photo
+  bought
+  mass 180 g
+  color "#eeeae2"
+  param rim_h = 18.11 mm in 15..22 mm "Height of the front rim"
+  param button_h = 21 mm in 18..26 mm "Height of the button"
+  param button_y = 7.41 mm in 5..15 mm "Button centre to the rim"
+  param dial_y = 30.15 mm in 20..40 mm "Dial edge to the rim"
+  param dial_h = 46.4 mm in 40..55 mm "Height of the dial"
+  param block_w = 37 mm in 30..45 mm "Width of the cable block"
+  // rough: traced from a photo and scaled to the measured 86.11 x 111 mm, so allow about 1 mm
+  let egg = [[0, 0], [5.9 mm, 0.75 mm], [15.5 mm, 5 mm], [23.3 mm, 10.4 mm], [28.7 mm, 15.7 mm], [36.3 mm, 26.4 mm], [40.7 mm, 37.2 mm], [43.05 mm, 56 mm], [42.3 mm, 69.3 mm], [39.9 mm, 80 mm], [35.3 mm, 90.7 mm], [25.7 mm, 101.4 mm], [14 mm, 108.6 mm], [0, 111 mm], [-14 mm, 108.6 mm], [-25.7 mm, 101.4 mm], [-35.3 mm, 90.7 mm], [-39.9 mm, 80 mm], [-42.3 mm, 69.3 mm], [-43.05 mm, 56 mm], [-40.7 mm, 37.2 mm], [-36.3 mm, 26.4 mm], [-28.7 mm, 15.7 mm], [-23.3 mm, 10.4 mm], [-15.5 mm, 5 mm], [-5.9 mm, 0.75 mm]]
+
+  // The egg-shaped base
+  sketch base_plan on xy { outline = spline(egg) }
+  base = extrude(base_plan, rim_h)
+  // The block where the cable enters
+  sketch block_plan on xy(6 mm) { outline = rect(block_w, 42 mm, center: [0, 100 mm], corner: 3 mm) }
+  block = extrude(block_plan, 20 mm)
+  // The stem and the big dial
+  sketch stem_plan on xy(rim_h) { outline = circle(d: 46 mm, center: [0, dial_y + 32 mm]) }
+  stem = extrude(stem_plan, 10 mm)
+  sketch dial_plan on stem.end { outline = circle(d: 64 mm, center: [0, dial_y + 32 mm]) }
+  dial = extrude(dial_plan, dial_h - rim_h - 10 mm)
+  color dial "#4d6791"
+  // The display between the dial and the button
+  sketch display_plan on xy(rim_h) { outline = rect(15 mm, 8 mm, center: [0, 21 mm], corner: 1.5 mm) }
+  display = extrude(display_plan, 1.5 mm)
+  color display "#1c2026"
+  // The on/off button
+  frame base_foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  sketch key_plan on xy(rim_h) { outline = slot(from: [-4.5 mm, button_y], to: [4.5 mm, button_y], width: 9 mm) }
+  key = extrude(key_plan, button_h - rim_h)
+  color key "#35507c"
+}
