@@ -9,6 +9,9 @@ exit 2 means that this computer can design but not slice.
 ## From an idea to a print
 
 1. **Ask only for what the design needs:** what it must do or fit, the measurements, a photo.
+   The owner can measure anything. Before you model, list every size that the design depends on,
+   and ask for all of them at once with a marked picture. Look up published sizes first. Do not
+   design around a guess.
    Read `docs/fits.md` for measured gaps and `docs/printer.md` for the printer and the spools.
    Choose a spool from that table, and write it in the print's README.
 2. **Design it as a 3D Builds artifact.** Follow the instructions of that artifact type, and

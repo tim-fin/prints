@@ -27,15 +27,20 @@ The sizes in the draft come from published photos, not from a washer. LG gives n
 
 ![Where to measure](images/measure-guide.png)
 
-| | Measure | Draft assumes | Measured |
-|---|---|---|---|
-| 1 | Floor to the lowest point of the round cap | 48 mm | |
-| 2 | Floor to the bottom edge of the door opening | under 37 mm | |
-| 3 | Width of the door opening | over 84 mm | |
-| 4 | Width of the round cap | about 75 mm | |
-| 5 | Front panel to the front of the cap | under 80 mm | |
+| | Measure | Draft assumes | Sets | Measured |
+|---|---|---|---|---|
+| 1 | Floor to the lowest point of the round cap or its ring | 48 mm | Height of the spout | |
+| 2 | Floor to the bottom edge of the door opening | under 37 mm | Slope of the spout | |
+| 3 | Width of the door opening | over 84 mm | Width of the spout | |
+| 4 | Width of the round cap | about 75 mm | Width of the spout | |
+| 5 | Front panel to the front of the cap | under 80 mm | Reach of the spout | |
+| 6 | Left edge of the opening to the left edge of the cap | room for the spout | Width of the spout on each side | |
+| 7 | Hose to cap, and thickness of the hose | 72 mm to its rest, 14 mm slot | Place and size of the hose rest | |
+| 8 | Front panel to where a ruler stops under the cap | over 80 mm | Reach of the spout | |
+| 9 | Floor to the top of any metal edge under the cap | under 40 mm | Slope and thickness of the spout | |
+| 10 | Free floor in front, left and right of the cap | 170 mm in front, 125 mm each side | Size of the tray | |
 
-They set `filter_h`, `bore_r` and `reach` in the design, and may change the spout's slope.
+Also asked: does the small door come off, and does anything below it stick out past the panel?
 
 ## Next
 
