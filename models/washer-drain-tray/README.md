@@ -1,60 +1,61 @@
 # Washer drain tray
 
 Catches the water when the pump filter behind the small front door of an LG WashTower is opened.
-Status: **v1 not sliced yet, not printed yet. Measure the filter height before printing the tray.**
+Status: **one-piece draft, waiting for measurements. There is no print file yet.**
 
-![Render of the tray, the spout and two wedges](images/washer-drain-tray.png)
+![Render of the one-piece tray](images/washer-drain-tray.png)
 
 Live design: https://claude.ai/artifact/Q9teDPLwuJdn3YtUdvbXPg
-(exported from version 1798670571-6ebc)
+(copied from version 1798681143-5ae5)
 
 This is our own design. It shares the idea, but no files, with the models in the
 [print list](../../docs/print-list.md#drain-tray-for-an-lg-washer).
 
-## Parts (PETG Basic Black, no supports, about 323 g by the design's own estimate)
+## Design
 
-| Part | Weight | What it is meant to do |
-|---|---|---|
-| Tray, 228 x 238 x 68 mm | 270 g | Holds about 1 L up to the ledge inside. Side grips, a pouring beak in front, a rest for the small hose |
-| Spout, reaches 80 mm | 28 g | Carries the water from the filter. Drops into the back of the tray, lifts out to rinse |
-| Two wedges, 80 x 36 x 16 mm | 12 g each | Slide under the back corners and lift the spout against the filter housing |
+One part, with nothing to lose: tray, spout, side grips, pouring beak and a rest for the small hose.
+An earlier draft had a loose spout and two wedges. The owner asked for one piece.
 
-The spout is a separate part because, joined to the tray, it would hang in the air while printing and
-need supports. On its own it stands on end. It is also a cheap way to test the fit.
+- About 246 x 248 x 76 mm and 285 g of PETG Basic Black, plus the supports.
+- A ledge inside marks about 0.9 L, where to stop and empty it.
+- The spout runs through the back wall without a seam. Two ribs tie it to the floor.
+- Only the spout needs supports, because it sticks out above the bed. They snap off and are thrown away.
 
-## Measure first
+## Measurements
 
-The sizes come from published photos, not from a washer. LG gives no size for the opening.
+The sizes in the draft come from published photos, not from a washer. LG gives no size for the opening.
 
-- **Floor to the lower edge of the round filter opening.** v1 assumes 48 mm. The wedges can lift
-  the back a little, but nothing can lower it. For another height, change `filter_h` and export v2.
-- **Width of the opening.** The spout is about 84 mm across at the tray and 81 mm at the tip.
+![Where to measure](images/measure-guide.png)
 
-## Print
+| | Measure | Draft assumes | Measured |
+|---|---|---|---|
+| 1 | Floor to the lowest point of the round cap | 48 mm | |
+| 2 | Floor to the bottom edge of the door opening | under 37 mm | |
+| 3 | Width of the door opening | over 84 mm | |
+| 4 | Width of the round cap | about 75 mm | |
+| 5 | Front panel to the front of the cap | under 80 mm | |
 
-1. Open `release/v1/spout-and-wedges.3mf` in Bambu Studio, P2S, 0.4 mm nozzle, PETG Basic Black.
-   Keep supports off. About 53 g.
-2. Take the small door off the washer and try the spout by hand under the filter. Do not open
-   the filter. The thin tip should slide under the edge of the housing and past the metal lip.
-3. If it fits and the height is right, print `release/v1/tray.3mf`, about 271 g.
-4. Fill the tray over a sink and leave it for an hour before the first use.
+They set `filter_h`, `bore_r` and `reach` in the design, and may change the spout's slope.
 
-The files set 0.2 mm layers, 5 walls for the tray, and 4 walls with 100% infill for the spout.
-The tray leaves 9 mm on each side of the 256 mm bed. Look at the thin spout tip in the slicer preview.
+## Next
+
+1. Fill in the table, change the design and export v1.
+2. Print only the spout end as a throwaway test, and try it with the round cap closed.
+3. Print the tray in one piece. Look at the thin spout tip and the supports in the slicer preview.
+4. Fill it over a sink and leave it for an hour before the first use.
 
 ## Use
 
 1. Unplug the washer. Let hot water cool.
-2. Drop the spout into the tray, push the tray against the washer, and slide in the wedges until the
-   spout touches the housing.
-3. Open the filter slowly. At the ledge, tighten it again, empty the tray, and repeat. A washer that
-   stopped full can hold far more than one tray.
-4. Lift with both hands by the side grips, and pour from the beak.
+2. Push the tray in until the spout is under the round cap, then open the cap slowly.
+3. At the ledge, tighten the cap again, empty the tray, and repeat. A washer that stopped full can hold
+   far more than one tray.
+4. Lift with both hands by the side grips, not by the spout, and pour from the beak.
 
 ## What was checked
 
-On the computer only: the parts do not collide, the thinnest wall is 1.2 mm, and no face needs
-supports. In a rough water simulation, 1.1 L ran in without a spill, and a carried tray
-poured 0.9 of 1.0 L from the beak. An earlier spout with less slope let water run back under the washer.
-None of this shows that a real print is watertight or fits. Have someone qualified check the
-design before use.
+On the computer only: the thinnest wall is 1.2 mm. In a rough water simulation, 0.88 L ran in without a
+spill, and a carried tray poured 0.79 of 0.9 L from the beak. A 3 kg push down on the spout's tip is an
+estimated pass, with a safety factor of 2.06 against a target of 2. A poorly bonded print could
+break at that load. None of this shows that a real print is watertight or fits. Have someone
+qualified check the design before use.

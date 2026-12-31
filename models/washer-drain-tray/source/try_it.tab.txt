@@ -11,12 +11,7 @@
  },
  "design": {
   "hollow": [
-   "tray",
-   "spout"
-  ],
-  "loose": [
-   "wedge[0]",
-   "wedge[1]"
+   "tray"
   ]
  },
  "props": {
@@ -177,7 +172,6 @@
  },
  "vessels": {
   "tray": {},
-  "spout": {},
   "tub": {}
  },
  "taps": {
@@ -253,7 +247,7 @@
    "title": "Drain and stop",
    "duration": "8 s",
    "expect": [
-    "volume of tray over 900 ml",
+    "volume of tray over 750 ml",
     "design stays upright"
    ],
    "inputs": [
@@ -275,7 +269,7 @@
      "button": "Open the filter"
     },
     {
-     "t": "5 s",
+     "t": "4.2 s",
      "for": "0.3 s",
      "set": "open",
      "to": 0,
@@ -299,14 +293,14 @@
    "title": "Carry and pour",
    "duration": "14 s",
    "expect": [
-    "volume of tub over 700 ml"
+    "volume of tub over 600 ml"
    ],
    "inputs": [
     "150 mm <= tray.width <= 224 mm"
    ],
    "vessels": {
     "tray": {
-     "volume": "1 L"
+     "volume": "900 ml"
     }
    },
    "readouts": [
@@ -340,7 +334,7 @@
       "40 mm",
       "170 mm"
      ],
-     "pour": "900 ml"
+     "pour": "800 ml"
     }
    ]
   }

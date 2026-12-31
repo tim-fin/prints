@@ -110,7 +110,7 @@ because its creator tested it on a WashTower.
   reason for the Acuity3D bucket, whose creator does not give one.
 - **Owners say:** the Acuity3D bucket fits several other LG models. One still had a leak at the lip, because
   a metal edge kept it from going all the way in. One with a pan under the washer had to lengthen the
-  spout. Our thin spout tip and wedges are meant to fix the first problem.
+  spout. Our tray is one piece, sized from measurements of the washer, to avoid the first problem.
 - **If you print the Acuity3D bucket:** use PETG Basic Black and 4 walls in place of the profile's 2, and
   fill it over a sink first. The wall count is our own inference.
 - **Status:** see our tray's page.

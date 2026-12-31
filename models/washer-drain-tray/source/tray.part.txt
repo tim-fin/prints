@@ -5,18 +5,24 @@ part "Tray" {
   made by print(walls: 5, infill: 15)
   or made by print(process: "SLS"), material "PA12"
 
-  use spout = part("spout.part")
-
-  // rough: read off published photos of a WashTower tray. Measure from the floor before printing
+  // rough: these four are read off published photos. Measure the washer before printing
   param filter_h = 48 mm in 40..80 mm "Floor to the filter's lower edge"
-  param width = 200 mm in 150..224 mm "Width"
-  param length = 220 mm in 160..234 mm "Length"
+  param reach = 80 mm in 30..90 mm "Spout's reach into the washer"
+  param bore_r = 39.5 mm in 25..44 mm "Spout's inside radius"
+  param deep = 28 mm in 20..34 mm "Spout's depth"
+
+  param width = 224 mm in 150..226 mm "Width"
+  param length = 156 mm in 120..200 mm "Length"
   param wall = 2 mm in 1.6..3 mm "Wall above the fill line"
   param floor_t = 2 mm in 1.6..3 mm "Floor"
-  param fill_h = 28 mm in 20..60 mm "Height of the fill line"
-  let trough_h = filter_h - spout.reach * tan(spout.slope)
-  let axis_h = trough_h + spout.bore_r
-  let rim_h = trough_h + spout.deep
+  param fill_h = 30 mm in 20..60 mm "Height of the fill line"
+  // why: a rough water simulation ran back under the filter housing at 3 deg, and not at 6 deg
+  param slope = 6 deg in 0..10 deg "Spout's slope toward the tray"
+  param spout_wall = 2.4 mm in 1.6..3 mm "Spout's thickness at the tray"
+  param tip_wall = 1.2 mm in 0.8..2 mm "Spout's thickness at the tip"
+  let backing = 5 mm
+  let trough_h = filter_h - reach * tan(slope)
+  let rim_h = trough_h + deep
   let round_r = 22 mm
   let mid_y = -length / 2
 
@@ -30,14 +36,14 @@ part "Tray" {
 
   // Wings to lift the full tray with both hands, under 45 degrees so that they need no supports
   sketch wing_section on xz(-mid_y) {
-    right_wing = polygon([[width / 2 - 1 mm, rim_h - 18 mm], [width / 2 - 1 mm, rim_h], [width / 2 + 14 mm, rim_h], [width / 2 + 14 mm, rim_h - 3 mm]])
+    right_wing = polygon([[width / 2 - 1 mm, rim_h - 15 mm], [width / 2 - 1 mm, rim_h], [width / 2 + 11 mm, rim_h], [width / 2 + 11 mm, rim_h - 3 mm]])
     outline = right_wing + mirror(right_wing, across: y)
   }
-  wings = extrude(wing_section, 90 mm, both: true)
+  wings = extrude(wing_section, 72 mm, both: true)
 
   // Beak that gathers the water when the tray is tipped forward
   sketch beak_low on xy(rim_h - 28 mm) { outline = polygon([[-30 mm, 1.2 mm - length], [-8 mm, 0.4 mm - length], [8 mm, 0.4 mm - length], [30 mm, 1.2 mm - length]]) }
-  sketch beak_high on xy(rim_h) { outline = polygon([[-34 mm, 1 mm - length], [-8 mm, -18 mm - length], [8 mm, -18 mm - length], [34 mm, 1 mm - length]]) }
+  sketch beak_high on xy(rim_h) { outline = polygon([[-34 mm, 1 mm - length], [-8 mm, -12 mm - length], [8 mm, -12 mm - length], [34 mm, 1 mm - length]]) }
   beak = loft([beak_low, beak_high])
 
   // Room for the water, with a ledge all round that marks where to stop and empty it
@@ -48,24 +54,41 @@ part "Tray" {
 
   // The channel in the beak
   sketch channel_low on xy(rim_h - 24 mm) { outline = polygon([[-28 mm, 3 mm - length], [-7 mm, 2.2 mm - length], [7 mm, 2.2 mm - length], [28 mm, 3 mm - length]]) }
-  sketch channel_high on xy(rim_h) { outline = polygon([[-30 mm, 3 mm - length], [-6.6 mm, -15.6 mm - length], [6.6 mm, -15.6 mm - length], [30 mm, 3 mm - length]]) }
+  sketch channel_high on xy(rim_h) { outline = polygon([[-30 mm, 3 mm - length], [-6.6 mm, -9.6 mm - length], [6.6 mm, -9.6 mm - length], [30 mm, 3 mm - length]]) }
   channel = cut(loft: [channel_low, channel_high])
 
-  // Opening that the spout drops into
+  // Thicker wall behind the spout, so that pushing the tray in does not crack its root
+  sketch backing_plan on xy { outline = rect(2 * bore_r + 30 mm, backing - 0.5 mm, center: [0, -(backing + 0.5 mm) / 2]) }
+  spout_backing = extrude(backing_plan, rim_h)
 
-  sketch notch_plan on xz { outline = circle(r: spout.bore_r + spout.wall + 0.6 mm, center: [0, axis_h]) }
-  notch = cut(notch_plan, depth: 6 mm, both: true)
+  // Two ribs that tie the spout's root to the floor. Without them a 3 kg push on the tip overloaded the corner
+  sketch rib_section on yz(bore_r + 9 mm) { outline = polygon([[-1 mm, 1 mm], [-1 mm, rim_h - 1 mm], [-backing, rim_h - 1 mm], [-70 mm, floor_t + 8 mm], [-80 mm, 1 mm]]) }
+  right_rib = extrude(rib_section, 4 mm)
+  sketch rib_section_left on yz(-bore_r - 13 mm) { outline = polygon([[-1 mm, 1 mm], [-1 mm, rim_h - 1 mm], [-backing, rim_h - 1 mm], [-70 mm, floor_t + 8 mm], [-80 mm, 1 mm]]) }
+  left_rib = extrude(rib_section_left, 4 mm)
+
+  // Half pipe that carries the water, one piece with the tray, thin at the tip to tuck under the filter housing
+  sketch root_plan on xz(1 mm) {
+    outline = circle(r: bore_r + spout_wall, center: [0, trough_h + bore_r - 1 mm * tan(slope)]) & rect(150 mm, 60 mm, center: [0, rim_h - 30 mm - 1 mm * tan(slope)])
+  }
+  sketch tip_plan on xz(-reach) {
+    outline = circle(r: bore_r + tip_wall, center: [0, filter_h + bore_r]) & rect(150 mm, 60 mm, center: [0, filter_h + deep - 30 mm])
+  }
+  spout = loft([root_plan, tip_plan])
+
+  // The channel in the spout, straight through the back wall so that there is no seam to leak
+  sketch bore_start on xz(backing + 1 mm) { outline = circle(r: bore_r, center: [0, trough_h + bore_r - (backing + 1 mm) * tan(slope)]) }
+  sketch bore_end on xz(-reach - 1 mm) { outline = circle(r: bore_r, center: [0, trough_h + bore_r + (reach + 1 mm) * tan(slope)]) }
+  bore = cut(loft: [bore_start, bore_end])
 
   // Rest for the small drain hose, on the side where the washer has it
-  sketch hose_plan on xz { outline = slot(from: [-64 mm, rim_h - 3 mm], to: [-64 mm, rim_h + 12 mm], width: 14 mm) }
+  sketch hose_plan on xz { outline = slot(from: [-72 mm, rim_h - 3 mm], to: [-72 mm, rim_h + 12 mm], width: 14 mm) }
   hose_rest = cut(hose_plan, depth: 6 mm, both: true)
 
-  // Room for the wedges to start under the edge, and for the first layer's spread
+  // Room for the first layer's spread
   foot = chamfer(edges(body.bottom, body.sides), 1.2 mm)
-  // Rounded so that lint rinses out
-  cove = fillet(edges(lower.floor, lower.walls), 4 mm)
 
   frame print_bed = place(body.bottom, at: [0, 0])
-  frame spout_seat = place(origin: [0, -wall / 2, axis_h], z: [0, 1, 0], x: [-1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  check min_wall >= 1 mm
 }

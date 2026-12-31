@@ -1,14 +1,5 @@
 partdown 3
 assembly "Washer drain tray" {
   use tray = part("tray.part")
-  use spout = part("spout.part")
-  use wedge = part("wedge.part", copies: 2)
-  // The spout lifts straight out of the wall to rinse
   joint tray_place = fixed(world, tray.base, same_way: true)
-  joint lift = fixed(tray.spout_seat, spout.wall_seat, same_way: true)
-  // Parked beside the back corners, ready to push in
-  frame right_park = place(origin: [106 mm, -30 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame left_park = place(origin: [-106 mm, -30 mm, 0], z: [0, 0, 1], x: [-1, 0, 0])
-  joint right_wedge = fixed(right_park, wedge[0].base, same_way: true)
-  joint left_wedge = fixed(left_park, wedge[1].base, same_way: true)
 }
