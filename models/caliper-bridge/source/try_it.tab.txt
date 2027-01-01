@@ -1,0 +1,135 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.163",
+ "physics": 8,
+ "result": "simulated",
+ "about": "Lower the depth rod onto a pipe, then put the reading in Find radius",
+ "place": "workbench",
+ "floor": {
+  "z": "-132 mm"
+ },
+ "design": {
+  "fixed": true,
+  "hollow": [
+   "small",
+   "caliper"
+  ],
+  "standIns": {
+   "large": [],
+   "rod": [
+    {
+     "box": [
+      "1.77 mm",
+      "1.27 mm",
+      "rod.tip"
+     ],
+     "at": [
+      "small.rod_off",
+      "-2.035 mm",
+      "rod.tip / 2"
+     ]
+    }
+   ]
+  }
+ },
+ "joints": {
+  "reading": {
+   "friction": "0.5 N",
+   "start": "13 mm",
+   "sound": "plain"
+  }
+ },
+ "let": {
+  "w": "small.span",
+  "foot": "small.foot_r",
+  "drop": "sqrt((R + foot)^2 - (w / 2)^2)"
+ },
+ "props": {
+  "pipe": {
+   "shapes": [
+    {
+     "cylinder": [
+      "2 * R",
+      "60 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "material": "PVC",
+     "color": "#6f8fa8"
+    }
+   ],
+   "at": [
+    0,
+    "-4 mm",
+    "foot - drop"
+   ],
+   "fixed": true
+  }
+ },
+ "camera": {
+  "from": [
+   "18 deg",
+   "10 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "0 mm"
+  ],
+  "span": "190 mm"
+ },
+ "scenes": [
+  {
+   "title": "Measure a pipe",
+   "duration": "4 s",
+   "expect": [
+    "joint of reading over 4.9 mm",
+    "joint of reading under 5.3 mm",
+    "reading fails at 0.5 s"
+   ],
+   "inputs": [
+    "small.span = 40 mm"
+   ],
+   "sliders": [
+    {
+     "name": "Real radius",
+     "id": "R",
+     "range": [
+      "25 mm",
+      "60 mm"
+     ],
+     "value": "40 mm",
+     "step": "1 mm",
+     "shownAs": "length (mm)"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Calipers read",
+     "text": "{R + foot - drop as length (mm):2}"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "change": "large",
+     "opacity": 0
+    },
+    {
+     "t": "0.5 s",
+     "for": "1.5 s",
+     "drive": "reading",
+     "to": "-2 mm",
+     "most": "2 N",
+     "button": "Lower the rod",
+     "hold": "999 s"
+    }
+   ]
+  }
+ ]
+}

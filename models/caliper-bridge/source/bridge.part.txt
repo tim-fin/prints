@@ -1,0 +1,63 @@
+partdown 3
+part "Curve bridge" {
+  material "PLA"
+  color "#ffffff"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param span = 40 mm in 40..80 mm "Between the centers of the feet"
+  param arch = 12 mm in 12..25 mm "Height under the arch"
+  // The rod's straight side sits 6.37 mm from one beam edge, and its tip is 1.77 mm wide
+  param rod_off = 0.62 mm in -2..2 mm "Rod tip, sideways from the middle of the beam"
+  param beam_w = 15.75 mm in 14..18 mm "Beam width"
+  param beam_t = 3.17 mm in 2.5..5 mm "Beam thickness"
+  param play = 0.2 mm in 0.1..0.4 mm "Gap on each side of the beam"
+
+  let foot_r = 2 mm
+  let floor_t = 5 mm
+  // Shallower than the beam, so that the cap presses on the beam and not on the body
+  let channel_d = beam_t - 0.17 mm
+  let thick = floor_t + channel_d
+  let mid = -rod_off
+  let chan_half = beam_w / 2 + play
+  let block_half = chan_half + 9 mm
+  let stop = arch + 6 mm
+  let top = stop + 32 mm
+  let screw_x = chan_half + 4.6 mm
+  // High enough that the cap stays clear of the metal plate on the front of the beam
+  let screw_z = stop + 18 mm
+  // The circle that clears the smallest outside curve
+  let half_gap = span / 2 - foot_r
+  let rise = arch - foot_r
+  let arch_r = (half_gap * half_gap + rise * rise) / (2 * rise)
+
+  // One flat outline holds both feet, so the printer's most accurate axes set their spacing
+  sketch side on xz {
+    legs = polygon([[-span / 2 - foot_r, foot_r], [span / 2 + foot_r, foot_r], [span / 2 + foot_r, foot_r + 4 mm], [mid + block_half, stop + 2 mm], [mid + block_half, top], [mid - block_half, top], [mid - block_half, stop + 2 mm], [-span / 2 - foot_r, foot_r + 4 mm]], corner: [0 mm, 0 mm, 3 mm, 6 mm, 3 mm, 3 mm, 6 mm, 3 mm])
+    gap = circle(r: arch_r, center: [0, arch - arch_r])
+    feet = circle(r: foot_r, center: [-span / 2, foot_r]) + circle(r: foot_r, center: [span / 2, foot_r])
+    outline = (legs - gap) + feet
+  }
+  body = extrude(side, thick)
+
+  // The beam lies in here, with its end against the ledges
+  sketch channel_plan on body.front { channel = rect(2 * chan_half, 44 mm, center: [mid, stop + 22 mm]) }
+  channel = cut(channel_plan, depth: channel_d)
+  // Lets the rod through, and clears it wherever it sits in the beam
+  sketch rod_plan on body.front { way = rect(10 mm, 60 mm, center: [mid, arch + 25 mm]) }
+  rod_way = cut(rod_plan, depth: channel_d + 1.5 mm)
+  // Clears the metal plate and its screws on the back of the beam, near its end
+  sketch relief_plan on body.front { relief = rect(2 * chan_half, 9 mm, center: [mid, stop + 4.5 mm]) }
+  screw_relief = cut(relief_plan, depth: channel_d + 2 mm)
+
+  // M3 screws go in from the front, into nuts from the back
+  let screws = [[mid - screw_x, screw_z], [mid + screw_x, screw_z]]
+  screw_holes = hole(body.front, at: screws, d: 3.4 mm)
+  sketch nut_plan on body.back { nuts = repeat(ngon(6, across: 5.8 mm), at: [[screw_x - mid, screw_z], [-mid - screw_x, screw_z]]) }
+  nut_pockets = cut(nut_plan, depth: 2.6 mm)
+
+  frame print_bed = place(body.back, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame cap_seat = place(origin: [mid, -thick - 0.17 mm, screw_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame beam_seat = place(origin: [mid, -floor_t, stop], z: [0, 0, 1], x: [1, 0, 0])
+}
