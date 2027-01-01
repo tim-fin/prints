@@ -9,14 +9,13 @@ part "Caliper end" {
   param plate_out = 1.1 mm in 0.5..2 mm "Each metal plate, above the beam"
   sketch plan on xy { outline = rect(bridge.beam_w, bridge.beam_t, center: [0, -bridge.beam_t / 2]) }
   beam = extrude(plan, 70 mm)
-  // The plates hold the end of the beam together
-  sketch back_plan on xz { back_shape = rect(13.1 mm, 4.67 mm, center: [0, 3.535 mm]) }
-  back_plate = extrude(back_plan, plate_out, down: true)
-  // The depth rod slides in here
-  sketch slot_plan on beam.front { slot = rect(3.94 mm, 80 mm, center: [-0.135 mm, 35 mm]) }
+  // The depth rod slides in here. The slot opens to the back
+  sketch slot_plan on beam.back { slot = rect(3.94 mm, 80 mm, center: [-0.135 mm, 35 mm]) }
   slot = cut(slot_plan, depth: 1.82 mm)
-  // rough: the front plate is drawn as long as the back one
-  sketch front_plan on beam.front { front_shape = rect(13.1 mm, 4.67 mm, center: [0, 3.535 mm]) }
+  // The plate on the back reaches 10.16 mm from the end, and the one on the display side 6.03 mm
+  sketch back_plan on beam.back { back_shape = rect(13.1 mm, 8.96 mm, center: [0, 5.68 mm]) }
+  back_plate = extrude(back_plan, plate_out)
+  sketch front_plan on beam.front { front_shape = rect(13.1 mm, 4.83 mm, center: [0, 3.615 mm]) }
   front_plate = extrude(front_plan, plate_out)
   frame end = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
   // The rod's tip is level with the bridge's feet here

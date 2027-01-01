@@ -1,8 +1,7 @@
 # Caliper curve bridge
 
 Turns digital calipers into a radius gauge for curves from about 25 to 300 mm.
-Status: **v1 designed, not sliced yet, not printed yet.** One size is still to be confirmed, see
-[Calipers](#calipers).
+Status: **v1 designed, not sliced yet, not printed yet.**
 
 ![Render of the two bridges and the clamp cap](images/caliper-bridge.png)
 
@@ -27,7 +26,7 @@ Use the [radius gauges](../radius-gauges/) for corners up to 25 mm.
 ## Use
 
 1. Push the nuts into the back of a bridge. Lay the end of the caliper beam in the channel, with
-   its back against the bridge and its end against the ledges. Screw the cap on until the beam does
+   the display facing you and its end against the ledges. Screw the cap on until the beam does
    not slide.
 2. Stand the feet on something flat, such as glass. Lower the depth rod until it touches, and zero the
    calipers. Every reading is then a change from flat.
@@ -64,13 +63,15 @@ Made for the owner's Carrera Precision digital calipers.
 |---|---|
 | Beam | 15.75 × 3.17 mm |
 | Thickness over the two metal plates at the beam's end | 5.34 mm |
+| Plate on the display side, from the beam's end | 6.03 mm |
+| Plate on the back, from the beam's end | 10.16 mm |
 | Depth rod | 3.58 mm wide, 1.77 mm at the tip for the last 6.87 mm |
 | Rod tip to the nearer beam edge | 6.37 mm |
 
 - The channel has 0.2 mm of room on each side of the beam. That gap is not tested yet.
-- The back plate has a 2 mm deep recess and stands out about 1.1 mm, which leaves room for its screw heads.
-- **To confirm:** how far the front plate reaches along the beam. The cap starts 11 mm from the
-  beam's end, so the plate must end before that.
+- The recess for the back plate is 12 mm long and 2 mm deep. The plate stands out about 1.1 mm, which
+  leaves room for its screw heads.
+- The cap starts 11 mm from the beam's end, past the plate on the display side.
 
 Other calipers need their own sizes in the design.
 

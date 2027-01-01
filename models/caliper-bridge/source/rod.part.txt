@@ -6,10 +6,10 @@ part "Depth rod" {
   designation ""
   use bridge = part("bridge.part")
   param tip = 6.87 mm in 3..12 mm "Length of the thin tip"
-  let straight = bridge.rod_off + 0.885 mm
-  frame flat = place(origin: [0, -1.4 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  let straight = bridge.rod_off - 0.885 mm
+  frame flat = place(origin: [0, -0.47 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
   // The rod steps down on one side only, so its thin tip sits near the middle of the beam
-  sketch rod_plan on flat { outline = polygon([[straight, 0], [straight, 80 mm], [straight - 3.58 mm, 80 mm], [straight - 3.58 mm, tip], [straight - 1.77 mm, tip], [straight - 1.77 mm, 0]]) }
+  sketch rod_plan on flat { outline = polygon([[straight, 0], [straight, 80 mm], [straight + 3.58 mm, 80 mm], [straight + 3.58 mm, tip], [straight + 1.77 mm, tip], [straight + 1.77 mm, 0]]) }
   rod = extrude(rod_plan, 1.27 mm)
   frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

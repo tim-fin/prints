@@ -8,7 +8,7 @@ part "Curve bridge" {
   param span = 40 mm in 40..80 mm "Between the centers of the feet"
   param arch = 12 mm in 12..25 mm "Height under the arch"
   // The rod's straight side sits 6.37 mm from one beam edge, and its tip is 1.77 mm wide
-  param rod_off = 0.62 mm in -2..2 mm "Rod tip, sideways from the middle of the beam"
+  param rod_off = -0.62 mm in -2..2 mm "Rod tip, sideways from the middle of the beam"
   param beam_w = 15.75 mm in 14..18 mm "Beam width"
   param beam_t = 3.17 mm in 2.5..5 mm "Beam thickness"
   param play = 0.2 mm in 0.1..0.4 mm "Gap on each side of the beam"
@@ -46,8 +46,8 @@ part "Curve bridge" {
   // Lets the rod through, and clears it wherever it sits in the beam
   sketch rod_plan on body.front { way = rect(10 mm, 60 mm, center: [mid, arch + 25 mm]) }
   rod_way = cut(rod_plan, depth: channel_d + 1.5 mm)
-  // Clears the metal plate and its screws on the back of the beam, near its end
-  sketch relief_plan on body.front { relief = rect(2 * chan_half, 9 mm, center: [mid, stop + 4.5 mm]) }
+  // Clears the metal plate on the back of the beam, which ends 10.16 mm from the beam's end
+  sketch relief_plan on body.front { relief = rect(2 * chan_half, 12 mm, center: [mid, stop + 6 mm]) }
   screw_relief = cut(relief_plan, depth: channel_d + 2 mm)
 
   // M3 screws go in from the front, into nuts from the back
