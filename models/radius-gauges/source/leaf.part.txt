@@ -1,0 +1,50 @@
+partdown 3
+part "Radius gauge" {
+  material "PLA"
+  color "#ffffff"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param size: count = 7 in 1..25 "Radius in whole mm"
+  param thick = 2 mm in 1.6..3 mm "Thickness"
+  param leg = 3 mm in 2..5 mm "Straight run beside the hollow"
+  param body = 14 mm in 12..20 mm "Handle between the two ends"
+
+  let r = size * 1 mm
+  // A quarter turn, so that each end suits a square corner
+  let c = cos(45 deg)
+  let half = max(20 mm, 2 * c * (r + leg) + 3 mm) / 2
+  let deep = r * (1 - c) + leg * c
+  let shoulder = deep + body
+  let tip = shoulder + half - r * c
+
+  // Hollow end for outside corners, round tip for inside corners
+  sketch plan on xy {
+    outline = path([-half, 0],
+      line([-(r + leg) * c, 0]), line([-r * c, leg * c]),
+      arc([r * c, leg * c], through: [0, deep]),
+      line([(r + leg) * c, 0]), line([half, 0]),
+      line([half, shoulder]), line([r * c, tip]),
+      arc([-r * c, tip], through: [0, tip + r * (1 - c)]),
+      line([-half, shoulder]))
+  }
+  leaf = extrude(plan, thick)
+  // Keeps the spread of the first layer off the measuring edges
+  bed_relief = chamfer(edges(leaf.bottom, leaf.sides), 0.4 mm)
+
+  // Takes any key ring or cord
+  ring_hole = hole(leaf.top, at: [4.6 mm - half, deep + body / 2], d: 5 mm)
+  ring_relief = chamfer(edges(ring_hole.wall, leaf.bottom + leaf.top), 0.4 mm)
+
+  // Radius in mm. The R shows which way up a 6 or a 9 is. All 25 labels stand in a column, and a window keeps one
+  let label_y = deep + body / 2 - 2.25 mm
+  sketch label_plan on leaf.top {
+    all = text("R1", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (1 - size) * 10 mm], align: center) + text("R2", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (2 - size) * 10 mm], align: center) + text("R3", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (3 - size) * 10 mm], align: center) + text("R4", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (4 - size) * 10 mm], align: center) + text("R5", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (5 - size) * 10 mm], align: center) + text("R6", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (6 - size) * 10 mm], align: center) + text("R7", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (7 - size) * 10 mm], align: center) + text("R8", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (8 - size) * 10 mm], align: center) + text("R9", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (9 - size) * 10 mm], align: center) + text("R10", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (10 - size) * 10 mm], align: center) + text("R11", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (11 - size) * 10 mm], align: center) + text("R12", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (12 - size) * 10 mm], align: center) + text("R13", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (13 - size) * 10 mm], align: center) + text("R14", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (14 - size) * 10 mm], align: center) + text("R15", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (15 - size) * 10 mm], align: center) + text("R16", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (16 - size) * 10 mm], align: center) + text("R17", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (17 - size) * 10 mm], align: center) + text("R18", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (18 - size) * 10 mm], align: center) + text("R19", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (19 - size) * 10 mm], align: center) + text("R20", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (20 - size) * 10 mm], align: center) + text("R21", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (21 - size) * 10 mm], align: center) + text("R22", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (22 - size) * 10 mm], align: center) + text("R23", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (23 - size) * 10 mm], align: center) + text("R24", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (24 - size) * 10 mm], align: center) + text("R25", height: 4.5 mm, font: bold, at: [3.7 mm, label_y + (25 - size) * 10 mm], align: center)
+    window = rect(16 mm, 7 mm, center: [3.7 mm, label_y + 2.25 mm])
+    label = all & window
+  }
+  label = cut(label_plan, depth: 0.6 mm)
+
+  frame print_bed = place(leaf.bottom, at: [0, 0])
+  frame seat = place(leaf.bottom, at: [0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Clamp cap" {
+  material "PLA"
+  color "#ffffff"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  use bridge = part("bridge.part")
+  param thick = 4 mm in 3..6 mm "Thickness"
+
+  // Spans the beam and bends it down onto the floor of the channel
+  sketch plan on xy { outline = rect(2 * bridge.block_half, 14 mm, corner: 3 mm) }
+  cap = extrude(plan, thick)
+  soft_rim = chamfer(edges(cap.top + cap.bottom, cap.sides), 0.5 mm)
+  screw_holes = hole(cap.top, at: [[-bridge.screw_x, 0], [bridge.screw_x, 0]], d: 3.4 mm)
+
+  frame print_bed = place(cap.bottom, at: [0, 0])
+  frame seat = place(cap.bottom, at: [0, 0])
+}

@@ -1,0 +1,19 @@
+{
+ "title": "Find radius", "about": "Turn a caliper reading into a radius", "show": "model", "format": "4.163",
+ "headline": "Radius {R as length (mm):1}",
+ "note": "Zero the calipers with the feet on a flat surface first.",
+ "look": "front",
+ "let": {
+  "w": "if(bridge > 1.5, large.span, small.span)", "foot": "small.foot_r",
+  "side": "if(curve > 1.5, 1, -1)",
+  "R": "w^2 / (8 * h) + h / 2 + side * foot",
+  "off": "w^2 / (8 * max(h - 0.05 mm, 0.01 mm)) + (h - 0.05 mm) / 2 + side * foot - R",
+  "reading": "if(bridge > 1.5, 0 mm, if(curve > 1.5, -h, h))"
+ },
+ "rows": [
+  {"name": "Reading", "slider": "h", "range": ["0.5 mm", "14 mm"], "start": "5.07 mm", "step": "0.01 mm", "shownAs": "length (mm)", "color": "blue", "parts": ["rod"]},
+  {"name": "Bridge: 1 small, 2 large", "slider": "bridge", "range": [1, 2], "start": 1, "step": 1, "color": "gray"},
+  {"name": "Curve: 1 outside, 2 inside", "slider": "curve", "range": [1, 2], "start": 1, "step": 1, "color": "gray"},
+  {"name": "If 0.05 mm off", "value": "± {off as length (mm):1}", "color": "gray"}
+ ]
+}
