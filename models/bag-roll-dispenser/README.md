@@ -2,7 +2,7 @@
 
 Two holders for rolls of garbage bags without a tube. One hangs under a kitchen shelf and takes
 separate 13 gallon bags. The other goes inside a sink cabinet and helps tear joined 4 gallon bags.
-Status: **two small test prints, not sliced yet and not printed. The full dispensers are still being designed.**
+Status: **the kitchen test is sliced without warnings. The grip test was changed after slicing, so it needs slicing again. Nothing is printed yet. The full dispensers are still being designed.**
 
 ![Render of the two kitchen test slices](images/kitchen-test.png)
 ![Render of the two grip test blocks](images/grip-test.png)
@@ -11,10 +11,10 @@ Live design: https://claude.ai/artifact/WMNX71sYhgiVM1MV9h6Hs2
 
 ## Test prints (no supports)
 
-| File | What it is | Spool | Plastic, estimated |
-|---|---|---|---|
-| `release/v1/kitchen-test.3mf` | Two slices of the kitchen holder, 20 mm wide | PLA Basic Jade White | 54 g |
-| `release/v1/grip-test.3mf` | Two blocks, 50 mm long | PETG Basic Black | 18 g |
+| File | What it is | Spool | Plastic | Time |
+|---|---|---|---|---|
+| `release/v1/kitchen-test.3mf` | Two slices of the kitchen holder, 20 mm wide | PLA Basic Jade White | 53 g, sliced | 1 h 8 min |
+| `release/v1/grip-test.3mf` | Two blocks, 40 mm long | PETG Basic Black | 22 g, estimated | not sliced yet |
 
 Open each file in Bambu Studio and choose the P2S, 0.4 mm nozzle. Each file sets its own walls and infill.
 
@@ -24,7 +24,7 @@ Open each file in Bambu Studio and choose the P2S, 0.4 mm nozzle. Each file sets
 - A bag should pull over the rounded edge without a snag or a mark.
 
 **Grip test:** put the folded strip of bags between the blocks, just above a tear line. Press the
-blocks together and tear. Try the groove side first, then the sides with ridges.
+blocks together and tear. Each block has a deep back, so it stands firmly while it prints.
 
 - The bag should not slip or stretch in the blocks, and the tear should follow the line.
 - See if one hand can press while the other tears, or if one hand can do both.
