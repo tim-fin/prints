@@ -11,6 +11,7 @@ shown on MakerWorld, not our own slices.
 2. [Radius gauges](../models/radius-gauges/), our own, in the same spool and session.
 3. [Caliper curve bridge](../models/caliper-bridge/), our own, in the same spool.
 4. Desiccant pods for the AMS 2 Pro: the large pod with the hygrometer slot, then the rest of the set.
+5. [Drawer grid and tool box](#drawer-inserts-for-the-bambu-station) for the Bambu Station: one grid and the tool box first, then the second grid.
 
 Saved ideas, not in the queue yet: [lid rack](#lid-rack-for-under-a-shelf),
 [coffee bag clip](#coffee-bag-clip-with-a-spout), [washer drain tray](#drain-tray-for-an-lg-washer).
@@ -60,6 +61,38 @@ Our own inference, not from owners: small gauges often use an LR44 cell, which o
 [60 °C](https://www.murata.com/products/productdata/8809693839390/LR44R-DATASHEET.pdf). No comment
 we read reports a gauge that failed from drying, but few mention it. Leave it in, and take it out
 for 65 °C cycles only to be careful.
+
+## Drawer inserts for the Bambu Station
+
+Checked on 2027-01-02. The printer stands on a Bambu Station, the one for the P and X series. It
+already has three drawers, so only the insides need printing. The plan is a Gridfinity grid in the two
+shallow drawers, with bins that drop in and can be moved.
+
+| Drawer | [Space inside](https://wiki.bambulab.com/en/bambu-station/manual/faq) (W x D x H) | Use |
+|---|---|---|
+| Upper | 295 x 420 x 71 mm | Grid and bins |
+| Middle | 295 x 420 x 83 mm | Grid and bins |
+| Lower | 295 x 420 x 232 mm | Eight spools, no insert for now |
+
+| | Grid | Tool box bin | Hotend holders, optional |
+|---|---|---|---|
+| Model | [Station P or X baseplates](https://makerworld.com/en/models/3798985) | [P2S Accessories Tool Box](https://makerworld.com/en/models/2705549) | [Hotend holders](https://makerworld.com/en/models/2056463) |
+| Creator | Ballache | Tobi | jp_lab |
+| License | Standard Digital File License: link only | Standard Digital File License: link only | MakerWorld Exclusive License: link only |
+| Holds | 7 x 10 units, four pieces a drawer | The tools and spare parts that come with the P2S | Spare hotends, 1 to 6 a bin |
+| Profile | 2.5 h, 88 g a drawer | 2.3 h, 90 g, 4 units high | H2, P2S and X2D profile: 6.1 h, 238 g for every size |
+| Rating of that profile | 5.0 from 8 ratings | 5.0 from 55 ratings | 4.9 from 110 ratings |
+
+- **Filament:** PLA Matte Charcoal. Two grids and the tool box take about 270 g and 7.3 h.
+- **Extra parts:** none. The grid needs no supports, magnets or screws.
+- **Owners say:** several report that the grid fits this stand.
+- **Hotend holders:** only when there are spare hotends. Print just the size needed.
+- **Watch for:** many models are for the Station L, which has different drawers.
+- **Not chosen:** the [one-piece organizer](https://makerworld.com/en/models/3877172), 940 g and shaped
+  for the P3C, with no reviews. The [spool rack](https://makerworld.com/en/models/3892708) for the lower
+  drawer, because no owner we read reports printing it. Bambu's
+  [waste chute](https://wiki.bambulab.com/en/bambu-station/manual/p3c-purge-chute-guide), made for the P3C.
+- **Status:** not sliced yet.
 
 ## Lid rack for under a shelf
 
