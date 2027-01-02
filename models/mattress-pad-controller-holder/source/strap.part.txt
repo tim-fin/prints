@@ -1,0 +1,26 @@
+partdown 3
+part "Strap" {
+  material "PETG"
+  color "#26282b"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  use cradle = part("cradle.part")
+  param bot_h = 23.82 mm in 22..26 mm "SwitchBot height"
+  param slack = 0.1 mm in 0..0.6 mm "Gap over the SwitchBot"
+  param leg_t = 2 mm in 1.6..2.6 mm "Leg thickness"
+  param beam_t = 3.4 mm in 2.4..5 mm "Bar thickness"
+  param wide = 9 mm in 7..9 mm "Width"
+  let leg_x = cradle.bot_w / 2 + cradle.play + cradle.wall_t + 0.2 mm
+  let under = bot_h + slack
+
+  // One flat outline, printed on its side so that the layers run along the legs
+  sketch side_view on xz(1.3 mm) {
+    half = polygon([[-1 mm, under], [leg_x, under], [leg_x, 6.4 mm], [leg_x - 1.4 mm, 6.4 mm], [leg_x - 1.4 mm, 5.2 mm], [leg_x, 3.2 mm], [leg_x, 1.5 mm], [leg_x + 5 mm, 1.5 mm], [leg_x + 5 mm, 3 mm], [leg_x + leg_t, 6 mm], [leg_x + leg_t, under + beam_t], [-1 mm, under + beam_t]], corner: [0, 1 mm, 0, 0, 0.4 mm, 0.5 mm, 0, 0.5 mm, 0.5 mm, 2 mm, 3 mm, 0])
+    outline = half + mirror(half, across: y)
+  }
+  strap = extrude(side_view, wide)
+
+  frame print_bed = place(strap.start, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

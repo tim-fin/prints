@@ -1,0 +1,62 @@
+partdown 3
+part "Cradle" {
+  material "PETG"
+  color "#26282b"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param bot_w = 43.32 mm in 40..46 mm "SwitchBot width"
+  param bot_d = 36.5 mm in 34..40 mm "SwitchBot depth"
+  param low_w = 42.22 mm in 38..44 mm "SwitchBot width near its base"
+  param low_d = 36.3 mm in 32..38 mm "SwitchBot depth near its base"
+  param play = 0.25 mm in 0.1..0.5 mm "Gap around the SwitchBot"
+  param wall_t = 2.4 mm in 2..3 mm "Wall thickness"
+  param wall_h = 12.4 mm in 8..15 mm "Wall height, below the lid seam at 13.16 mm"
+  param floor_t = 3 mm in 2.4..5 mm "Floor thickness"
+  param tape_t = 0.8 mm in 0..1.2 mm "Depth of the tape recess"
+  let in_x = bot_w / 2 + play
+  let out_x = in_x + wall_t
+  // The SwitchBot narrows evenly from 20 mm up to 2 mm above its base
+  let rise = (wall_h - 2 mm) / 18 mm
+  let mid_w = low_w + (bot_w - low_w) * rise
+  let mid_d = low_d + (bot_d - low_d) * rise
+  let back_y = -bot_d - play
+
+  // The floor. The SwitchBot's face is at y = 0 and its base at z = 0
+  sketch floor_plan on xy(-floor_t) {
+    tub = rect(2 * out_x, wall_t + play - back_y + wall_t, center: [0, (play + back_y) / 2], corner: 4 mm)
+    wings = rect(73 mm, 20 mm, center: [0, -21 mm], corner: 5 mm)
+    // Clears the controller's rim when the cradle is fully forward
+    nose_gap = rect(28 mm, 11.4 mm, center: [0, 4.3 mm])
+    outline = tub + wings - nose_gap
+  }
+  floor = extrude(floor_plan, floor_t)
+
+  // Snug walls on all four sides, open in front of the finger
+  sketch wall_plan on xy {
+    tub = rect(2 * out_x, wall_t + play - back_y + wall_t, center: [0, (play + back_y) / 2], corner: 4 mm)
+    finger_way = rect(28 mm, 12 mm, center: [0, 3 mm])
+    outline = tub - finger_way
+  }
+  walls = extrude(wall_plan, wall_h)
+  // The pocket narrows toward the base as the SwitchBot does
+  sketch room_low on xy { room = rect(low_w + 2 * play, low_d + 2 * play, center: [0, -bot_d / 2], corner: 2 mm) }
+  sketch room_high on xy(wall_h) { room = rect(mid_w + 2 * play, mid_d + 2 * play, center: [0, -bot_d / 2], corner: 2 mm) }
+  pocket = cut(loft: [room_low, room_high])
+
+  // A shallow recess for optional foam tape. The ledge around it sets the height
+  sketch tape_plan on xy { tape = rect(36 mm, 30 mm, center: [0, -bot_d / 2], corner: 3 mm) }
+  tape_recess = cut(tape_plan, depth: tape_t)
+
+  // Windows that the strap's hooks catch in
+  sketch window_plan on yz { window = rect(9.6 mm, 4.1 mm, center: [-5.8 mm, 4.55 mm]) }
+  windows = cut(window_plan)
+
+  // Slots for the two M3 screws, with 3 mm of travel each way
+  sketch slot_plan on xy { slots = slot(from: [-30 mm, -24 mm], to: [-30 mm, -18 mm], width: 3.4 mm) + slot(from: [30 mm, -24 mm], to: [30 mm, -18 mm], width: 3.4 mm) }
+  screw_slots = cut(slot_plan)
+
+  frame print_bed = place(floor.start, at: [0, 0])
+  frame slide = place(origin: [0, 0, -floor_t], z: [0, 1, 0], x: [1, 0, 0])
+  frame bot_seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

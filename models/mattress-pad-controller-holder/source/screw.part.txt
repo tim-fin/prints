@@ -1,0 +1,14 @@
+partdown 3
+part "M3 x 12 screw" {
+  bought
+  designation "ISO 7380 M3 x 12"
+  material "Steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 250 MPa)
+  color "#3a3d41"
+  sketch head_plan on xy { outline = circle(d: 5.7 mm) }
+  head = extrude(head_plan, 1.65 mm)
+  sketch shank_plan on head.bottom { outline = circle(d: 3 mm) }
+  shank = extrude(shank_plan, 12 mm)
+  sketch key_plan on head.top { outline = ngon(6, across: 2 mm) }
+  key = cut(key_plan, depth: 1 mm)
+  frame under_head = place(head.bottom, at: [0, 0])
+}

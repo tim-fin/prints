@@ -1,0 +1,30 @@
+partdown 3
+assembly "Mattress pad controller holder" {
+  use tray = part("tray.part")
+  use pad_control = part("controller.part")
+  use cradle = part("cradle.part")
+  use bot = part("switchbot.part")
+  use finger = part("finger.part")
+  use strap = part("strap.part")
+  use screws = part("screw.part", copies: 2)
+  use nuts = part("nut.part", copies: 2)
+  use feet = part("foot.part", copies: 4)
+
+  joint control_in = fixed(tray.controller_seat, pad_control.base_foot, same_way: true)
+  // The finger's distance from the button. 3 mm is the middle of the travel
+  joint slide = prismatic(tray.rail, cradle.slide, same_way: true, limit: -6..0 mm, at: -3 mm)
+  joint bot_in = fixed(cradle.bot_seat, bot.base_foot, same_way: true)
+  joint swing = revolute(bot.pivot, finger.pivot, same_way: true, limit: -45..90 deg, at: 90 deg)
+  joint strap_on = prismatic(cradle.bot_seat, strap.seat, same_way: true, limit: 0..40 mm, at: 0 mm)
+  joint left_nut = fixed(tray.nut_left, nuts[0].top, same_way: true)
+  joint right_nut = fixed(tray.nut_right, nuts[1].top, same_way: true)
+  // rough: the screws stay put in the tray while the cradle slides under their heads
+  frame clamp = place(origin: [-30 mm, -24 mm, 17 mm], z: [0, 0, 1])
+  frame clamp_right = place(origin: [30 mm, -24 mm, 17 mm], z: [0, 0, 1])
+  joint left_screw = fixed(clamp, screws[0].under_head)
+  joint right_screw = fixed(clamp_right, screws[1].under_head)
+  joint feet_on = fixed(tray.foot_seats, feet.top)
+  // The arms bend outward by this much to hold the controller
+  fit sprung = pinched(pad_control, tray, by: 0.5 mm)
+  pose pressing = [swing: 0 deg]
+}
