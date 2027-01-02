@@ -1,0 +1,17 @@
+partdown 3
+part "Test block" {
+  material "PETG"
+  color "#26282a"
+  made by print(walls: 3, infill: 15)
+
+  param length = 50 mm in 30..100 mm "Length"
+  // Groove on the front, the older ridges on the back, to try both on a real bag
+  sketch plan on yz {
+    block = polygon([[0, 14 mm], [0, 7 mm], [5.5 mm, 3 mm], [5.5 mm, -3 mm], [0, -7 mm], [0, -14 mm], [12 mm, -14 mm], [12 mm, 14 mm]], corner: [1.4 mm, 4 mm, 4 mm, 4 mm, 4 mm, 1.4 mm, 1.4 mm, 1.4 mm])
+    ridges = repeat(circle(r: 1.8 mm, center: [12 mm, -9 mm]), at: [[0, 0], [0, 9 mm], [0, 18 mm]])
+    outline = block + ridges
+  }
+  block = extrude(plan, length)
+  frame wall = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(block.end, at: [0, 0])
+}

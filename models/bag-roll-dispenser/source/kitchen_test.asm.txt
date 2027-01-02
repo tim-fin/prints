@@ -1,0 +1,10 @@
+partdown 3
+assembly "Kitchen test print" {
+  // Two narrow slices of the kitchen dispenser. Stand them on a table and lay a roll in them
+  use slice = part("slice.part")
+  use slice_2 = part("slice.part")
+  frame second = place(origin: [150 mm, 0, 0], z: [1, 0, 0], x: [0, -1, 0])
+  frame first = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, -1, 0])
+  joint a = fixed(first, slice.rest, same_way: true)
+  joint b = fixed(second, slice_2.rest, same_way: true)
+}

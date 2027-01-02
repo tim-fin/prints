@@ -1,0 +1,90 @@
+partdown 3
+part "Grip dispenser body" {
+  material "PETG"
+  color "#26282a"
+  made by print(walls: 4, infill: 20)
+  or made by print, material "PLA"
+
+  param roll_d = 95 mm in 50..110 mm "Biggest roll diameter"
+  param roll_l = 165 mm in 100..220 mm "Longest roll"
+  param t = 2.6 mm in 2..4 mm "Wall thickness"
+  param end_t = 2.4 mm in 2..6 mm "End wall thickness"
+  param socket = 20 mm in 14..28 mm "Length of the bar's bearing"
+  param fit = 0.15 mm in 0.05..0.3 mm "Bearing gap per side"
+  param pivot_d = 10 mm in 8..14 mm "Bar pivot diameter"
+  param slot_gap = 3 mm in 2.5..6 mm "Slot the bag drops through"
+
+  let width = roll_l + socket + 8 mm
+  let r = roll_d / 2
+  // The roll sits in a V, right above the slot, so it needs no hole in the middle
+  let roll_y = t + r + 2.2 mm
+  let pad_y = roll_y - slot_gap / 2
+  let bar_y = pad_y + slot_gap
+  let v_z = 30 mm
+  let front_y = roll_y + r - 6 mm
+  let bend_z = v_z + front_y - bar_y
+  let roll_z = v_z - slot_gap / 2 + r * 1.4142
+  // The V holds the roll, so the front wall can stay low and the roll is easy to see
+  let front_top = bend_z
+  let top = v_z + pad_y + 20 mm
+  let bottom = -46 mm
+  // The press bar swings on this line, and its rounded nose seats in the groove
+  let axis_y = pad_y + 6.4 mm
+  let axis_z = 16 mm
+  let g = -6 mm
+
+  sketch profile on yz {
+    // Thicker where the top screws pull
+    band = rect(t + 2.2 mm, top - v_z - pad_y + 4 mm, center: [-(t + 2.2 mm) / 2, (top + v_z + pad_y - 4 mm) / 2])
+    back = rect(t, top - bottom, center: [-t / 2, (top + bottom) / 2])
+    front_wall = polygon([[-bar_y, v_z], [-front_y, bend_z], [-front_y - 1.6 mm, bend_z - 1.6 mm], [-bar_y - 0.8 mm, v_z - 3.2 mm]], corner: [1.1 mm, 1 mm, 1 mm, 1.1 mm])
+    // A closed box, so pressing on the groove pushes straight into the wall
+    pad = polygon([[-0.5 mm, v_z + pad_y - 0.5 mm], [-pad_y, v_z], [-pad_y, g + 7 mm], [-pad_y + 5.5 mm, g + 3 mm], [-pad_y + 5.5 mm, g - 3 mm], [-pad_y, g - 7 mm], [-pad_y, -20 mm], [-pad_y + 3 mm, -20 mm], [-pad_y + 3 mm, g - 8.2 mm], [-pad_y + 8.6 mm, g - 4.6 mm], [-pad_y + 8.6 mm, g + 4.6 mm], [-pad_y + 3 mm, g + 8.2 mm], [-pad_y + 3 mm, v_z - 1.2 mm], [-0.5 mm, v_z + pad_y - 4.7 mm]], corner: [0.01 mm, 4 mm, 4 mm, 4 mm, 4 mm, 4 mm, 1.4 mm, 0.01 mm, 2 mm, 3 mm, 3 mm, 2 mm, 1 mm, 0.01 mm])
+    strut = stroke([[-t / 2, -30 mm], [-pad_y + 2 mm, -18.6 mm]], width: 2.2 mm)
+    outline = back + band + front_wall + pad + strut
+  }
+  channel = extrude(profile, width)
+
+  // A small lip at the open end keeps the roll from sliding out. It steps out at 45 degrees, so it prints without supports
+  sketch lip_1 on yz(width - 6 mm) { band = polygon([[-pad_y + 6 mm, v_z + 5 mm], [-t, v_z + pad_y - t - 1 mm], [-t, v_z + pad_y - t + 1.4 mm], [-pad_y + 6 mm, v_z + 7.4 mm]]) }
+  lip_a = extrude(lip_1, 6 mm)
+  sketch lip_2 on yz(width - 4.8 mm) { band = polygon([[-pad_y + 6 mm, v_z + 5 mm], [-t, v_z + pad_y - t - 1 mm], [-t, v_z + pad_y - t + 2.8 mm], [-pad_y + 6 mm, v_z + 8.8 mm]]) }
+  lip_b = extrude(lip_2, 4.8 mm)
+  sketch lip_3 on yz(width - 3.6 mm) { band = polygon([[-pad_y + 6 mm, v_z + 5 mm], [-t, v_z + pad_y - t - 1 mm], [-t, v_z + pad_y - t + 4.2 mm], [-pad_y + 6 mm, v_z + 10.2 mm]]) }
+  lip_c = extrude(lip_3, 3.6 mm)
+
+  sketch end_plan on yz {
+    outline = polygon([[0, bottom], [0, top], [-t - 10 mm, top], [-front_y - 2 mm, bend_z + 2 mm], [-front_y - 2 mm, bend_z - 2.4 mm], [-axis_y - 8.6 mm, v_z - 2 mm], [-axis_y - 8.6 mm, 6 mm], [-pad_y, -20 mm], [-t - 6 mm, bottom]], corner: [0.01 mm, 0.01 mm, 8 mm, 1.5 mm, 1.5 mm, 8 mm, 5 mm, 8 mm, 5 mm])
+  }
+  end_wall = extrude(end_plan, end_t, down: true)
+
+  // A long bearing, so the bar swings but doesn't droop
+  sketch bar_boss_plan on yz { boss = circle(d: pivot_d + 7 mm, center: [-axis_y, axis_z]) }
+  bar_boss = extrude(bar_boss_plan, socket)
+  sketch bar_bearing_plan on yz(socket) { hole = circle(d: pivot_d + 2 * fit, center: [-axis_y, axis_z]) }
+  bar_bearing = cut(bar_bearing_plan, depth: socket)
+  // M3 screw and washer from the outside of the end wall. Snug, not tight
+  sketch screw_plan on yz { screws = circle(d: 3.4 mm, center: [-axis_y, axis_z]) }
+  bar_screw = cut(screw_plan, both: true, depth: 2 * end_t + 1 mm)
+
+  // Holes for number 8 pan head wood screws, placed where a screwdriver reaches them: above the front wall and below the pad
+  frame back_inside = place(origin: [0, -t, 0], z: [0, -1, 0], x: [1, 0, 0])
+  let back_screw = 34 mm
+  let wy = 22 mm
+  let wh = 44 mm
+  sketch wall_plan on back_inside {
+    holes = repeat(circle(d: 4.5 mm), at: [[back_screw, bottom + 8 mm], [width - 14 mm, bottom + 8 mm], [back_screw, top - 8 mm], [width - 14 mm, top - 8 mm]])
+    // Saves plastic where the back carries nothing
+    window = polygon([[10 mm, wy], [10 mm + wh, wy - wh], [width - 10 mm - wh, wy - wh], [width - 10 mm, wy], [width - 10 mm - wh, wy + wh], [10 mm + wh, wy + wh]], corner: 3 mm)
+  }
+  openings = cut(wall_plan, depth: 4 * t, both: true)
+
+  // The lower brace is open too
+  frame under_brace = place(origin: [0, 0, -14 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch brace_plan on under_brace { gaps = repeat(polygon([[-22 mm, 0], [0, -13 mm], [22 mm, 0], [0, 13 mm]], corner: 2 mm), at: [[42 mm, -24 mm], [width / 2, -24 mm], [width - 42 mm, -24 mm]]) }
+  brace_openings = cut(brace_plan, depth: 20 mm)
+  frame bar_axis = place(origin: [0, -axis_y, axis_z], z: [1, 0, 0], x: [0, -1, 0])
+  frame rest = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, -1, 0])
+  frame wall = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(end_wall.end, at: [0, 0])
+}

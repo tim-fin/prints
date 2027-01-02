@@ -1,0 +1,10 @@
+partdown 3
+assembly "Grip test print" {
+  // Two hand-held blocks: the groove on one side, older ridges on the other
+  use pad = part("test_pad.part")
+  use bar = part("test_bar.part")
+  frame pad_at = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame bar_at = place(origin: [0, -18 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  joint a = fixed(pad_at, pad.wall, same_way: true)
+  joint b = fixed(bar_at, bar.wall, same_way: true)
+}

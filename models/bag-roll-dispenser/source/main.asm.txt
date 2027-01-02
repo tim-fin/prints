@@ -1,0 +1,46 @@
+partdown 3
+assembly "Bag roll dispensers" {
+  // Kitchen size, for 13 gallon rolls
+  param kitchen_roll = 120 mm in 80..135 mm "Kitchen: biggest roll"
+  param kitchen_length = 200 mm in 120..225 mm "Kitchen: longest roll"
+  // Small size, for 4 gallon rolls that are joined and hard to tear
+  param small_roll = 95 mm in 50..110 mm "Small: biggest roll"
+  param small_length = 165 mm in 100..220 mm "Small: longest roll"
+
+  use kitchen = part("hanger.part", roll_d: kitchen_roll, roll_l: kitchen_length, mirror: yz)
+  use shelf = part("shelf.part")
+  use kitchen_bags = part("roll.part", d: kitchen_roll, length: 200 mm, core_d: 6 mm, cy: 86 mm, cz: 79 mm, drop_y: 157.8 mm, lip_z: 73 mm, grip_z: 50 mm, bag: 150 mm, mirror: yz)
+
+  use small = part("grip_body.part", roll_d: small_roll, roll_l: small_length, mirror: yz)
+  use cabinet = part("cabinet.part")
+  use small_bar = part("bar.part", length: small_length + 26 mm, mirror: yz)
+  use small_bags = part("roll.part", d: small_roll, length: small_length, core_d: 6 mm, start: 21 mm, cy: 52.3 mm, cz: 95.7 mm, drop_y: 51.4 mm, leave: -45 deg, bag: 130 mm, lip_z: 28.6 mm, dip: 5.1 mm, grip_z: -6 mm, mirror: yz)
+  // Short test pieces of the kitchen shape: print two
+  use kitchen_slice = part("slice.part", roll_d: kitchen_roll)
+  use kitchen_slice_2 = part("slice.part", roll_d: kitchen_roll)
+
+  // Hand-held test pieces: the new groove on one side, the older ridges on the other
+  use test_pad = part("test_pad.part")
+  use test_bar = part("test_bar.part")
+
+  frame kitchen_place = place(origin: [-240 mm, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  frame small_place = place(origin: [321 mm, 0, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  frame cabinet_place = place(origin: [45 mm, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame slice_2_place = place(origin: [-710 mm, 0, 0], z: [1, 0, 0], x: [0, -1, 0])
+  frame slice_place = place(origin: [-560 mm, 0, 0], z: [1, 0, 0], x: [0, -1, 0])
+  frame test_place = place(origin: [-640 mm, -30 mm, 40 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame test_bar_place = place(origin: [-640 mm, -48 mm, 40 mm], z: [0, 1, 0], x: [1, 0, 0])
+  joint test_mount = fixed(test_place, test_pad.wall, same_way: true)
+  joint test_bar_mount = fixed(test_bar_place, test_bar.wall, same_way: true)
+  joint kitchen_mount = fixed(kitchen_place, kitchen.rest, same_way: true)
+  joint shelf_mount = fixed(kitchen.shelf, shelf.under, same_way: true)
+  joint slice_2_mount = fixed(slice_2_place, kitchen_slice_2.rest, same_way: true)
+  joint slice_mount = fixed(slice_place, kitchen_slice.rest, same_way: true)
+  joint cabinet_mount = fixed(cabinet_place, cabinet.face, same_way: true)
+  joint small_mount = fixed(small_place, small.wall, same_way: true)
+
+  // The bar swings in to grip the bag, and up out of the way to load a roll
+  joint bar_hinge = revolute(small.bar_axis, small_bar.axis_line, same_way: true, limit: -4..100 deg, at: 0 deg)
+  joint kitchen_load = fixed(kitchen.rest, kitchen_bags.seat, same_way: true)
+  joint small_load = fixed(small.rest, small_bags.seat, same_way: true)
+}

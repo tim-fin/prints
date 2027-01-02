@@ -1,0 +1,79 @@
+partdown 3
+part "Under-shelf dispenser" {
+  material "PLA"
+  color "#f2f0ea"
+  made by print(walls: 4, infill: 20)
+  or made by print, material "PETG"
+
+  param roll_d = 120 mm in 80..135 mm "Biggest roll diameter"
+  param roll_l = 200 mm in 120..225 mm "Longest roll"
+  param t = 3.6 mm in 2.4..5 mm "Front wall thickness"
+  param back_t = 2.6 mm in 2..5 mm "Back wall thickness"
+  param floor_t = 3 mm in 2..5 mm "Floor thickness"
+  param top_t = 6 mm in 3..6 mm "Top plate thickness"
+  param end_t = 2.4 mm in 2..6 mm "End wall thickness"
+
+  // Distances run forward from the back edge, and up from the lowest point
+  let r = roll_d / 2
+  let length = roll_l + 18 mm
+  let back = 20 mm
+  let front = back + roll_d + 6 mm
+  let roll_y = front - r
+  let roll_z = r + 19 mm
+  let under = roll_z + r + 11 mm
+  let high = under + top_t
+  let deep = front + 27.5 mm
+  // The floor falls toward the front, so the roll always settles against the lip as it shrinks
+  let floor_mid = roll_z - r * 1.0154
+  let floor_front = floor_mid - r * 0.1763
+  let floor_back = floor_mid + (roll_y - back) * 0.1763
+  let lip_z = roll_z - 11 mm
+
+  // Upper front: a frame that ties the lip to the shelf plate at both ends
+  sketch front_plan on yz { panel = rect(t, under - lip_z + 2 mm, center: [-front - t / 2, (under + lip_z + 2 mm) / 2]) }
+  front_panel = extrude(front_plan, length)
+  frame front_face = place(origin: [0, -front - t, 0], z: [0, -1, 0], x: [1, 0, 0])
+  // The opening is widest at the lip, so the bag comes out flat
+  sketch opening_plan on front_face { opening = polygon([[0, lip_z - 3 mm], [length - 11 mm, lip_z - 3 mm], [length - 11 mm, lip_z + 14 mm], [length - 50 mm, under - 12 mm], [45 mm, under - 12 mm], [0, lip_z + 14 mm]], corner: [0.01 mm, 0.01 mm, 3 mm, 14 mm, 14 mm, 3 mm]) }
+  opening = cut(opening_plan, depth: t)
+
+  sketch profile on yz {
+    // Two flanges, not a full plate: the shelf closes the top
+    back_flange = polygon([[0, high], [0, under], [-back + 9 mm, under], [-back + back_t / 2, under - 9 mm], [-back, under - 9 mm], [-back, high]])
+    front_flange = polygon([[-deep, high], [-deep, under], [-front - t - 12 mm, under], [-front - t / 2, under - 12 mm], [-front, under - 12 mm], [-front, high]])
+    cradle = polygon([[-back + back_t, under + 1 mm], [-back + back_t, floor_back - floor_t], [-front - t, floor_front - floor_t], [-front - t, lip_z], [-front, lip_z], [-front, floor_front], [-back, floor_back], [-back, under + 1 mm]], corner: [0.01 mm, 31.6 mm, 17.6 mm, 0.01 mm, 0.01 mm, 14.4 mm, 28.4 mm, 0.01 mm])
+    // The bag slides over this rounded edge
+    bead = circle(r: 5.5 mm, center: [-front - 5.5 mm, lip_z])
+    outline = back_flange + front_flange + cradle + bead
+  }
+  body = extrude(profile, length)
+
+  sketch end_plan on yz {
+    wall = polygon([[0, high], [0, under - 6 mm], [-back + back_t + 2 mm, under - 24 mm], [-back + back_t, floor_back - floor_t], [-front - t, floor_front - floor_t], [-front - t - 2 mm, under - 24 mm], [-deep, under - 6 mm], [-deep, high]], corner: [0.01 mm, 5 mm, 16 mm, 31.6 mm, 17.6 mm, 16 mm, 5 mm, 0.01 mm])
+    knob = circle(r: 8 mm, center: [-front - 5.5 mm, lip_z])
+    outline = wall + knob
+  }
+  end_wall = extrude(end_plan, end_t, down: true)
+
+  // A low step at the open end keeps the roll in. It grows at 45 degrees, so it prints without supports
+  sketch step_1 on yz(length - 7 mm) { band = polygon([[-back - 30 mm, floor_mid + (roll_y - back - 30 mm) * 0.1763 - 1 mm], [-front + 12 mm, floor_front + 1.1 mm], [-front + 12 mm, floor_front + 4.1 mm], [-back - 30 mm, floor_mid + (roll_y - back - 30 mm) * 0.1763 + 2 mm]]) }
+  step_a = extrude(step_1, 7 mm)
+  sketch step_2 on yz(length - 5 mm) { band = polygon([[-back - 30 mm, floor_mid + (roll_y - back - 30 mm) * 0.1763 - 1 mm], [-front + 12 mm, floor_front + 1.1 mm], [-front + 12 mm, floor_front + 6.1 mm], [-back - 30 mm, floor_mid + (roll_y - back - 30 mm) * 0.1763 + 4 mm]]) }
+  step_b = extrude(step_2, 5 mm)
+  sketch step_3 on yz(length - 3 mm) { band = polygon([[-back - 30 mm, floor_mid + (roll_y - back - 30 mm) * 0.1763 - 1 mm], [-front + 12 mm, floor_front + 1.1 mm], [-front + 12 mm, floor_front + 8.1 mm], [-back - 30 mm, floor_mid + (roll_y - back - 30 mm) * 0.1763 + 6 mm]]) }
+  step_c = extrude(step_3, 3 mm)
+
+  // Number 8 pan head wood screws, outside the cradle so a screwdriver reaches them straight from below
+  frame plate_under = place(origin: [0, 0, under], z: [0, 0, -1], x: [1, 0, 0])
+  sketch top_plan on plate_under {
+    holes = repeat(circle(d: 4.5 mm), at: [[22 mm, 9 mm], [length - 22 mm, 9 mm], [22 mm, deep - 9 mm], [length - 22 mm, deep - 9 mm]])
+  }
+  plate_openings = cut(top_plan, depth: top_t)
+  frame back_face = place(origin: [0, -back, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch back_plan on back_face { windows = repeat(polygon([[-26 mm, -8 mm], [-26 mm, 8 mm], [0, 34 mm], [26 mm, 8 mm], [26 mm, -8 mm], [0, -34 mm]], corner: 4 mm), at: [[length / 2 - 62 mm, (under + floor_back) / 2 + 6 mm], [length / 2, (under + floor_back) / 2 + 6 mm], [length / 2 + 62 mm, (under + floor_back) / 2 + 6 mm]]) }
+  back_openings = cut(back_plan, depth: t)
+
+  frame rest = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, -1, 0])
+  frame shelf = place(origin: [0, 0, high], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(end_wall.end, at: [0, 0])
+}
