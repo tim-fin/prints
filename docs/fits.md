@@ -9,3 +9,12 @@ Gaps are **per side** in mm, as engraved on the gauge. For a hole's diameter, ad
 | | PLA Basic | flat | | | |
 | | PETG Basic | round | | | |
 | | PETG Basic | flat | | | |
+
+## Heat-set inserts
+
+The hole that holds an M3 insert, 4 mm across, from the [insert hole test](../models/insert-hole-test/).
+Until it is measured, designs use 3.6 mm.
+
+| Date | Filament | Insert length | Best hole | Iron | Notes |
+|---|---|---|---|---|---|
+| | PETG Basic | 5 mm | | | |

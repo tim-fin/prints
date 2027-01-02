@@ -13,6 +13,13 @@ part "Tray" {
   param squeeze = 0.5 mm in 0..1.2 mm "Push of the two rear arms"
   // From the owner's tracing, scaled to the measured 86.48 x 111 mm. It closes behind the cable neck, where nothing touches
   let egg = [[0, 0], [6.98 mm, 0.99 mm], [13.19 mm, 2.98 mm], [18.78 mm, 5.96 mm], [25.08 mm, 10.93 mm], [31.35 mm, 17.88 mm], [36.38 mm, 25.83 mm], [40.46 mm, 35.76 mm], [42.61 mm, 45.7 mm], [43.19 mm, 53.65 mm], [42.66 mm, 62.59 mm], [40.96 mm, 71.53 mm], [38.15 mm, 79.48 mm], [34.08 mm, 87.43 mm], [28.65 mm, 94.38 mm], [23.21 mm, 99.35 mm], [13 mm, 105.5 mm], [0, 107.5 mm], [-13 mm, 105.5 mm], [-23.21 mm, 99.35 mm], [-28.65 mm, 94.38 mm], [-34.08 mm, 87.43 mm], [-38.15 mm, 79.48 mm], [-40.96 mm, 71.53 mm], [-42.66 mm, 62.59 mm], [-43.19 mm, 53.65 mm], [-42.61 mm, 45.7 mm], [-40.46 mm, 35.76 mm], [-36.38 mm, 25.83 mm], [-31.35 mm, 17.88 mm], [-25.08 mm, 10.93 mm], [-18.78 mm, 5.96 mm], [-13.19 mm, 2.98 mm], [-6.98 mm, 0.99 mm]]
+  param rim_side = 18.24 mm in 15..22 mm "Height of the controller's side ledge"
+  param press = 0.2 mm in 0..0.5 mm "How far the latches press down"
+  param insert_hole = 3.6 mm in 3.3..4 mm "Hole for the M3 inserts, from the hole test"
+  // The latches' posts stand beside the controller, near its middle
+  let post_x = 50.5 mm
+  let post_y = 45 mm
+  let post_top = floor_t + rim_side - press
   let desk_x = 38 mm
   let desk_y = -47 mm
 
@@ -66,22 +73,30 @@ part "Tray" {
   // Keeps the first layer's spread from lifting it
   soft_foot = chamfer(edges(body.bottom, body.sides), 0.5 mm)
 
+  // Posts for the two latches that hold the controller down
+  sketch post_plan on xy { posts = circle(d: 10 mm, center: [post_x, post_y]) + circle(d: 10 mm, center: [-post_x, post_y]) }
+  posts = extrude(post_plan, post_top)
+  // Ties each post to the wall
+  sketch tie_plan on xy { ties = rect(6 mm, 10 mm, center: [post_x - 3 mm, post_y]) + rect(6 mm, 10 mm, center: [3 mm - post_x, post_y]) }
+  ties = extrude(tie_plan, tall - 0.8 mm)
+
   // An open well under the cradle, whose floor bridges it. Saves plastic and print time
   sketch well_plan on xy { well = rect(42 mm, 30 mm, center: [0, -23.5 mm], corner: 5 mm) }
   well = cut(well_plan)
 
-  // Holes for the M3 screws that lock the cradle
-  screw_holes = hole(body.top, at: [[-30 mm, -24 mm], [30 mm, -24 mm]], d: 3.4 mm, depth: 10.5 mm)
-  // A nut slides in from each side and can't turn
-  sketch nut_plan on xy(8.9 mm) { slots = rect(12.2 mm, 5.8 mm, center: [32.9 mm, -24 mm]) + rect(12.2 mm, 5.8 mm, center: [-32.9 mm, -24 mm]) }
-  nut_slots = cut(nut_plan, depth: 2.7 mm)
+  // Heat-set M3 inserts for the cradle's screws. The hole runs on below for the screw's tip and melted plastic
+  cradle_inserts = hole(body.top, at: [[-30 mm, -24 mm], [30 mm, -24 mm]], d: insert_hole, depth: 6.5 mm, countersink_d: 4.4 mm)
+  // The same inserts for the latches
+  latch_inserts = hole(posts.end, at: [[-post_x, post_y], [post_x, post_y]], d: insert_hole, depth: 6.5 mm, countersink_d: 4.4 mm)
   // Recesses for 10 mm stick-on rubber feet
   feet = hole(body.bottom, at: [[-29 mm, 37 mm], [29 mm, 37 mm], [-37 mm, -74 mm], [37 mm, -74 mm]], d: 10.6 mm, depth: 1 mm)
 
   frame print_bed = place(body.bottom, at: [0, 0])
   frame controller_seat = place(origin: [0, 0, floor_t], z: [0, 0, 1])
   frame rail = place(origin: [0, 0, tall], z: [0, 1, 0], x: [1, 0, 0])
-  frame nut_left = place(origin: [-30 mm, -24 mm, 8.9 mm], z: [0, 0, 1])
-  frame nut_right = place(origin: [30 mm, -24 mm, 8.9 mm], z: [0, 0, 1])
+  frame insert_a = place(origin: [-30 mm, -24 mm, tall], z: [0, 0, 1])
+  frame insert_b = place(origin: [30 mm, -24 mm, tall], z: [0, 0, 1])
+  frame latch_left = place(origin: [-post_x, post_y, post_top], z: [0, 0, 1], x: [-1, 0, 0])
+  frame latch_right = place(origin: [post_x, post_y, post_top], z: [0, 0, 1], x: [1, 0, 0])
   frame foot_seats = axis(feet, at: body.bottom)
 }
