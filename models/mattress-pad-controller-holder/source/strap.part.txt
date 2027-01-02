@@ -21,6 +21,14 @@ part "Strap" {
   }
   strap = extrude(side_view, wide)
 
+  // Sloped hook ends that bear on the sloped tops of the cradle's windows
+  let mid_y = -1.3 mm - wide / 2
+  sketch right_ends on yz(leg_x) {
+    ends = polygon([[mid_y + 2.5 mm, 6.4 mm], [mid_y + 4.5 mm, 4.4 mm], [mid_y + 4.5 mm, 6.4 mm]]) + polygon([[mid_y - 2.5 mm, 6.4 mm], [mid_y - 4.5 mm, 6.4 mm], [mid_y - 4.5 mm, 4.4 mm]])
+  }
+  right_hook = cut(right_ends, depth: 2 mm)
+  left_hook = mirror(right_hook, across: yz)
+
   frame print_bed = place(strap.start, at: [0, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

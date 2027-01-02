@@ -2,7 +2,8 @@
 
 Holds the wired controller of a heated mattress pad, and keeps a SwitchBot Bot's finger centered
 on its ON/OFF button.
-Status: **v1 not sliced yet, not printed yet.** All the measured sizes are in.
+Status: **not printed yet.** The front-end test sliced without warnings at 1 h 16 min and 42 g in PETG.
+The hook windows changed slightly after that, so slice it again before printing. The full set is not sliced yet.
 
 ![Render of the tray, the cradle and the strap](images/holder.png)
 
@@ -14,7 +15,8 @@ Live design: https://claude.ai/artifact/77mJTpQrWR29DzpvXjLZwd
 - **Cradle:** a snug pocket that narrows toward the base as the Bot does. It slides 6 mm in total toward or away from the button,
   then two screws lock it. A 0.8 mm recess takes optional 1 mm foam tape.
 - **Strap:** snaps over the Bot, because a press pushes the Bot up. Take it off to open the Bot's
-  lid and change the battery. The Bot stays in place.
+  lid and change the battery. The Bot stays in place. Its hooks and their windows have matching
+  sloped tops, so the windows print without sagging.
 
 Also needed: 2 M3x12 button-head screws, 2 M3 washers and 2 M3 nuts. The nuts slide in from the
 sides of the tray, so no heat-set inserts are used. 4 stick-on rubber feet, 10 mm wide, are optional.
@@ -62,6 +64,6 @@ press is not published, so the cradle slides 3 mm each way to set it.
 
 ## Strength
 
-In a simulation, the strap held a 20 N lift with a factor of 6.1, against a goal of 3. This is an
+In a simulation, the strap held a 20 N lift with a factor of 6.0, against a goal of 3. This is an
 estimate for one part. It leaves out sudden and repeated loads, and nothing else was tested.
 Keep the controller uncovered. A press toggles the pad, so the Bot cannot tell on from off.

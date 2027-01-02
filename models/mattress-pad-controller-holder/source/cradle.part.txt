@@ -48,8 +48,9 @@ part "Cradle" {
   sketch tape_plan on xy { tape = rect(36 mm, 30 mm, center: [0, -bot_d / 2], corner: 3 mm) }
   tape_recess = cut(tape_plan, depth: tape_t)
 
-  // Windows that the strap's hooks catch in
-  sketch window_plan on yz { window = rect(9.6 mm, 4.1 mm, center: [-5.8 mm, 4.55 mm]) }
+  // Windows that the strap's hooks catch in. Their sloped tops print without sagging, and only a
+  // 3.6 mm flat is bridged, clear above the hook
+  sketch window_plan on yz { window = polygon([[-10.6 mm, 2.5 mm], [-1 mm, 2.5 mm], [-1 mm, 4.3 mm], [-4 mm, 7.3 mm], [-7.6 mm, 7.3 mm], [-10.6 mm, 4.3 mm]]) }
   windows = cut(window_plan)
 
   // Slots for the two M3 screws, with 3 mm of travel each way
