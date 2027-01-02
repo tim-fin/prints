@@ -19,7 +19,7 @@ assembly "Bag roll dispensers" {
   use kitchen_slice = part("slice.part", roll_d: kitchen_roll)
   use kitchen_slice_2 = part("slice.part", roll_d: kitchen_roll)
 
-  // Hand-held test pieces: the new groove on one side, the older ridges on the other
+  // Hand-held test pieces, with the same groove and nose as the small dispenser
   use test_pad = part("test_pad.part")
   use test_bar = part("test_bar.part")
 

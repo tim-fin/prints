@@ -1,6 +1,6 @@
 partdown 3
 assembly "Grip test print" {
-  // Two hand-held blocks: the groove on one side, older ridges on the other
+  // Two hand-held blocks, with the same groove and nose as the small dispenser
   use pad = part("test_pad.part")
   use bar = part("test_bar.part")
   frame pad_at = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
