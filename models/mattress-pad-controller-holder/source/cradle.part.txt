@@ -5,11 +5,11 @@ part "Cradle" {
   made by print(walls: 4, infill: 40)
   or made by print(process: "SLS"), material "PA12"
 
-  param bot_w = 43 mm in 40..46 mm "SwitchBot width"
-  param bot_d = 37 mm in 34..40 mm "SwitchBot depth"
+  param bot_w = 43.32 mm in 40..46 mm "SwitchBot width"
+  param bot_d = 36.5 mm in 34..40 mm "SwitchBot depth"
   param play = 0.25 mm in 0.1..0.5 mm "Gap around the SwitchBot"
   param wall_t = 2.4 mm in 2..3 mm "Wall thickness"
-  param wall_h = 13 mm in 8..15 mm "Wall height, below the lid seam"
+  param wall_h = 12.4 mm in 8..15 mm "Wall height, below the lid seam at 13.16 mm"
   param floor_t = 3 mm in 2.4..5 mm "Floor thickness"
   param tape_t = 0.8 mm in 0..1.2 mm "Depth of the tape recess"
   let in_x = bot_w / 2 + play
@@ -21,7 +21,7 @@ part "Cradle" {
     tub = rect(2 * out_x, wall_t + play - back_y + wall_t, center: [0, (play + back_y) / 2], corner: 4 mm)
     wings = rect(73 mm, 20 mm, center: [0, -21 mm], corner: 5 mm)
     // Clears the controller's rim when the cradle is fully forward
-    nose_gap = rect(26 mm, 10 mm, center: [0, 5 mm])
+    nose_gap = rect(28 mm, 10.6 mm, center: [0, 4.7 mm])
     outline = tub + wings - nose_gap
   }
   floor = extrude(floor_plan, floor_t)
@@ -30,13 +30,13 @@ part "Cradle" {
   sketch wall_plan on xy {
     tub = rect(2 * out_x, wall_t + play - back_y + wall_t, center: [0, (play + back_y) / 2], corner: 4 mm)
     room = rect(2 * in_x, play - back_y, center: [0, (play + back_y) / 2], corner: 2 mm)
-    finger_way = rect(26 mm, 12 mm, center: [0, 3 mm])
+    finger_way = rect(28 mm, 12 mm, center: [0, 3 mm])
     outline = tub - room - finger_way
   }
   walls = extrude(wall_plan, wall_h)
 
   // A shallow recess for optional foam tape. The ledge around it sets the height
-  sketch tape_plan on xy { tape = rect(36 mm, 30 mm, center: [0, -18.5 mm], corner: 3 mm) }
+  sketch tape_plan on xy { tape = rect(36 mm, 30 mm, center: [0, -bot_d / 2], corner: 3 mm) }
   tape_recess = cut(tape_plan, depth: tape_t)
 
   // Windows that the strap's hooks catch in

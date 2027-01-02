@@ -1,6 +1,6 @@
 partdown 3
 part "Pad controller" {
-  // rough: a stand-in. Measured: width, length, button, dial edge and heights. The rest is guessed from a photo
+  // rough: a stand-in. Measured: outline, button, dial edge, heights and no feet. The bottom edge, dial and display are from photos
   bought
   mass 180 g
   color "#eeeae2"
@@ -9,15 +9,17 @@ part "Pad controller" {
   param button_y = 7.41 mm in 5..15 mm "Button centre to the rim"
   param dial_y = 30.15 mm in 20..40 mm "Dial edge to the rim"
   param dial_h = 46.4 mm in 40..55 mm "Height of the dial"
-  param block_w = 37 mm in 30..45 mm "Width of the cable block"
-  // rough: traced from a photo and scaled to the measured 86.11 x 111 mm, so allow about 1 mm
-  let egg = [[0, 0], [5.9 mm, 0.75 mm], [15.5 mm, 5 mm], [23.3 mm, 10.4 mm], [28.7 mm, 15.7 mm], [36.3 mm, 26.4 mm], [40.7 mm, 37.2 mm], [43.05 mm, 56 mm], [42.3 mm, 69.3 mm], [39.9 mm, 80 mm], [35.3 mm, 90.7 mm], [25.7 mm, 101.4 mm], [14 mm, 108.6 mm], [0, 111 mm], [-14 mm, 108.6 mm], [-25.7 mm, 101.4 mm], [-35.3 mm, 90.7 mm], [-39.9 mm, 80 mm], [-42.3 mm, 69.3 mm], [-43.05 mm, 56 mm], [-40.7 mm, 37.2 mm], [-36.3 mm, 26.4 mm], [-28.7 mm, 15.7 mm], [-23.3 mm, 10.4 mm], [-15.5 mm, 5 mm], [-5.9 mm, 0.75 mm]]
+  param block_w = 38.2 mm in 30..45 mm "Width of the cable neck"
+  // From the owner's tracing, scaled to the measured 86.48 x 111 mm. It closes behind the cable neck, where nothing touches
+  let egg = [[0, 0], [6.98 mm, 0.99 mm], [13.19 mm, 2.98 mm], [18.78 mm, 5.96 mm], [25.08 mm, 10.93 mm], [31.35 mm, 17.88 mm], [36.38 mm, 25.83 mm], [40.46 mm, 35.76 mm], [42.61 mm, 45.7 mm], [43.19 mm, 53.65 mm], [42.66 mm, 62.59 mm], [40.96 mm, 71.53 mm], [38.15 mm, 79.48 mm], [34.08 mm, 87.43 mm], [28.65 mm, 94.38 mm], [23.21 mm, 99.35 mm], [13 mm, 105.5 mm], [0, 107.5 mm], [-13 mm, 105.5 mm], [-23.21 mm, 99.35 mm], [-28.65 mm, 94.38 mm], [-34.08 mm, 87.43 mm], [-38.15 mm, 79.48 mm], [-40.96 mm, 71.53 mm], [-42.66 mm, 62.59 mm], [-43.19 mm, 53.65 mm], [-42.61 mm, 45.7 mm], [-40.46 mm, 35.76 mm], [-36.38 mm, 25.83 mm], [-31.35 mm, 17.88 mm], [-25.08 mm, 10.93 mm], [-18.78 mm, 5.96 mm], [-13.19 mm, 2.98 mm], [-6.98 mm, 0.99 mm]]
 
   // The egg-shaped base
   sketch base_plan on xy { outline = spline(egg) }
   base = extrude(base_plan, rim_h)
+  // The sides are straight and tuck in near the bottom
+  tuck = chamfer(edges(base.bottom, base.sides), 2.5 mm)
   // The block where the cable enters
-  sketch block_plan on xy(6 mm) { outline = rect(block_w, 42 mm, center: [0, 100 mm], corner: 3 mm) }
+  sketch block_plan on xy(6 mm) { outline = rect(block_w, 21 mm, center: [0, 100.5 mm], corner: 3 mm) }
   block = extrude(block_plan, 20 mm)
   // The stem and the big dial
   sketch stem_plan on xy(rim_h) { outline = circle(d: 46 mm, center: [0, dial_y + 32 mm]) }
@@ -31,7 +33,7 @@ part "Pad controller" {
   color display "#1c2026"
   // The on/off button
   frame base_foot = place(origin: [0, 0, 0], z: [0, 0, 1])
-  sketch key_plan on xy(rim_h) { outline = slot(from: [-4.5 mm, button_y], to: [4.5 mm, button_y], width: 9 mm) }
+  sketch key_plan on xy(rim_h) { outline = slot(from: [-2.55 mm, button_y], to: [2.55 mm, button_y], width: 9 mm) }
   key = extrude(key_plan, button_h - rim_h)
   color key "#35507c"
 }

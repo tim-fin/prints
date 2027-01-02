@@ -5,6 +5,6 @@ part "SwitchBot finger" {
   color "#d8dad8"
   param reach = 13.1 mm in 10..16 mm "Length from the pivot"
   sketch side_view on xy { arm = slot(from: [0, 0], to: [reach - 1.6 mm, 0], width: 3.2 mm) }
-  arm = extrude(side_view, 4.4 mm, both: true)
+  arm = extrude(side_view, 4.3 mm, both: true)
   frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

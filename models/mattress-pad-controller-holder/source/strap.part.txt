@@ -6,7 +6,7 @@ part "Strap" {
   or made by print(process: "SLS"), material "PA12"
 
   use cradle = part("cradle.part")
-  param bot_h = 24 mm in 22..26 mm "SwitchBot height"
+  param bot_h = 23.82 mm in 22..26 mm "SwitchBot height"
   param slack = 0.1 mm in 0..0.6 mm "Gap over the SwitchBot"
   param leg_t = 2 mm in 1.6..2.6 mm "Leg thickness"
   param beam_t = 3.4 mm in 2.4..5 mm "Bar thickness"
