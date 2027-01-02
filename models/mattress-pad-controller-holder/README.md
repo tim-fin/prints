@@ -2,14 +2,13 @@
 
 Holds the wired controller of a heated mattress pad, and keeps a SwitchBot Bot's finger centered
 on its ON/OFF button.
-Status: **not printed yet.** The front-end test sliced without warnings at 1 h 16 min and 42 g in PETG.
-The hook windows changed slightly after that, so slice it again before printing. The full set is not sliced yet.
+Status: **v1 sliced without warnings, ready for the test print. Not printed yet.**
 
 ![Render of the tray, the cradle and the strap](images/holder.png)
 
 Live design: https://claude.ai/artifact/77mJTpQrWR29DzpvXjLZwd
 
-## Parts (no supports, about 59 g of PETG by estimate)
+## Parts (no supports, 55 g of PETG, 1 h 36 min)
 
 - **Tray:** grips the controller's rim. The dial, display and cable stay clear.
 - **Cradle:** a snug pocket that narrows toward the base as the Bot does. It slides 6 mm in total toward or away from the button,
@@ -47,7 +46,7 @@ press is not published, so the cradle slides 3 mm each way to set it.
 ## Print
 
 1. Open `release/v1/front-end-test.3mf` in Bambu Studio and choose the P2S, 0.4 mm nozzle.
-   It is the front of the tray with the real cradle and strap, about 44 g.
+   It is the front of the tray with the real cradle and strap, 42 g and 1 h 16 min.
 2. Load PETG Basic Black. Keep supports off. The file sets the walls and infill of each part.
 3. Check the fit as below.
 4. If it fits, print only the tray from `release/v1/holder.3mf`. The cradle and strap are done.
@@ -56,9 +55,9 @@ press is not published, so the cradle slides 3 mm each way to set it.
 
 ## Check the test print
 
+- First, the strap snaps on and off by hand. Its hooks have 0.2 mm of room.
 - The controller's front rim drops in without force and does not rock.
 - The Bot fits its pocket, and its lid opens with the strap off.
-- The strap snaps on and off by hand.
 - A nut slides into each side slot, and the screw finds it.
 - The finger lands on the middle of the button, with the cradle somewhere inside its slide.
 
