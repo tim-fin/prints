@@ -17,7 +17,7 @@ part "Pad controller" {
   sketch base_plan on xy { outline = spline(egg) }
   base = extrude(base_plan, rim_h)
   // The sides are straight and tuck in near the bottom
-  tuck = chamfer(edges(base.bottom, base.sides), 2.5 mm)
+  tuck = chamfer(edges(base.bottom, base.sides), 1 mm)
   // The block where the cable enters
   sketch block_plan on xy(6 mm) { outline = rect(block_w, 21 mm, center: [0, 100.5 mm], corner: 3 mm) }
   block = extrude(block_plan, 20 mm)
