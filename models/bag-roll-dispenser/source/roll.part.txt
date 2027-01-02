@@ -1,0 +1,33 @@
+partdown 3
+part "Bag roll" {
+  material "LDPE" (density: 700 kg/m3)
+  color "#cfe3d6"
+  bought
+
+  param d = 90 mm in 20..160 mm "Roll diameter now"
+  param length = 200 mm in 100..240 mm "Roll length"
+  param core_d = 9 mm in 4..60 mm "Hole in the middle"
+  param start = 1 mm in 0..30 mm "Gap to the end wall"
+  param cy = 60 mm in 0..200 mm "Distance from the wall"
+  param cz = 60 mm in 0..200 mm "Height above the floor"
+  param drop_y = 105 mm in 0..200 mm "Where the bag hangs"
+  param leave = 0 deg in -60..120 deg "Where the bag leaves the roll"
+  param bag = 70 mm in 0..300 mm "Bag hanging out"
+  param dip = 0 mm in 0..10 mm "How far the grip bends the bag"
+  param grip_z = 0 mm in -40..80 mm "Height of the grip"
+  param lip_z = 20 mm in 0..100 mm "Lip height"
+
+  // rough: a plain cylinder stands in for the wound, folded bags
+  sketch end_view on yz {
+    wound = circle(d: d - 0.6 mm, center: [-cy, cz])
+    core = circle(d: core_d, center: [-cy, cz])
+    outline = wound - core
+  }
+  roll = extrude(end_view, length, from: start)
+  // The next bag, hanging over the lip
+  sketch bag_view on yz {
+    let_out = stroke([[-cy - (d / 2 - 0.8 mm) * cos(leave), cz + (d / 2 - 0.8 mm) * sin(leave)], [-drop_y, lip_z + 3 mm], [-drop_y, grip_z + 6.8 mm], [-drop_y + dip, grip_z + 2.75 mm], [-drop_y + dip, grip_z - 2.75 mm], [-drop_y, grip_z - 6.8 mm], [-drop_y, lip_z - bag]], width: 0.6 mm)
+  }
+  sheet = extrude(bag_view, length - 2 mm, from: start + 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, -1, 0])
+}

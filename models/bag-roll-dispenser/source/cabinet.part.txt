@@ -1,0 +1,16 @@
+partdown 3
+part "Your sink cabinet" {
+  material "Wood" (density: 600 kg/m3)
+  color "#b5652f"
+  bought
+
+  // rough: only the left wall, the hinge and the edge of the basin. The hinge's size is read off a photo
+  param hinge_back = 65 mm in 30..120 mm "How far the hinge reaches back"
+  param hinge_out = 22 mm in 10..40 mm "How far the hinge sticks out"
+  param hinge_z = 190 mm in 60..300 mm "Underside of the hinge"
+  sketch wall_plan on xy { wall = rect(420 mm, 20 mm, center: [210 mm, 10 mm]) }
+  wall = extrude(wall_plan, 480 mm, from: -230 mm)
+  sketch hinge_plan on xy { arm = rect(hinge_back, hinge_out, center: [hinge_back / 2, -hinge_out / 2], corner: 2 mm) }
+  hinge = extrude(hinge_plan, 20 mm, from: hinge_z)
+  frame face = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

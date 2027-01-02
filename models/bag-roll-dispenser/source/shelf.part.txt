@@ -1,0 +1,12 @@
+partdown 3
+part "Your shelf" {
+  material "Pine" (density: 500 kg/m3)
+  color "#d8b98c"
+  bought
+
+  param thick = 20 mm in 12..40 mm "Shelf thickness"
+  // rough: a piece of the shelf, to show where the dispenser hangs
+  sketch plan on xy { board = rect(300 mm, 260 mm, center: [106 mm, -85 mm], corner: 2 mm) }
+  board = extrude(plan, thick)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

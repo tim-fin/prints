@@ -1,0 +1,37 @@
+partdown 3
+part "Kitchen test slice" {
+  material "PLA"
+  color "#f2f0ea"
+  made by print(walls: 4, infill: 20)
+
+  // A short piece of the kitchen dispenser, to try with a real roll before the full print. Print two and stand them on a table about 15 cm apart
+  param length = 20 mm in 15..60 mm "Length"
+  param roll_d = 120 mm in 80..135 mm "Biggest roll diameter"
+  param t = 3.6 mm "Front wall thickness"
+  param back_t = 2.6 mm "Back wall thickness"
+  param floor_t = 3 mm "Floor thickness"
+  let r = roll_d / 2
+  let back = 20 mm
+  let front = back + roll_d + 6 mm
+  let roll_y = front - r
+  let roll_z = r + 19 mm
+  let under = roll_z + r + 11 mm
+  // The floor falls toward the front, so the roll always settles against the lip as it shrinks
+  let floor_mid = roll_z - r * 1.0154
+  let floor_front = floor_mid - r * 0.1763
+  let floor_back = floor_mid + (roll_y - back) * 0.1763
+  let lip_z = roll_z - 11 mm
+
+  let foot = floor_front - floor_t + 1.8 mm
+  sketch profile on yz {
+    cradle = polygon([[-back + back_t, lip_z + 10 mm], [-back + back_t, floor_back - floor_t], [-front - t, floor_front - floor_t], [-front - t, lip_z], [-front, lip_z], [-front, floor_front], [-back, floor_back], [-back, lip_z + 10 mm]], corner: [0.01 mm, 31.6 mm, 17.6 mm, 0.01 mm, 0.01 mm, 14.4 mm, 28.4 mm, 0.01 mm])
+    bead = circle(r: 5.5 mm, center: [-front - 5.5 mm, lip_z])
+    // Feet, so it stands on a table
+    base = rect(front - back - 24.2 mm, 3 mm, center: [-(front + back) / 2 + 4.9 mm, foot + 1.5 mm])
+    leg = rect(3.6 mm, floor_back + 0.6 mm - foot, center: [-back - 9 mm, (foot + floor_back + 0.6 mm) / 2])
+    outline = cradle + bead + base + leg
+  }
+  body = extrude(profile, length)
+  frame rest = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, -1, 0])
+  frame print_bed = place(body.end, at: [0, 0])
+}

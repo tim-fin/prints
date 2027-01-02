@@ -1,0 +1,31 @@
+partdown 3
+part "Press bar" {
+  material "PETG"
+  color "#d9e2e4"
+  made by print(walls: 4, infill: 30)
+  or made by print, material "PLA"
+
+  param length = 200 mm in 100..250 mm "Length"
+  param socket = 20 mm in 14..28 mm "Length of its bearing"
+  param d = 10 mm in 8..14 mm "Pivot diameter"
+
+  // The origin is on the pivot line, at the end wall. The wall is toward +y
+  let front = 1.9 mm - d / 2
+  sketch pivot_plan on yz { pin = circle(d: d) }
+  pivot = extrude(pivot_plan, socket + 2 mm, from: 0.4 mm)
+  sketch blade_plan on yz {
+    blade = polygon([[front, 3.5 mm], [front + 6 mm, 3.5 mm], [front + 6 mm, -33 mm], [front, -33 mm]], corner: [2 mm, 2.9 mm, 2.9 mm, 2 mm])
+    // The rounded nose matches the groove, and stops at any bag thickness
+    nose = polygon([[front + 5 mm, -13 mm], [front + 13.3 mm, -19 mm], [front + 13.3 mm, -25 mm], [front + 5 mm, -31 mm]], corner: [0.01 mm, 3 mm, 3 mm, 0.01 mm])
+    outline = blade + nose
+  }
+  blade = extrude(blade_plan, length - socket - 0.4 mm, from: socket + 0.4 mm)
+  // A flat to print on, so the layers run along the bar
+  sketch flat_plan on yz { below = rect(10 mm, 60 mm, center: [front - 5 mm, 0]) }
+  flat = cut(flat_plan, depth: length + 10 mm, both: true)
+  frame root = place(origin: [0.4 mm, 0, 0], z: [-1, 0, 0])
+  pilot = hole(root, at: [0, 0], d: 2.6 mm, depth: 14 mm)
+  frame axis_line = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, -1, 0])
+  frame face = place(origin: [0, front, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(blade.front, at: [0, 0])
+}

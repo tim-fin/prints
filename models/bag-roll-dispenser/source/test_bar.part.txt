@@ -1,0 +1,18 @@
+partdown 3
+part "Test bar" {
+  material "PETG"
+  color "#26282a"
+  made by print(walls: 3, infill: 15)
+
+  param length = 50 mm in 30..100 mm "Length"
+  // The rounded nose on one side, the older ridges on the other
+  sketch plan on yz {
+    blade = rect(6 mm, 28 mm, center: [-3 mm, 0], corner: 2 mm)
+    nose = polygon([[-1 mm, 9 mm], [7.3 mm, 3 mm], [7.3 mm, -3 mm], [-1 mm, -9 mm]], corner: [0.01 mm, 3 mm, 3 mm, 0.01 mm])
+    ridges = repeat(circle(r: 1.8 mm, center: [-6 mm, -4.5 mm]), at: [[0, 0], [0, 9 mm]])
+    outline = blade + nose + ridges
+  }
+  bar = extrude(plan, length)
+  frame wall = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(bar.end, at: [0, 0])
+}

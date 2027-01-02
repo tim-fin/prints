@@ -1,0 +1,75 @@
+{
+ "title": "Press the bar and pull hard on a bag",
+ "format": "5.163",
+ "target": 3,
+ "body": "small",
+ "inputs": [
+  "small_bags.mass"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dn6t0682166136261;axis=z;parts=3wjr9,2,1 br49o,2,0 e9ca9,1,0 fltp2,1,0 i6nmi,1,1 ryxuy,1,0 tiezi,1,0 x6cjd,1,1;3wjr9:contact=-193,2.4,-186,-21 -95.8,0,-95.8,-5.1 -46,100.8,-46,100.8;i6nmi:contact=-193,2.4,-193,2.4 -95.8,0,-22,0 -46,100.8,-46,100.8;x6cjd:contact=-193,2.4,-191,-0.4 -95.8,0,-60.3,-47 -46,100.8,-17,21;i6nmi:material=Wood;small_bags.mass @ small_bags.mass:g1:817.0842 @ small_bags.mass=817.0842;3wjr9:layout=83400,280,-382.8,-72.2,25.8,195.4,95.8,146.8;i6nmi:layout=202000,0,-66,-1,10,195.4,95.8,146.8;making=5pddvb;weighed=qysrrj,3xya6z;#=1y8obdi",
+  "touches": "0=1;0:i6nmi=1;1=1;1:i6nmi=1;2=1;2:i6nmi=1;3=1;3:i6nmi=1;4=1;4:i6nmi=1;5=1;5:3wjr9=1;5:i6nmi=1;6=1;6:3wjr9=1",
+  "strength": "formed=",
+  "answer": "source=dn6t0682166136261;axis=z;solid=1338389215;strength=782472871;up=[0,0,1];asked=1224097954;seconds=82",
+  "edges": "rjtg7l=x -105~-105 -193~0 middle min0:-187 max:0,y -14.9~-14.9 -49.63~-4 near max:-4 min1:-47.51,z 65.9~65.9 31.17~76.8 near max1:74 min:31.17|lip_a flat [1,0,0] from [-187,-44.8,36] to [-187,-4,77.4] 9jei-lpm3-3-@ddbs|channel flat [0,0.71,-0.71] from [-193,-47.51,29.09] to [0,-2.6,74] 9jei-lpm3-141-@gdxd;1bqymo9=x -170~-170 -193~0 near min:-193 max:0,y -45.3~-45.3 -45.3~-45.3 near min:-45.3 min:-45.3,z -6~-6 -6.96~-5.04 middle min:-6.96 max:-5.04"
+ },
+ "partBox": [
+  [-193,-95.8,-46],
+  [2.4,0,100.8]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Top back screw",
+   "faces": [
+    "openings hole [0,1,0] from [-36.25,-4.8,90.55] to [-31.75,0,95.05] 9jei-nsam-314-pnzs-xqz8-@7lnw"
+   ]
+  },
+  {
+   "name": "Top front screw",
+   "faces": [
+    "openings hole [0,1,0] from [-181.25,-4.8,90.55] to [-176.75,0,95.05] 9jei-c520-314-7mzq-kvxy-@a4tf"
+   ]
+  },
+  {
+   "name": "Bottom back screw",
+   "faces": [
+    "openings hole [0,1,0] from [-36.25,-2.6,-40.25] to [-31.75,0,-35.75] 9jei-seke-181-kvxy-7mzq-@ewgy"
+   ]
+  },
+  {
+   "name": "Bottom front screw",
+   "faces": [
+    "openings hole [0,1,0] from [-181.25,-2.6,-40.25] to [-176.75,0,-35.75] 9jei-bkrc-181-xqz8-pnzs-@rm35"
+   ]
+  },
+  {
+   "name": "Cabinet wall",
+   "faces": [
+    "end_wall flat [0,1,0] from [-193,0,-46] to [2.4,0,100.8] 9jei-lpm3-60-@bl9n"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Roll",
+   "faces": [
+    "channel flat [0,-0.71,0.71] from [-193,-49.63,31.17] to [0,-4,76.8] 9jei-vxs8-137-xjvh-eyf6-@f2rm"
+   ],
+   "spot": ["-105 mm","-14.9 mm","65.9 mm"],
+   "force": [0,0,"-8 N"]
+  },
+  {
+   "name": "Hand pressing the bar near the open end, while the other han",
+   "faces": [
+    "channel flat [0,-1,0] from [-193,-45.3,-6.96] to [0,-45.3,-5.04] 9jei-jyec-100-aee9-9fgm-@c6lz"
+   ],
+   "spot": ["-170 mm","-45.3 mm","-6 mm"],
+   "force": [0,"60 N","-50 N"]
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "title": "Full roll for 10 years",
+ "format": "5.163",
+ "target": 2,
+ "body": "kitchen",
+ "inputs": [
+  "kitchen_bags.mass"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=dn6t0682166136261;axis=z;parts=3wjr9,2,1 br49o,2,0 dp7m1,1,0 fltp2,1,0 i6nmi,1,0 ryxuy,1,1 tiezi,1,0 x6cjd,1,0;3wjr9:contact=-218,2.4,-201,-1 -173.5,0,-158.1,-26.3 7.7,156,7.7,138.7;ryxuy:contact=-218,2.4,-218,2.4 -173.5,0,-45,0 7.7,156,156,156;ryxuy:material=Pine;kitchen_bags.mass @ kitchen_bags.mass:g1:1577.368 @ kitchen_bags.mass=1577.368;3wjr9:layout=83400,280,178.3,-72.2,25.8,220.4,173.5,148.3;making=5pddvb;weighed=qysrrj,3xya6z;#=kgfm8g",
+  "touches": "0=0.25;0:ryxuy=0.25;1=0.25;1:ryxuy=0.25;2=0;3=0;4=0.42;4:ryxuy=0.42;5=0.42;5:ryxuy=0.42;6=1;6:3wjr9=1;7=1;7:3wjr9=1;8=1;8:3wjr9=1",
+  "strength": "formed=",
+  "answer": "source=dn6t0682166136261;axis=z;solid=1123331831;strength=2987897605;up=[0,0,1];asked=2434879169;seconds=25",
+  "edges": "1dukg0i=x -35~-35 -218~0 near max:0 min0:-211,y -86~-86 -129.1~-43.47 middle max:-43.47 min:-129.1,z 18.08~18.08 10.48~25.57 near max1:22.37 min:10.48|step_a flat [1,0,0] from [-211,-134,10.26] to [-211,-50,26.42] 9jei-lpm3-12-@g1lp|end_wall flat [0,0.17,-0.99] from [-218,-129.42,7.89] to [2.4,-43.23,22.37] 9jei-lpm3-100-@a54a;1xpo69z=x -102~-102 -218~0 middle max:0 min0:-211,y -86~-86 -129.1~-43.47 middle max:-43.47 min:-129.1,z 18.08~18.08 10.48~25.57 near max1:22.37 min:10.48|step_a flat [1,0,0] from [-211,-134,10.26] to [-211,-50,26.42] 9jei-lpm3-12-@g1lp|end_wall flat [0,0.17,-0.99] from [-218,-129.42,7.89] to [2.4,-43.23,22.37] 9jei-lpm3-100-@a54a;h2zvhy=x -170~-170 -218~0 median min0:-211 max:0,y -86~-86 -129.1~-43.47 middle max:-43.47 min:-129.1,z 18.08~18.08 10.48~25.57 near max1:22.37 min:10.48|step_a flat [1,0,0] from [-211,-134,10.26] to [-211,-50,26.42] 9jei-lpm3-12-@g1lp|end_wall flat [0,0.17,-0.99] from [-218,-129.42,7.89] to [2.4,-43.23,22.37] 9jei-lpm3-100-@a54a"
+ },
+ "partBox": [
+  [-218,-173.5,7.67],
+  [2.4,0,156]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "315576000 s",
+ "clamps": [
+  {
+   "name": "Back right screw",
+   "faces": [
+    "plate_openings hole [0,0,1] from [-24.25,-11.25,150] to [-19.75,-6.75,156] 9jei-seke-314-g03l-h37o-@u2zp"
+   ]
+  },
+  {
+   "name": "Back left screw",
+   "faces": [
+    "plate_openings hole [0,0,1] from [-198.25,-11.25,150] to [-193.75,-6.75,156] 9jei-bkrc-314-6b4b-g85a-@vtom"
+   ]
+  },
+  {
+   "name": "Front right screw",
+   "faces": [
+    "plate_openings hole [0,0,1] from [-24.25,-166.75,150] to [-19.75,-162.25,156] 9jei-em1k-314-g85a-6b4b-@4xwn"
+   ]
+  },
+  {
+   "name": "Front left screw",
+   "faces": [
+    "plate_openings hole [0,0,1] from [-198.25,-166.75,150] to [-193.75,-162.25,156] 9jei-lbb2-314-h37o-g03l-@jngg"
+   ]
+  },
+  {
+   "name": "Shelf above, back",
+   "faces": [
+    "end_wall flat [0,0,1] from [-218,-173.5,156] to [2.4,0,156] 9jei-lpm3-28-@6mis"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Shelf above, front",
+   "faces": [
+    "end_wall flat [0,0,1] from [-218,-173.5,156] to [2.4,0,156] 9jei-lpm3-28-@6mis"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Roll, right",
+   "faces": [
+    "body flat [0,-0.17,0.98] from [-218,-129.1,10.48] to [0,-43.47,25.57] 9jei-lpm3-99-@rji6"
+   ],
+   "spot": ["-35 mm","-86 mm","18.08 mm"],
+   "force": [0,0,"-8.4 N"]
+  },
+  {
+   "name": "Roll, middle",
+   "faces": [
+    "body flat [0,-0.17,0.98] from [-218,-129.1,10.48] to [0,-43.47,25.57] 9jei-lpm3-99-@rji6"
+   ],
+   "spot": ["-102 mm","-86 mm","18.08 mm"],
+   "force": [0,0,"-8.4 N"]
+  },
+  {
+   "name": "Roll, left",
+   "faces": [
+    "body flat [0,-0.17,0.98] from [-218,-129.1,10.48] to [0,-43.47,25.57] 9jei-lpm3-99-@rji6"
+   ],
+   "spot": ["-170 mm","-86 mm","18.08 mm"],
+   "force": [0,0,"-8.4 N"]
+  }
+ ]
+}
