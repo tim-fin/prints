@@ -1,0 +1,44 @@
+{
+ "title": "Controller lifts a latch",
+ "format": "5.163",
+ "target": 3,
+ "body": "latches[0]",
+ "inputs": [
+  "latch.thick",
+  "latch.reach",
+  "latch.wide"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dnmwvzy2166136261;axis=z;parts=4iv5w,4,1 cie9w,4,0 czyni,4,1 dm20w,1,0 jui1l,1,0 lb1tb,1,0 okkfl,1,0 p1bpw,1,0 rvfg0,1,1 w3ryk,1,1 wi3sj,4,1;4iv5w:contact=-11.3,10,-3.5,3.497 -5,5,-3.499,3.499 0,6,3,3.5;czyni:contact=-11.3,10,-2.85,2.85 -5,5,-2.846,2.846 0,6,0,5.15;rvfg0:contact=-11.3,10,-11.3,5 -5,5,-5,5 0,6,0,0;w3ryk:contact=-11.3,10,-11.3,-7.31 -5,5,-5,5 0,6,0,6;wi3sj:contact=-11.3,10,-1.998,2 -5,5,-1.999,1.999 0,6,0,0;rvfg0:material=PETG;czyni:material=Steel;4iv5w:material=Steel;wi3sj:material=Brass;latch.thick @ latch.thick:mm1:3 @ latch.thick=3;latch.reach @ latch.reach:mm1:11.3 @ latch.reach=11.3;latch.wide @ latch.wide:mm1:10 @ latch.wide=10;rvfg0:layout=17000,0,-50.5,15.6,-10.2,21.3,10,6;dm20w:layout=0,0,-101,0,0,21.3,10,6;#=13hk439",
+  "touches": "0=1;0:rvfg0=0.33;0:czyni=1;0:4iv5w=0.32;0:wi3sj=0.33;1=1;1:rvfg0=1",
+  "strength": "formed=",
+  "answer": "source=dnmwvzy2166136261;axis=z;solid=649612611;strength=1775811967;up=[0,0,1];asked=1686014603;seconds=4",
+  "edges": "fix1ur=x -5~-5 -10.5~9.2 median min0:-1.7 min:-10.5,y 0~0 -4.2~4.2 median min0:-1.7 max:4.2,z 0~0 0~0 near min:0 min:0|pivot_hole hole [0,0,-1] from [-1.7,-1.7,0] to [1.7,1.7,3] 0t7z-lpm3-277-@tlf2"
+ },
+ "partBox": [
+  [-11.3,-5,0],
+  [10,5,6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "36000 s",
+ "clamps": [
+  {
+   "name": "Screw",
+   "faces": [
+    "pivot_hole hole [0,0,-1] from [-1.7,-1.7,0] to [1.7,1.7,3] 0t7z-lpm3-277-@tlf2"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Lift at the tip",
+   "faces": [
+    "bar flat [0,0,-1] from [-10.5,-4.2,0] to [9.2,4.2,0] 0t7z-lpm3-85-@lygg"
+   ],
+   "spot": ["-5 mm",0,0],
+   "force": [0,0,"30 N"]
+  }
+ ]
+}

@@ -3,7 +3,12 @@ assembly "Front-end test print" {
   use tray = part("tray_test.part")
   use cradle = part("cradle.part")
   use strap = part("strap.part")
+  use latches = part("latch.part", copies: 2)
   frame cradle_at = place(origin: [0, -3 mm, 17 mm], z: [0, 0, 1])
+  frame latch_a = place(origin: [-50.5 mm, 45 mm, 20.44 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame latch_b = place(origin: [50.5 mm, 45 mm, 20.44 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint c = fixed(latch_a, latches[0].pivot, same_way: true)
+  joint d = fixed(latch_b, latches[1].pivot, same_way: true)
   joint a = fixed(cradle_at, cradle.bot_seat, same_way: true)
   joint b = fixed(cradle.bot_seat, strap.seat, same_way: true)
 }

@@ -1,0 +1,11 @@
+partdown 3
+part "M3 washer" {
+  bought
+  designation "ISO 7089 M3"
+  material "Steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 250 MPa)
+  color "#8b8f94"
+  sketch plan on xy { outline = circle(d: 7 mm) - circle(d: 3.2 mm) }
+  body = extrude(plan, 0.5 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame over = place(origin: [0, 0, 0.5 mm], z: [0, 0, 1])
+}

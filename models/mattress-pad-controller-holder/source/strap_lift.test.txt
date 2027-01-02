@@ -12,10 +12,10 @@
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=dkc8wl32166136261;axis=z;parts=cie9w,4,0 czyni,2,0 gzcab,2,0 jui1l,1,1 lb1tb,1,1 okkfl,1,1 rvfg0,1,0 w3ryk,1,0;jui1l:contact=-29.5,29.5,-29.5,29.5 -10.3,-1.3,-10.3,-1.3 1.5,27.3,1.5,12.4;lb1tb:contact=-29.5,29.5,-2.2,2.2 -10.3,-1.3,-3.6,-1.3 1.5,27.3,6.2,20.9;okkfl:contact=-29.5,29.5,-21.7,21.7 -10.3,-1.3,-10.3,-1.3 1.5,27.3,1.5,23.8;jui1l:material=PETG;strap.leg_t @ strap.leg_t:mm1:2 @ strap.leg_t=2;strap.beam_t @ strap.beam_t:mm1:3.4 @ strap.beam_t=3.4;strap.wide @ strap.wide:mm1:9 @ strap.wide=9;strap.bot_h @ strap.bot_h:mm1:23.82 @ strap.bot_h=23.82;cradle.bot_w @ cradle.bot_w:mm1:43.32 @ cradle.bot_w=43.32;jui1l:layout=3050,0,0,-18.3,4.7,59,9,25.8;okkfl:layout=1580,0,0,-18.3,11.9,59,9,25.8;#=1igmp9b",
+  "loads": "source=dnmwvzy2166136261;axis=z;parts=4iv5w,4,0 cie9w,4,0 czyni,4,0 dm20w,2,0 jui1l,1,1 lb1tb,1,1 okkfl,1,1 rvfg0,1,1 w3ryk,1,0 wi3sj,4,0;jui1l:contact=-29.5,29.5,-29.5,29.5 -10.3,-1.3,-10.3,-1.3 1.5,27.3,1.5,12.4;lb1tb:contact=-29.5,29.5,-2.2,2.2 -10.3,-1.3,-3.6,-1.3 1.5,27.3,6.2,20.9;okkfl:contact=-29.5,29.5,-21.7,21.7 -10.3,-1.3,-10.3,-1.3 1.5,27.3,1.5,23.8;rvfg0:contact=-29.5,29.5,-29.5,29.5 -10.3,-1.3,-10.3,-1.3 1.5,27.3,1.5,3.4;jui1l:material=PETG;strap.leg_t @ strap.leg_t:mm1:2 @ strap.leg_t=2;strap.beam_t @ strap.beam_t:mm1:3.4 @ strap.beam_t=3.4;strap.wide @ strap.wide:mm1:9 @ strap.wide=9;strap.bot_h @ strap.bot_h:mm1:23.82 @ strap.bot_h=23.82;cradle.bot_w @ cradle.bot_w:mm1:43.32 @ cradle.bot_w=43.32;jui1l:layout=3050,0,0,-18.3,4.7,59,9,25.8;okkfl:layout=1580,0,0,-18.3,11.9,59,9,25.8;#=3pts5h",
   "touches": "0=1;0:jui1l=1;1=1;1:jui1l=1;2=0.97;2:okkfl=0.97",
   "strength": "formed=",
-  "answer": "source=dkc8wl32166136261;axis=z;solid=2557178928;strength=4196898682;up=[0,0,1];asked=3494424493;seconds=8"
+  "answer": "source=dnmwvzy2166136261;axis=z;solid=2557178928;strength=4196898682;up=[0,0,1];asked=3494424493;seconds=8"
  },
  "partBox": [
   [-29.51,-10.3,1.5],

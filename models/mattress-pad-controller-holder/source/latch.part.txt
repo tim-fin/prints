@@ -1,0 +1,25 @@
+partdown 3
+part "Latch" {
+  material "PETG"
+  color "#26282b"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick = 3 mm in 2.4..4 mm "Thickness"
+  param reach = 11.3 mm in 9..12.5 mm "Reach from the screw to the tip"
+  param wide = 10 mm in 8..10 mm "Width"
+
+  // Turns on its screw. The tip sits on the controller's side ledge, short of the cone
+  sketch plan on xy { outline = slot(from: [wide / 2 - reach, 0], to: [5 mm, 0], width: wide) }
+  bar = extrude(plan, thick)
+  // A grip for a fingertip
+  sketch grip_plan on bar.end { grip = rect(2.6 mm, 7 mm, center: [7.2 mm, 0], corner: 1 mm) }
+  grip = extrude(grip_plan, 3 mm)
+  // A sloped lower edge, so that it rides up onto the ledge
+  lead = chamfer(edges(bar.start, bar.sides), 0.8 mm)
+  // Room for the M3 screw
+  pivot_hole = hole(bar.end, at: [0, 0], d: 3.4 mm)
+
+  frame print_bed = place(bar.start, at: [0, 0])
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
