@@ -1,0 +1,10 @@
+partdown 3
+part "M3 heat-set insert" {
+  bought
+  designation "M3 x 5 x 4 heat-set insert"
+  material "Brass" (density: 8500 kg/m3, modulus: 100 GPa, yield: 200 MPa)
+  color "#c9a24b"
+  sketch plan on xy { outline = circle(d: 4 mm) - circle(d: 3 mm) }
+  body = extrude(plan, 5 mm)
+  frame top = place(body.top, at: [0, 0])
+}

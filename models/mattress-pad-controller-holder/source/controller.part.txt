@@ -1,6 +1,6 @@
 partdown 3
 part "Pad controller" {
-  // rough: a stand-in. Measured: outline, button, dial edge, heights and no feet. The bottom edge, dial and display are from photos
+  // rough: a stand-in. Measured: outline, button, dial edge, heights and no feet. The ledge, cone, dial width and display are from photos
   bought
   mass 180 g
   color "#eeeae2"
@@ -21,15 +21,18 @@ part "Pad controller" {
   // The block where the cable enters
   sketch block_plan on xy(6 mm) { outline = rect(block_w, 21 mm, center: [0, 100.5 mm], corner: 3 mm) }
   block = extrude(block_plan, 20 mm)
-  // The stem and the big dial
-  sketch stem_plan on xy(rim_h) { outline = circle(d: 46 mm, center: [0, dial_y + 32 mm]) }
-  stem = extrude(stem_plan, 10 mm)
-  sketch dial_plan on stem.end { outline = circle(d: 64 mm, center: [0, dial_y + 32 mm]) }
-  dial = extrude(dial_plan, dial_h - rim_h - 10 mm)
+  // The cone that rises from the ledge, and the big dial. The ledge is about 5.5 mm wide at the sides
+  let dial_mid = dial_y + 28.5 mm
+  sketch cone_foot on xy(rim_h) { outline = circle(d: 75 mm, center: [0, dial_mid]) }
+  sketch cone_top on xy(rim_h + 15 mm) { outline = circle(d: 54 mm, center: [0, dial_mid]) }
+  cone = loft([cone_foot, cone_top])
+  sketch dial_plan on xy(rim_h + 15 mm) { outline = circle(d: 57 mm, center: [0, dial_mid]) }
+  dial = extrude(dial_plan, dial_h - rim_h - 15 mm)
   color dial "#4d6791"
   // The display between the dial and the button
-  sketch display_plan on xy(rim_h) { outline = rect(15 mm, 8 mm, center: [0, 21 mm], corner: 1.5 mm) }
-  display = extrude(display_plan, 1.5 mm)
+  frame display_face = place(origin: [0, dial_mid - 32 mm, rim_h + 7.5 mm], z: [0, -15, 10.5], x: [1, 0, 0])
+  sketch display_plan on display_face { outline = rect(20 mm, 11 mm, corner: 1.5 mm) }
+  display = extrude(display_plan, 0.8 mm)
   color display "#1c2026"
   // The on/off button
   frame base_foot = place(origin: [0, 0, 0], z: [0, 0, 1])

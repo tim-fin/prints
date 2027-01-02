@@ -1,12 +1,115 @@
-{"title": "Try it", "show": "world", "format": "4.163", "physics": 8, "result": "simulated",
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.163",
+ "physics": 8,
+ "result": "simulated",
  "place": "bedside",
- "design": {"hollow": ["tray", "cradle"]},
- "camera": {"from": ["70 deg", "12 deg"], "at": [0, "5 mm", "25 mm"], "span": "200 mm"},
+ "design": {
+  "hollow": [
+   "tray",
+   "cradle"
+  ]
+ },
+ "camera": {
+  "from": [
+   "70 deg",
+   "12 deg"
+  ],
+  "at": [
+   0,
+   "5 mm",
+   "25 mm"
+  ],
+  "span": "200 mm"
+ },
  "scenes": [
-  {"title": "Press the button", "duration": "4 s", "expect": ["design stays upright"], "inputs": ["cradle.bot_w == 43.32 mm"],
-   "steps": [{"t": "0.8 s", "for": "0.6 s", "drive": "swing", "to": "-3 deg", "most": "0.12 N·m", "hand": false, "button": "Press the button"},
-    {"t": "2 s", "for": "0.6 s", "drive": "swing", "to": "90 deg", "hand": false}]},
-  {"title": "Change the battery", "duration": "4 s", "expect": ["design stays upright"], "inputs": ["cradle.bot_w == 43.32 mm"],
-   "design": {"flexible": ["strap"]},
-   "steps": [{"t": "0.8 s", "for": "1.2 s", "drive": "strap_on", "to": "35 mm", "hold": "999 s", "hand": false, "button": "Lift the strap off"},
-    {"t": "2.8 s", "for": "1 s", "drive": "strap_on", "to": "0 mm", "hand": false, "button": "Snap it back on"}]}]}
+  {
+   "title": "Press the button",
+   "duration": "4 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "cradle.bot_w == 43.32 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "0.6 s",
+     "drive": "swing",
+     "to": "-3 deg",
+     "most": "0.12 N\u00b7m",
+     "hand": false,
+     "button": "Press the button"
+    },
+    {
+     "t": "2 s",
+     "for": "0.6 s",
+     "drive": "swing",
+     "to": "90 deg",
+     "hand": false
+    }
+   ]
+  },
+  {
+   "title": "Change the battery",
+   "duration": "4 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "cradle.bot_w == 43.32 mm"
+   ],
+   "design": {
+    "flexible": [
+     "strap"
+    ]
+   },
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "drive": "strap_on",
+     "to": "35 mm",
+     "hold": "999 s",
+     "hand": false,
+     "button": "Lift the strap off"
+    },
+    {
+     "t": "2.8 s",
+     "for": "1 s",
+     "drive": "strap_on",
+     "to": "0 mm",
+     "hand": false,
+     "button": "Snap it back on"
+    }
+   ]
+  },
+  {
+   "title": "Free the controller",
+   "duration": "4 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "0.8 s",
+     "drive": "left_latch",
+     "to": "90 deg",
+     "hand": false,
+     "button": "Open the left latch"
+    },
+    {
+     "t": "2 s",
+     "for": "0.8 s",
+     "drive": "right_latch",
+     "to": "90 deg",
+     "hand": false,
+     "button": "Open the right latch"
+    }
+   ]
+  }
+ ]
+}
