@@ -2,14 +2,14 @@
 
 Holds the wired controller of a heated mattress pad, and keeps a SwitchBot Bot's finger centered
 on its ON/OFF button.
-Status: **v1 not sliced since its last change, not printed yet.** Print the
+Status: **v1 sliced without warnings, not printed yet.** Print the
 [insert hole test](../insert-hole-test/) first. The tray's insert holes are 3.6 mm until that test picks a size.
 
 ![Render of the tray, the cradle and the strap](images/holder.png)
 
 Live design: https://claude.ai/artifact/77mJTpQrWR29DzpvXjLZwd
 
-## Parts (no supports, about 63 g of PETG by estimate)
+## Parts (no supports, 58 g of PETG, 1 h 49 min)
 
 - **Tray:** grips the controller's rim. The dial, display and cable stay clear.
 - **Two latches:** turn by hand over the ledge at the controller's sides, and hold it down. Turn them
@@ -50,7 +50,7 @@ press is not published, so the cradle slides 3 mm each way to set it.
 ## Print
 
 1. Open `release/v1/front-end-test.3mf` in Bambu Studio and choose the P2S, 0.4 mm nozzle.
-   It is the front of the tray with the real cradle, strap and latches, about 48 g.
+   It is the front of the tray with the real cradle, strap and latches, 45 g and 1 h 27 min.
 2. Load PETG Basic Black. Keep supports off. The file sets the walls and infill of each part.
 3. Check the fit as below.
 4. If it fits, print only the tray from `release/v1/holder.3mf`. The cradle, strap and latches are done.

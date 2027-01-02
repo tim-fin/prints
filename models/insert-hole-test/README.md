@@ -1,13 +1,13 @@
 # M3 insert hole test
 
 Finds the hole size that holds a heat-set M3 insert best. Use the result in every design with inserts.
-Status: **v1 not sliced yet, not printed yet.**
+Status: **v1 sliced without warnings, not printed yet.**
 
 ![Render of the bar with six numbered holes](images/insert-hole-test.png)
 
 Live design: https://claude.ai/artifact/NYag54KBMJE2eauLxmJ1rr
 
-## Part (no supports, about 5 g of PETG by estimate)
+## Part (no supports, 5 g of PETG, 23 min)
 
 One bar, 63 x 10 x 8 mm, with six holes: 3.4, 3.5, 3.6, 3.7, 3.8 and 3.9 mm. Each is 6.5 mm deep,
 with 3 mm of plastic around a 4 mm insert. It fits M3 inserts that are 4 mm across and 4 or 5 mm long.
