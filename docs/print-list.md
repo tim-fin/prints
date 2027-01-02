@@ -11,7 +11,7 @@ shown on MakerWorld, not our own slices.
 2. [Radius gauges](../models/radius-gauges/), our own, in the same spool and session.
 3. [Caliper curve bridge](../models/caliper-bridge/), our own, in the same spool.
 4. Desiccant pods for the AMS 2 Pro: the large pod with the hygrometer slot, then the rest of the set.
-5. [Drawer grid and tool box](#drawer-inserts-for-the-bambu-station) for the Bambu Station: one grid and the tool box first, then the second grid.
+5. [Drawer grid and tool box](#drawer-inserts-for-the-bambu-station) for the Bambu Station: the grid, the tool box and one bin set first, then the caliper holder and a second bin set.
 
 Saved ideas, not in the queue yet: [lid rack](#lid-rack-for-under-a-shelf),
 [coffee bag clip](#coffee-bag-clip-with-a-spout), [washer drain tray](#drain-tray-for-an-lg-washer).
@@ -65,14 +65,14 @@ for 65 °C cycles only to be careful.
 ## Drawer inserts for the Bambu Station
 
 Checked on 2027-01-02. The printer stands on a Bambu Station, the one for the P and X series. It
-already has three drawers, so only the insides need printing. The plan is a Gridfinity grid in the two
-shallow drawers, with bins that drop in and can be moved.
+already has three drawers, so only the insides need printing. The plan is a Gridfinity grid in the upper
+drawer, with bins that drop in and can be moved. The other two need no prints for now.
 
 | Drawer | [Space inside](https://wiki.bambulab.com/en/bambu-station/manual/faq) (W x D x H) | Use |
 |---|---|---|
 | Upper | 295 x 420 x 71 mm | Grid and bins |
-| Middle | 295 x 420 x 83 mm | Grid and bins |
-| Lower | 295 x 420 x 232 mm | Eight spools, no insert for now |
+| Middle | 295 x 420 x 83 mm | Screw and insert kits in their own cases. A second grid only if it proves useful |
+| Lower | 295 x 420 x 232 mm | Spools on edge, eight at most, and things too tall for the other drawers. No insert for now |
 
 | | Grid | Tool box bin | Hotend holders, optional |
 |---|---|---|---|
@@ -83,7 +83,24 @@ shallow drawers, with bins that drop in and can be moved.
 | Profile | 2.5 h, 88 g a drawer | 2.3 h, 90 g, 4 units high | H2, P2S and X2D profile: 6.1 h, 238 g for every size |
 | Rating of that profile | 5.0 from 8 ratings | 5.0 from 55 ratings | 4.9 from 110 ratings |
 
-- **Filament:** PLA Matte Charcoal. Two grids and the tool box take about 270 g and 7.3 h.
+The rest of the upper drawer:
+
+| | Bin set, printed twice | Caliper holder |
+|---|---|---|
+| Model | [Standard Gridfinity Bin Set](https://makerworld.com/en/models/889375) | [Generic caliper holder](https://makerworld.com/en/models/936041) |
+| Creator | Finn | Maxim Srour |
+| License | CC BY-NC-SA | CC BY-NC-SA |
+| Size | Six open bins, 4 x 5 units together, about 40 mm tall | 6 x 2 units, 4 units high |
+| Profile | 4 h, 197 g a set | 3 h, 154 g |
+| Rating of that profile | 5.0 from about 2,800 ratings | 4.9 from 369 ratings |
+
+- **Layout:** the tool box takes 8 of the 70 grid cells, the caliper holder 12 and two bin sets 40. That leaves
+  10 free: 6 for a hotend holder and 4 spare.
+- **Filament:** PLA Matte Charcoal, about 726 g and 15.8 h in all. First session: grid, tool box and one
+  bin set, 375 g and 8.8 h. Second: caliper holder and another bin set, 351 g and 7 h.
+- **Color band:** the bin set profile adds an orange rim. Set it to the same spool to avoid a color change.
+- **Spools:** Bambu's photo shows them standing on edge with no dividers. If a loose one rolls, print the
+  end plates with a stop of this [spool stand](https://makerworld.com/en/models/937266), 20 g and 0.8 h.
 - **Extra parts:** none. The grid needs no supports, magnets or screws.
 - **Owners say:** several report that the grid fits this stand.
 - **Hotend holders:** only when there are spare hotends. Print just the size needed.
