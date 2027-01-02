@@ -1,0 +1,15 @@
+partdown 3
+assembly "Caliper curve bridge" {
+  use small = part("bridge.part", span: 40 mm, arch: 12 mm)
+  use large = part("bridge.part", span: 80 mm, arch: 25 mm)
+  use cap = part("cap.part")
+  use caliper = part("beam.part")
+  use rod = part("rod.part")
+  frame small_place = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame large_place = place(origin: [80 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint small_stand = fixed(small_place, small.seat, same_way: true)
+  joint large_stand = fixed(large_place, large.seat, same_way: true)
+  joint beam_in = fixed(small.beam_seat, caliper.end)
+  joint reading = prismatic(caliper.rail, rod.slide, limit: -20..14 mm, at: 0 mm, same_way: true)
+  joint cap_on = fixed(small.cap_seat, cap.seat)
+}

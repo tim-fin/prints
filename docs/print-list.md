@@ -8,7 +8,9 @@ shown on MakerWorld, not our own slices.
 ## Order
 
 1. [Fit gauge](../models/fit-gauge/), our own first print.
-2. Desiccant pods for the AMS 2 Pro: the large pod with the hygrometer slot, then the rest of the set.
+2. [Radius gauges](../models/radius-gauges/), our own, in the same spool and session.
+3. [Caliper curve bridge](../models/caliper-bridge/), our own, in the same spool.
+4. Desiccant pods for the AMS 2 Pro: the large pod with the hygrometer slot, then the rest of the set.
 
 Saved ideas, not in the queue yet: [lid rack](#lid-rack-for-under-a-shelf),
 [coffee bag clip](#coffee-bag-clip-with-a-spout), [washer drain tray](#drain-tray-for-an-lg-washer).
